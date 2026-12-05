@@ -7,7 +7,7 @@ are not kept, so paths of that form in the documents no longer resolve. The tabl
 
 | folder | what | written by |
 |---|---|---|
-| `pipeline/` | funnel, file fidelity, instruction coverage, teacher statistics, new-task checks and the blind audit | `analysis/data_side.py`, `analysis/suite_checks.py`, `analysis/task_audit.py` |
+| `pipeline/` | funnel, file fidelity, instruction coverage, teacher statistics, new-task checks, the blind audit, and the 30-seed scaffold comparison from the first run (`scaffold_comparison.json`) | `analysis/data_side.py`, `analysis/suite_checks.py`, `analysis/task_audit.py` |
 | `replay_transfer/` | pass rates and paired differences of commands replayed in the original environment | `analysis/replay_transfer/` |
 | `env_loss/` | per-case attribution of the 150 lost seeds: protocol, summary, every verdict | model readers on a fixed protocol |
 | `test_validity/` | flaky reruns and the exploit probe of the new-task suites | `analysis/suite_flaky.py`, `analysis/exploit_probe.py` |

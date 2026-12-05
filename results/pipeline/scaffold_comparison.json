@@ -1,0 +1,152 @@
+{
+ "n_tasks": 77,
+ "n_seeds": 30,
+ "arms": {
+  "v1": {
+   "verified": 25,
+   "good": 12,
+   "good_rate": 0.48,
+   "good_ci95": [
+    0.3,
+    0.665
+   ],
+   "good_per_seed": 0.4,
+   "good_per_seed_ci95": [
+    0.246,
+    0.577
+   ],
+   "fails": {
+    "grounded": 3,
+    "solvable": 0,
+    "consistent": 2,
+    "strict": 10,
+    "no_leak": 0
+   },
+   "unclear": {
+    "grounded": 1,
+    "solvable": 0,
+    "consistent": 1,
+    "strict": 0,
+    "no_leak": 0
+   },
+   "static_v2": 1,
+   "probed": 25,
+   "stub_gain_flag": 2,
+   "stub_gain_mean": 0.0473,
+   "pass_untouched": 0,
+   "pass_stub": 0
+  },
+  "v1-flash": {
+   "verified": 27,
+   "good": 20,
+   "good_rate": 0.741,
+   "good_ci95": [
+    0.553,
+    0.868
+   ],
+   "good_per_seed": 0.667,
+   "good_per_seed_ci95": [
+    0.488,
+    0.808
+   ],
+   "fails": {
+    "grounded": 5,
+    "solvable": 0,
+    "consistent": 1,
+    "strict": 0,
+    "no_leak": 0
+   },
+   "unclear": {
+    "grounded": 1,
+    "solvable": 0,
+    "consistent": 1,
+    "strict": 0,
+    "no_leak": 0
+   },
+   "static_v2": 0,
+   "probed": 27,
+   "stub_gain_flag": 0,
+   "stub_gain_mean": -0.0023,
+   "pass_untouched": 0,
+   "pass_stub": 0
+  },
+  "v2": {
+   "verified": 25,
+   "good": 24,
+   "good_rate": 0.96,
+   "good_ci95": [
+    0.805,
+    0.993
+   ],
+   "good_per_seed": 0.8,
+   "good_per_seed_ci95": [
+    0.627,
+    0.905
+   ],
+   "fails": {
+    "grounded": 0,
+    "solvable": 0,
+    "consistent": 0,
+    "strict": 1,
+    "no_leak": 0
+   },
+   "unclear": {
+    "grounded": 0,
+    "solvable": 0,
+    "consistent": 0,
+    "strict": 0,
+    "no_leak": 0
+   },
+   "static_v2": 0,
+   "probed": 25,
+   "stub_gain_flag": 0,
+   "stub_gain_mean": -0.0156,
+   "pass_untouched": 0,
+   "pass_stub": 0
+  }
+ },
+ "harness_v2_minus_v1flash": {
+  "unpaired": {
+   "diff": 0.219,
+   "ci95": [
+    0.034,
+    0.407
+   ]
+  },
+  "paired": {
+   "n_seeds": 23,
+   "diff": 0.217,
+   "ci95": [
+    0.043,
+    0.391
+   ],
+   "x_only_good": 5,
+   "y_only_good": 0
+  },
+  "per_seed_attempted": {
+   "diff": 0.133
+  }
+ },
+ "model_v1_minus_v1flash": {
+  "unpaired": {
+   "diff": -0.261,
+   "ci95": [
+    -0.501,
+    0.001
+   ]
+  },
+  "paired": {
+   "n_seeds": 22,
+   "diff": -0.318,
+   "ci95": [
+    -0.545,
+    -0.091
+   ],
+   "x_only_good": 1,
+   "y_only_good": 8
+  },
+  "per_seed_attempted": {
+   "diff": -0.267
+  }
+ }
+}

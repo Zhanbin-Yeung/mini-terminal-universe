@@ -1,0 +1,20 @@
+.env
+*.env
+data/
+runs/
+cache/
+**/__pycache__/
+.pytest_cache/
+*.parquet
+*.tar.gz
+.venv*/
+# full texts of the referenced papers (links are in references/README.md); the prompt boxes in
+# references/terminal-universe/prompts/tu_boxes/ stay tracked
+references/*/*.pdf
+references/*/*.html
+references/*/*.pdf.txt
+references/*/2*.txt
+*.log
+
+# internal notes, kept locally
+CLAUDE.md

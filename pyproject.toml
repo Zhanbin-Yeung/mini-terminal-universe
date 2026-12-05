@@ -1,0 +1,32 @@
+[project]
+name = "mini-terminal-universe"
+version = "0.1.0"
+description = "A small-scale reproduction of the Terminal-Universe single-workspace pipeline: rebuild executable environments from agent trajectories, re-solve the tasks, and fine-tune Qwen3.5-4B on the result."
+readme = "README.md"
+requires-python = ">=3.11"
+# The pipeline drivers, the Claude Code proxy and the eval scorer need only the standard library.
+dependencies = []
+
+[dependency-groups]
+# replay, set selection, the pipeline's input loading, eval-side O/teacher drivers
+pipeline = ["pyarrow", "pandas", "numpy"]
+# SFT export (pipeline/export_*.py, gate_arms.py) and the template test; pinned to the versions that wrote data/sft/
+export = ["transformers==5.24.0", "tokenizers==0.23.3", "jinja2", "huggingface_hub", "pyarrow"]
+# data-side analyses (near-duplicate strata, verifier accuracy, held-out draw)
+analysis = ["numpy", "scipy", "scikit-learn", "pyarrow", "pandas"]
+test = ["pytest"]
+# Harbor and everything run inside it (re-solves, eval driver, replay transfer, harbor agent tests) use their own venv,
+# vm/.venv-harbor, built from this group:
+harbor = ["harbor==0.25.0", "tokenizers==0.23.3", "pytest"]
+# GPU server: gpu/requirements-train.txt (training) and gpu/requirements-vllm.txt (serving).
+
+[tool.uv]
+# Not a uv-managed project: every script documents its own `uv run --with ...` line, and a group is installed into a
+# venv with `uv pip install --group <name>` (e.g. `uv pip install --python vm/.venv-harbor/bin/python --group harbor`).
+managed = false
+
+[tool.pytest.ini_options]
+# The harbor agent tests (pipeline/harbor_agents/) need the Harbor venv:
+#   vm/.venv-harbor/bin/python -m pytest -q pipeline/harbor_agents/test_mtu_terminus2.py
+testpaths = ["pipeline/replay/tests", "pipeline/tests"]
+pythonpath = ["."]

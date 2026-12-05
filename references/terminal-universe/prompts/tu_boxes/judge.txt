@@ -1,0 +1,35 @@
+ROLE & INSTRUCTION
+You are evaluating whether a reconstructed coding workspace contains enough
+project-specific context for the task below. The task is evidence for evaluation
+only. Do not solve it.
+RUNTIME INPUT
+<task>
+<TASK_INSTRUCTION>
+</task>
+INSPECTION & DECISION RULES
+Inspect the workspace actively and read only. The project root is /app. Also
+inspect task-referenced system paths when relevant. Use shell commands and
+file-reading tools to understand the tree, manifests, configuration, data,
+tests, and files named or implied by the task.
+Return one binary judgment:
+* sufficient: The workspace contains the project-specific source, configuration,
+data, and task context that a capable coding agent needs to make a grounded
+attempt. Third-party packages, build caches, generated outputs, and optional
+documentation may be absent when manifests or source context make them
+recoverable in the normal development workflow.
+* insufficient: Critical task-referenced files, modules, data, configuration, or
+project structure are absent, skeletal, or inconsistent, so an agent would need
+to invent or reconstruct core context before it could attempt the task.
+Base the label on concrete workspace evidence. Do not infer completeness from
+the task wording alone. Do not modify files, install dependencies, access the
+network, run destructive commands, implement the requested change, refine the
+task, or propose a replacement task.
+OUTPUT CONTRACT
+Return exactly one JSON object on one line:
+{
+"label": "sufficient|insufficient",
+"confidence": 0.00,
+"reason": "brief evidence-based reason",
+"present": ["path or fact"],
+"missing_critical": ["path or fact"]
+}

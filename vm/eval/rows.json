@@ -1,0 +1,574 @@
+{
+ "_doc": "Eval rows. model = vLLM served name (base: qwen3.5-4b; adapters: the --lora-modules name). agent: student = MtuStudentTerminus2 on the server's MTU template; native = MtuTeacherTerminus2 with the official template sent per request. k = repeats per suite; a row absent from a suite's k map is not run there. Stage-4 design: analysis plan amendment 2026-11-27 ~17:30Z (rounds, pairs below). Rows with a status are void and are not scheduled.",
+ "agent_settings": {
+  "_doc": "Eval agent settings for the new eval (decision 2026-11-26 ~18:30Z, TU Table 20 Nemotron-Terminal-32B column): context 40,960, turn max 8,192, Terminus-2 summarization ON at 32,960 used tokens (proactive threshold 8,000 free), counted with the Qwen3.5 tokenizer (qwen_token_count). Held-out agent timeout is the task's own 900 s; TB2.1 gets a 4 h agent wall clock (TU).",
+  "enable_summarize": true,
+  "proactive_summarization_threshold": 8000,
+  "qwen_token_count": true,
+  "max_input_tokens": 40960,
+  "agent_timeout_sec": {
+   "tb21": 14400
+  }
+ },
+ "sampling": {
+  "nothink": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "presence_penalty": 0,
+   "max_tokens": 8192,
+   "extra_body": {
+    "top_k": 20,
+    "min_p": 0
+   }
+  },
+  "think": {
+   "temperature": 0.6,
+   "top_p": 0.95,
+   "presence_penalty": 0,
+   "max_tokens": 8192,
+   "extra_body": {
+    "top_k": 20,
+    "min_p": 0,
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    }
+   }
+  },
+  "_doc_nothink_pp": "nothink_pp = nothink with presence_penalty 1.5 (Qwen3.5-4B model card value); round pp1 only (analysis_plan amendment 2026-11-30 ~19:05Z, post-hoc sampling check).",
+  "nothink_pp": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "presence_penalty": 1.5,
+   "max_tokens": 8192,
+   "extra_body": {
+    "top_k": 20,
+    "min_p": 0
+   }
+  }
+ },
+ "rows": {
+  "base_nothink": {
+   "agent": "student",
+   "model": "qwen3.5-4b",
+   "sampling": "nothink",
+   "k": {
+    "heldout": 1,
+    "tb21": 3
+   },
+   "_doc": "headline; both rounds"
+  },
+  "o_v2": {
+   "agent": "student",
+   "model": "o_v2",
+   "sampling": "nothink",
+   "k": {
+    "heldout": 1
+   },
+   "run": "o_v2_s1",
+   "_doc": "headline; both rounds"
+  },
+  "r1_v2": {
+   "agent": "student",
+   "model": "r1_v2",
+   "sampling": "nothink",
+   "k": {
+    "heldout": 1,
+    "tb21": 3
+   },
+   "run": "r1_v2_s1",
+   "_doc": "headline; both rounds"
+  },
+  "r1v_v2": {
+   "agent": "student",
+   "model": "r1v_v2",
+   "sampling": "nothink",
+   "k": {
+    "heldout": 1
+   },
+   "run": "r1v_v2_s1",
+   "_doc": "headline (D1); both rounds"
+  },
+  "r1plus_v2": {
+   "agent": "student",
+   "model": "r1plus_v2",
+   "sampling": "nothink",
+   "k": {
+    "heldout": 1
+   },
+   "run": "r1plus_v2_s1",
+   "_doc": "headline; both rounds"
+  },
+  "s_nothink_v2": {
+   "agent": "student",
+   "model": "s_nothink_v2",
+   "sampling": "nothink",
+   "k": {
+    "heldout": 1
+   },
+   "run": "s_nothink_v2_s1",
+   "_doc": "reference; round 1 only"
+  },
+  "base_native": {
+   "agent": "native",
+   "model": "qwen3.5-4b",
+   "sampling": "think",
+   "k": {
+    "heldout": 1
+   },
+   "_doc": "reference; round 1 only"
+  },
+  "gate_a": {
+   "agent": "student",
+   "model": "gate_a",
+   "sampling": "nothink",
+   "k": {
+    "heldout": 1
+   },
+   "run": "gate_a_opass_s1",
+   "_doc": "reference (D6), descriptive only; round 1 only. O-pass arm, old-pipeline data and recipe: never compared with o_v2"
+  },
+  "gate_f": {
+   "agent": "student",
+   "model": "gate_f",
+   "sampling": "nothink",
+   "k": {
+    "heldout": 1
+   },
+   "run": "gate_f_ofail_s1",
+   "_doc": "reference (D6), descriptive only; round 1 only. O-fail arm"
+  },
+  "base_nothink_pp": {
+   "agent": "student",
+   "model": "qwen3.5-4b",
+   "sampling": "nothink_pp",
+   "k": {
+    "heldout": 1
+   },
+   "_doc": "post-hoc sampling check (round pp1, amendment 2026-11-30 ~19:05Z): base_nothink with presence_penalty 1.5; compared with base_nothink's e1 run"
+  },
+  "o_v2_pp": {
+   "agent": "student",
+   "model": "o_v2",
+   "sampling": "nothink_pp",
+   "k": {
+    "heldout": 1
+   },
+   "run": "o_v2_s1",
+   "_doc": "post-hoc sampling check (round pp1, amendment 2026-11-30 ~19:05Z): o_v2 with presence_penalty 1.5; compared with o_v2's e1 run"
+  },
+  "o_v2c": {
+   "agent": "student",
+   "model": "o_v2c",
+   "sampling": "nothink",
+   "k": {
+    "heldout": 1
+   },
+   "run": "o_v2c_s1",
+   "_doc": "post-hoc training-distribution check T2 (round c2, amendment 2026-11-30 ~19:30Z): O re-solved by the teacher under the student's eval context settings (summarization on, handoffs kept), o_v2 recipe; eval exactly as o_v2 in e1 (presence_penalty 0); compared with o_v2's e1 run"
+  },
+  "r1_v2_pp": {
+   "agent": "student",
+   "model": "r1_v2",
+   "sampling": "nothink_pp",
+   "k": {
+    "heldout": 1
+   },
+   "run": "r1_v2_s1",
+   "_doc": "post-hoc conditional round pp2 (amendment 2026-12-01 ~01:15Z): r1_v2 with presence_penalty 1.5 (the model card's sampling); otherwise identical to its e1 row"
+  },
+  "r1v_v2_pp": {
+   "agent": "student",
+   "model": "r1v_v2",
+   "sampling": "nothink_pp",
+   "k": {
+    "heldout": 1
+   },
+   "run": "r1v_v2_s1",
+   "_doc": "post-hoc conditional round pp2 (amendment 2026-12-01 ~01:15Z): r1v_v2 with presence_penalty 1.5 (the model card's sampling); otherwise identical to its e1 row"
+  },
+  "r1plus_v2_pp": {
+   "agent": "student",
+   "model": "r1plus_v2",
+   "sampling": "nothink_pp",
+   "k": {
+    "heldout": 1
+   },
+   "run": "r1plus_v2_s1",
+   "_doc": "post-hoc conditional round pp2 (amendment 2026-12-01 ~01:15Z): r1plus_v2 with presence_penalty 1.5 (the model card's sampling); otherwise identical to its e1 row"
+  },
+  "o_v2c_pp": {
+   "agent": "student",
+   "model": "o_v2c",
+   "sampling": "nothink_pp",
+   "k": {
+    "heldout": 1
+   },
+   "run": "o_v2c_s1",
+   "_doc": "post-hoc conditional round pp2 (amendment 2026-12-01 ~01:15Z): o_v2c (run only if o_v2c has been trained) with presence_penalty 1.5 (the model card's sampling); otherwise identical to its e1 row"
+  }
+ },
+ "rounds": {
+  "_doc": "Stage 4 (analysis_plan 2026-11-27 ~17:30Z): 600 held-out tasks at k=1 in two rounds. Round 1 (e1) completes before round 2 (e2) starts. Within a round every (row, task) item is shuffled under order_seed (schedule.py: Random(f'{order_seed}:heldout:{round}')). Fallback: if the round-2 list is not ready when e1 ends, or fails its checks, e2 repeats the e1 tasks. Trials live under trials_root.",
+  "order_seed": 20261127,
+  "trials_root": "runs/eval/v2",
+  "e1": {
+   "tasks": "data/sets/heldout.csv",
+   "task_root": "runs/eval/datasets/heldout",
+   "n_tasks": 300,
+   "rows": [
+    "base_nothink",
+    "o_v2",
+    "r1_v2",
+    "r1v_v2",
+    "r1plus_v2",
+    "s_nothink_v2",
+    "base_native",
+    "gate_a",
+    "gate_f"
+   ]
+  },
+  "e2": {
+   "tasks": "runs/heldout_expand/round2_300.csv",
+   "task_root": "runs/eval/datasets/heldout_round2",
+   "n_tasks": 300,
+   "rows": [
+    "base_nothink",
+    "o_v2",
+    "r1_v2",
+    "r1v_v2",
+    "r1plus_v2"
+   ],
+   "sha256": "ba93bc6794a6112118531693b77fd6c294437de5a0a52ceeb87040682449f814"
+  },
+  "p1h": {
+   "_doc": "Post-hoc check at TU's 4 h (analysis_plan amendments 2026-11-28 ~07:50Z and 2026-11-29 ~02:35Z): 150 fixed tasks (75 from each round, task dirs under that round's task_root), the 5 headline rows, k=1. Agent wall clock 14,400 s and max_turns 500 (TU l.484, Table 20); the verifier timeout stays at the task's value. Its own order seed, so the order string is Random('20261128:heldout:p1h').",
+   "tasks": "data/sets/heldout_posthoc1h_150.csv",
+   "task_root_by_round": {
+    "e1": "runs/eval/datasets/heldout",
+    "e2": "runs/eval/datasets/heldout_round2"
+   },
+   "n_tasks": 150,
+   "rows": [
+    "base_nothink",
+    "o_v2",
+    "r1_v2",
+    "r1v_v2",
+    "r1plus_v2"
+   ],
+   "sha256": "d117d31322e558ebf904c172bd55e8bf6b1dbccd1f416bab04262d5c143850a8",
+   "order_seed": 20261128,
+   "agent_timeout_sec": 14400,
+   "max_turns": 500
+  },
+  "pp1": {
+   "_doc": "Post-hoc sampling check (analysis_plan amendment 2026-11-30 ~19:05Z): the 300 e1 tasks, k=1, rows base_nothink_pp and o_v2_pp (presence_penalty 1.5, otherwise as base_nothink / o_v2), 900 s as e1, no turn cap. Run on 2 replicas (2x 4090 48 GB, 8 trials each). Its own order seed, so the order string is Random('20261201:heldout:pp1'). Compared with the same rows' e1 runs.",
+   "tasks": "data/sets/heldout.csv",
+   "task_root": "runs/eval/datasets/heldout",
+   "n_tasks": 300,
+   "rows": [
+    "base_nothink_pp",
+    "o_v2_pp"
+   ],
+   "sha256": "feb1a5aaa015141d5b0672955e86d7c0a80cc6005c33117f3c3a2d0820cd2faa",
+   "order_seed": 20261201
+  },
+  "c2": {
+   "_doc": "Post-hoc training-distribution check T2 (analysis_plan amendment 2026-11-30 ~19:30Z): row o_v2c on the 300 e1 tasks, k=1, e1's settings (900 s from the task, presence_penalty 0, no turn cap), 2 replicas at 8 trials each, after pp1. Its own order seed, so the order string is Random('20261201:heldout:c2'). Compared with o_v2's (and base_nothink's) e1 runs.",
+   "tasks": "data/sets/heldout.csv",
+   "task_root": "runs/eval/datasets/heldout",
+   "n_tasks": 300,
+   "rows": [
+    "o_v2c"
+   ],
+   "sha256": "feb1a5aaa015141d5b0672955e86d7c0a80cc6005c33117f3c3a2d0820cd2faa",
+   "order_seed": 20261201
+  },
+  "c2r": {
+   "_doc": "Post-hoc same-condition re-run of O for c2 (analysis_plan amendment 2026-12-01 ~07:30Z): row o_v2 exactly as in e1 (same adapter, presence_penalty 0, 900 s, no turn cap) on the 300 e1 tasks, k=1, on replicas 0 and 1 at 8 trials each, only o_v2 requests in flight. Its own order seed, so the order string is Random('20261201:heldout:c2r'). The reference for c2's primary contrast (o_v2c c2 - o_v2 c2r); test-retest against e1's o_v2.",
+   "tasks": "data/sets/heldout.csv",
+   "task_root": "runs/eval/datasets/heldout",
+   "n_tasks": 300,
+   "rows": [
+    "o_v2"
+   ],
+   "sha256": "feb1a5aaa015141d5b0672955e86d7c0a80cc6005c33117f3c3a2d0820cd2faa",
+   "order_seed": 20261201
+  },
+  "pp2": {
+   "_doc": "Post-hoc conditional round (analysis_plan amendment 2026-12-01 ~01:15Z), trigger revised 2026-12-01 ~02:30Z: run only if (a) the pp1 primary completion contrast o_v2_pp - o_v2 has a 95% CI lower bound above 0 and (b) the point estimate of (O_pp - Base_pp) - (O - Base) on verifier pass is above 0: the 300 e1 tasks, k=1, rows o_v2_pp (a second run, added 2026-12-01 ~02:30Z), r1_v2_pp, r1v_v2_pp, r1plus_v2_pp and o_v2c_pp (presence_penalty 1.5, otherwise as the e1 rows; o_v2c_pp items are left unscheduled unless o_v2c has been trained), 900 s as e1, no turn cap, 3 replicas at 8 each. Its own order seed, so the order string is Random('20261201:heldout:pp2').",
+   "tasks": "data/sets/heldout.csv",
+   "task_root": "runs/eval/datasets/heldout",
+   "n_tasks": 300,
+   "rows": [
+    "o_v2_pp",
+    "r1_v2_pp",
+    "r1v_v2_pp",
+    "r1plus_v2_pp",
+    "o_v2c_pp"
+   ],
+   "sha256": "feb1a5aaa015141d5b0672955e86d7c0a80cc6005c33117f3c3a2d0820cd2faa",
+   "order_seed": 20261201
+  }
+ },
+ "_pairs_doc": "Stage-4 contrasts, all paired over tasks with 10,000 bootstrap resamples. Each side is a row's task mean over its runs in the listed rounds (one run per task per round; a repeated task in the fallback averages its two runs). planned_tasks is the task count the pair has when both rounds are done; precision (half-width, minimum detectable gap) is projected to it from round 1. Retention (R - Base)/(O - Base) is computed only if G1 passes (o_v2 - base_nothink 95% CI lower bound > 0).",
+ "pairs": [
+  {
+   "name": "O - R1v (environment loss)",
+   "a": [
+    "o_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "b": [
+    "r1v_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "role": "headline",
+   "planned_tasks": 600
+  },
+  {
+   "name": "O - R1 (full-pipeline loss)",
+   "a": [
+    "o_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "b": [
+    "r1_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "role": "headline",
+   "planned_tasks": 600
+  },
+  {
+   "name": "R1v - R1 (instruction-recovery loss)",
+   "a": [
+    "r1v_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "b": [
+    "r1_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "role": "headline",
+   "planned_tasks": 600
+  },
+  {
+   "name": "R1+ - R1 (new tasks + verifier)",
+   "a": [
+    "r1plus_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "b": [
+    "r1_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "role": "headline",
+   "planned_tasks": 600
+  },
+  {
+   "name": "O - Base (G1)",
+   "a": [
+    "o_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "b": [
+    "base_nothink",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "role": "headline",
+   "planned_tasks": 600
+  },
+  {
+   "name": "R1 - Base",
+   "a": [
+    "r1_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "b": [
+    "base_nothink",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "role": "headline",
+   "planned_tasks": 600
+  },
+  {
+   "name": "R1v - Base",
+   "a": [
+    "r1v_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "b": [
+    "base_nothink",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "role": "headline",
+   "planned_tasks": 600
+  },
+  {
+   "name": "R1+ - Base",
+   "a": [
+    "r1plus_v2",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "b": [
+    "base_nothink",
+    [
+     "e1",
+     "e2"
+    ]
+   ],
+   "role": "headline",
+   "planned_tasks": 600
+  },
+  {
+   "name": "S - Base",
+   "a": [
+    "s_nothink_v2",
+    [
+     "e1"
+    ]
+   ],
+   "b": [
+    "base_nothink",
+    [
+     "e1"
+    ]
+   ],
+   "role": "reference",
+   "planned_tasks": 300
+  },
+  {
+   "name": "Base thinking-off - Base native",
+   "a": [
+    "base_nothink",
+    [
+     "e1"
+    ]
+   ],
+   "b": [
+    "base_native",
+    [
+     "e1"
+    ]
+   ],
+   "role": "reference",
+   "planned_tasks": 300
+  },
+  {
+   "name": "gate_a - gate_f",
+   "a": [
+    "gate_a",
+    [
+     "e1"
+    ]
+   ],
+   "b": [
+    "gate_f",
+    [
+     "e1"
+    ]
+   ],
+   "role": "reference, descriptive (D6)",
+   "planned_tasks": 300
+  },
+  {
+   "name": "gate_a - Base",
+   "a": [
+    "gate_a",
+    [
+     "e1"
+    ]
+   ],
+   "b": [
+    "base_nothink",
+    [
+     "e1"
+    ]
+   ],
+   "role": "reference, descriptive (D6)",
+   "planned_tasks": 300
+  },
+  {
+   "name": "gate_f - Base",
+   "a": [
+    "gate_f",
+    [
+     "e1"
+    ]
+   ],
+   "b": [
+    "base_nothink",
+    [
+     "e1"
+    ]
+   ],
+   "role": "reference, descriptive (D6)",
+   "planned_tasks": 300
+  }
+ ],
+ "retention_v2": {
+  "gate": "O - Base (G1)",
+  "o": "o_v2",
+  "base": "base_nothink",
+  "rows": [
+   "r1_v2",
+   "r1v_v2",
+   "r1plus_v2"
+  ],
+  "rounds": [
+   "e1",
+   "e2"
+  ],
+  "descriptive": [
+   "r1plus_v2"
+  ],
+  "_doc": "Each reported only if G1 passes; r1plus_v2 is descriptive (R1+ trains on more rows)"
+ },
+ "headline_pairs": [],
+ "retention": [],
+ "batch_pairs": []
+}

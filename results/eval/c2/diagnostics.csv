@@ -1,0 +1,3 @@
+row,batch,scored,pass_rate,completion_rate,pass_given_completion,completion_x_pass_given_completion,pass_given_no_completion,trials_with_trajectory,agent_turns,format_warning_rate_per_turn,trials_with_format_warning,parse_fail_rate_per_turn,trials_with_parse_fail,summarizations_ok_mean,summarization_attempts_mean,share_with_summarization,n_with_summarization,pass_with_summarization,n_without_summarization,pass_without_summarization
+o_v2c,ALL,300,0.2,0.5467,0.311,0.17,0.0662,300,9142,0.0186,0.21,0.0116,0.14,0.66,1.21,0.4933,148,0.1081,152,0.2895
+o_v2c,c2,300,0.2,0.5467,0.311,0.17,0.0662,300,9142,0.0186,0.21,0.0116,0.14,0.66,1.21,0.4933,148,0.1081,152,0.2895

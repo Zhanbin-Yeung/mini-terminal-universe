@@ -1,0 +1,62 @@
+{
+ "c2 vs c2r": {
+  "n_requests": {
+   "c2": 9926,
+   "c2r": 11176
+  },
+  "tok_per_llm_s": {
+   "c2": 44.361732638545774,
+   "c2r": 45.747285625577305
+  },
+  "median_request_s": {
+   "c2": 7.595000000000001,
+   "c2r": 7.076499999999999
+  },
+  "ratio_tok_per_s": 0.9697128918561047,
+  "ratio_duration": 1.0732706846604962,
+  "tolerance": 0.05,
+  "within": false,
+  "faster_round": "c2r",
+  "speed_matched_budget_s": 872.7
+ },
+ "c2 vs e1": {
+  "n_requests": {
+   "c2": 9926,
+   "e1": 10428
+  },
+  "tok_per_llm_s": {
+   "c2": 44.361732638545774,
+   "e1": 39.56985904433585
+  },
+  "median_request_s": {
+   "c2": 7.595000000000001,
+   "e1": 7.814
+  },
+  "ratio_tok_per_s": 1.1210990817238164,
+  "ratio_duration": 0.9719733811108268,
+  "tolerance": 0.05,
+  "within": false,
+  "faster_round": "c2",
+  "speed_matched_budget_s": 802.8
+ },
+ "c2r vs e1": {
+  "n_requests": {
+   "c2r": 11176,
+   "e1": 10428
+  },
+  "tok_per_llm_s": {
+   "c2r": 45.747285625577305,
+   "e1": 39.56985904433585
+  },
+  "median_request_s": {
+   "c2r": 7.076499999999999,
+   "e1": 7.814
+  },
+  "ratio_tok_per_s": 1.1561144449445724,
+  "ratio_duration": 0.9056181213207063,
+  "tolerance": 0.05,
+  "within": false,
+  "faster_round": "c2r",
+  "speed_matched_budget_s": 778.5
+ }
+}

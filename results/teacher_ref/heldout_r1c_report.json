@@ -1,0 +1,84 @@
+{
+ "n_tasks": 300,
+ "per_arm": {
+  "r1 (reference)": {
+   "completed": 1.0,
+   "verifier": 0.36666666666666664,
+   "timeout0": 0.36666666666666664,
+   "agent_timeout": 0,
+   "other_exc": {
+    "VerifierTimeoutError": 1
+   },
+   "turns_known": 300,
+   "median_turns": 9.0,
+   "p90_turns": 21,
+   "summarized": 0,
+   "summarized_completed": 0,
+   "handoffs": 0,
+   "over_length_trials": 15,
+   "over_length_turns": 15,
+   "median_agent_secs": 45.78838491439819,
+   "cost_usd": 1.8152994539999998,
+   "cost_usd_peak_aware": 1.8152994539999998,
+   "cost_missing": 0,
+   "input_tokens": 45373349,
+   "output_tokens": 2080542
+  },
+  "r1c (student context)": {
+   "completed": 1.0,
+   "verifier": 0.3433333333333333,
+   "timeout0": 0.3433333333333333,
+   "agent_timeout": 0,
+   "other_exc": {
+    "VerifierTimeoutError": 1
+   },
+   "turns_known": 300,
+   "median_turns": 9.0,
+   "p90_turns": 22,
+   "summarized": 31,
+   "summarized_completed": 31,
+   "handoffs": 42,
+   "over_length_trials": 18,
+   "over_length_turns": 19,
+   "median_agent_secs": 50.78391706943512,
+   "cost_usd": 2.053224852,
+   "cost_usd_peak_aware": 2.053224852,
+   "cost_missing": 0,
+   "input_tokens": 46038934,
+   "output_tokens": 2381154
+  }
+ },
+ "paired r1c - r1": {
+  "completed": {
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  "pass (verifier)": {
+   "est": -0.023333333333333334,
+   "lo": -0.06333333333333334,
+   "hi": 0.016666666666666666
+  },
+  "pass (timeout=0)": {
+   "est": -0.023333333333333334,
+   "lo": -0.06333333333333334,
+   "hi": 0.016666666666666666
+  }
+ },
+ "by_summarization": {
+  "at least one summarization": {
+   "tasks": 31,
+   "r1c_pass": 0.0967741935483871,
+   "r1_pass_same_tasks": 0.16129032258064516,
+   "r1c_completed": 1.0,
+   "r1c_median_turns": 27
+  },
+  "none": {
+   "tasks": 269,
+   "r1c_pass": 0.37174721189591076,
+   "r1_pass_same_tasks": 0.3903345724907063,
+   "r1c_completed": 1.0,
+   "r1c_median_turns": 8
+  }
+ }
+}

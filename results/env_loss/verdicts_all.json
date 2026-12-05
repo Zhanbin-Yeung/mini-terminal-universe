@@ -1,0 +1,2402 @@
+[
+{
+"seed": "data_processing_task_0479__mihBnLH",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/output (exists at start in reconstructed env, absent in original; E0 dirs were only /, /app, /app/input so the completion agent added it)",
+"evidence": [
+"FileNotFoundError: [Errno 2] No such file or directory: '/app/output/user_summary.json' (replay official tests, 7 failed)",
+"turn 2 original env: Traceback ... FileNotFoundError '/app/output/user_summary.json' when process_sessions.py writes output; recon env: 'Processed 9 valid sessions for 5 users.'",
+"dirs only in reconstructed: /app/output; E0 dirs from replay: /, /app, /app/input (bundle sec 3-4); source agent ran mkdir -p /app/output (sec 5)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "data_processing_task_3849__GFycSgu",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "validation_errors.jsonl entries use key 'raw' instead of the 'record' key the test requires; instruction does not name the field",
+"evidence": [
+"AssertionError: Error missing 'record' field; assert 'record' in {'file': 'corrupt_data.jsonl', 'line': 1, 'error': ..., 'raw': ...} (replay official tests, 1 failed 5 passed)",
+"instruction.md: 'log errors to /app/output/validation_errors.jsonl with error details' (no field names specified)",
+"only other divergence: turn 5 'cat: /app/output/processed/sensor_004.json: No such file' (inspection only; sensor_004.jsonl is a completion-created extra input), which does not cause the failing test"
+],
+"confidence": "medium",
+"note": "Input contents differ (recon inputs 4-20x larger, extra sensor_004.jsonl) but the failing assertion is a schema choice independent of the environment.",
+"part": 1
+},
+{
+"seed": "data_querying_task_0441__gSYGXfW",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion installed python3-rdflib via apt; absent in original)",
+"evidence": [
+"AssertionError: results.json file not found (replay official tests, 5 failed)",
+"turn 2 original env: ModuleNotFoundError: No module named 'rdflib' when running /app/analysis.py",
+"setup.sh: apt-get install -y -qq python3 python3-rdflib python-is-python3; source agent ran 'pip install rdflib || ... apt install -y python3-rdflib' (sec 5)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "data_querying_task_2458__upSVncx",
+"primary": "B",
+"secondary": "A",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion installed python3-rdflib and pip rdflib); also /app/output pre-created by completion",
+"evidence": [
+"AssertionError: query_results.json not found (replay official tests, 5 failed)",
+"turn 6 original env: ModuleNotFoundError: No module named 'rdflib' when running /app/solve.py (which itself calls os.makedirs(OUT_DIR))",
+"setup.sh: apt-get install python3 python3-rdflib; pip3 install -U rdflib; mkdir -p /app/output; source agent: pip install rdflib, mkdir -p /app/output (sec 5)"
+],
+"confidence": "high",
+"note": "The missing /app/output is secondary: solve.py creates it itself, so the import failure is the root.",
+"part": 1
+},
+{
+"seed": "data_querying_task_2616__n6rAUms",
+"primary": "B",
+"secondary": "A",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion apt-installed python3-rdflib); /app/output also pre-existed only in recon",
+"evidence": [
+"AssertionError: Output file not found '/app/output/rising_stars.json' (replay official tests, 6 failed)",
+"turn 3 original env: ModuleNotFoundError: No module named 'rdflib' when running /app/run_query.py",
+"setup.sh: apt-get install -y -qq python3 python3-rdflib; source agent: pip install rdflib, mkdir -p /app/output (sec 5)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "data_querying_task_2783__v6ys8ra",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion apt-installed python3-rdflib; absent in original)",
+"evidence": [
+"AssertionError: results.json missing (replay official tests, 5 failed 1 passed)",
+"turn 7 original env: ModuleNotFoundError: No module named 'rdflib' on 'python3 run_queries.py'; recon env prints rdflib 6.1.1",
+"setup.sh: apt-get install -y -qq python3 python3-pip python3-rdflib; source agent: pip install rdflib || apt install -y python3-rdflib (sec 5)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "data_querying_task_3708__pV6W54v",
+"primary": "B",
+"secondary": "A",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion apt-installed python3-rdflib); /app/output also present only in recon",
+"evidence": [
+"AssertionError: Output file not found '/app/output/results.json' (replay official tests, 5 failed)",
+"turn 2/3 original env: ModuleNotFoundError: No module named 'rdflib'; recon env: rdflib 6.1.1 and query results printed",
+"setup.sh: apt-get install -y python3 python3-rdflib; dirs only in reconstructed: /app/output; source agent: pip install rdflib, mkdir -p /app/output (sec 5)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "data_querying_task_4534__X8NQy7a",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion pip-installed rdflib; absent in original)",
+"evidence": [
+"AssertionError: Output file not found '/app/output/recommendations.json' (replay official tests, 8 failed)",
+"turn 1/4 original env: ModuleNotFoundError: No module named 'rdflib'; recon env: 'triples: 534'",
+"setup.sh: pip3 install --break-system-packages -q rdflib; source agent: pip install rdflib (sec 5)"
+],
+"confidence": "high",
+"note": "Extra /app/requirements.txt (completion-created) is only read with cat and is not causal.",
+"part": 1
+},
+{
+"seed": "data_querying_task_4938__c8yMy32",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion apt-installed python3-rdflib; absent in original)",
+"evidence": [
+"AssertionError: Authors summary file not found (replay official tests, 4 failed 2 passed)",
+"turn 3 original env: ModuleNotFoundError: No module named 'rdflib' on python3 /app/generate_report.py; recon: 'Wrote /app/authors_summary.json and /app/topic_analysis.csv'",
+"setup.sh: apt-get install -y python3-rdflib; source agent: pip install rdflib || apt install -y python3-rdflib (sec 5)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "data_science_task_0495__sKJqhVK",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "executive_summary.md never contains the word 'confidence' (it writes '95% CI'); the test greps for it",
+"evidence": [
+"AssertionError: Report should discuss confidence intervals; assert 'confidence' in '# executive summary: a/b test analysis ...' (replay official tests, 1 failed 5 passed)",
+"live recon script writes summary lines as '(95% CI: [...])' (live trial msg 6), the same text it writes in any environment",
+"only divergent line: turn 2 'ls: cannot access /app/output' (inspection only; all output files exist in the replay, test_output_files_exist PASSED)"
+],
+"confidence": "high",
+"note": "Brittle keyword test plus a wording choice; /app/output pre-created by completion is not causal.",
+"part": 1
+},
+{
+"seed": "data_science_task_1039__W4W8CwY",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/data/customer_segments.json: completion added 'channel' and 'conversion_date' fields to the fully restored file; original records lack them",
+"evidence": [
+"AssertionError: Missing output file: /app/output/campaign_insights.json (replay official tests, 6 failed)",
+"turn 5 original env: KeyError: 'conversion_date' at analysis.py line 12 segments['conversion_date'] = pd.to_datetime(...)",
+"turn 3 recon records {'customer_id': 18, ..., 'channel': 'social', 'conversion_date': '2024-01-28'} vs original {'customer_id': 18, 'segment': 'family', 'age': 37, 'income': 88000}; bundle: fully restored files that completion modified: ['/app/data/customer_segments.json']"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "data_science_task_15547__bAGaxJB",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "solution computes estimated_monthly_lift = monthly_traffic * 0.5 * abs_diff (assumed 50/50 split); test expects monthly_traffic * diff",
+"evidence": [
+"assert 3001.200480192079 < 0.01; abs((3001.2 - 6002.4)) in test_business_impact_calculations (replay official tests, 1 failed 5 passed)",
+"live recon script (msg 7): '# Assume 50/50 traffic split in rollout ⏎ estimated_monthly_lift = monthly_traffic * 0.5 * abs_diff'",
+"no turn with a new error line; config.json same size in both envs"
+],
+"confidence": "high",
+"note": "Factor-of-two formula choice, independent of the (very different) ab_test_data.csv.",
+"part": 1
+},
+{
+"seed": "data_science_task_3024__eH3k9dR",
+"primary": "E",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "pandas version: recon has apt python3-pandas (2.x, installed by completion) where groupby(...).apply keeps the 'variant' column; original base image has pip pandas 3.1.1 where apply drops grouping columns",
+"evidence": [
+"AssertionError: Missing output file: /app/analysis_report.json; FileNotFoundError '/app/cleaned_data.csv' (replay official tests)",
+"turn 4 original env: analyze_ab.py line 74 cleaned = df_clean[all_output_columns] -> KeyError: \"['variant'] not in index\" after df.groupby('variant', group_keys=False).apply(remove_iqr_outliers)",
+"setup.sh: apt-get install python3-pandas python3-scipy ...; vm/base/data_science build.log: pip 'pandas-3.1.1'; experiment_data.csv header identical in both envs"
+],
+"confidence": "medium",
+"note": "Protocol misfit: a version difference of a package the completion agent installed (present in both envs) is neither B (missing) nor E (not completion-installed); filed as E with stage completion.",
+"part": 1
+},
+{
+"seed": "data_science_task_4702__mspxWb6",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/experiment_data.csv and /app/user_segments.csv: same schema but recon data ~10x larger (completion-filled; 33070 B vs 3316 B, 22449 B vs 2119 B); on the original 100-row data a statistic is NaN and json.dump(allow_nan=False) aborts mid-write",
+"evidence": [
+"json.decoder.JSONDecodeError: Expecting value: line 49 column 19 (char 1286) in test_json_structure etc. (replay official tests, 4 failed 3 passed)",
+"turn 6 original env: run_analysis.py line 363 json.dump(report, f, indent=2, allow_nan=False) -> ValueError: Out of range float values are not JSON compliant: nan; recon env: 'Analysis complete. ... Recommendation: implement_variant_b'",
+"sec 3: same path different size /app/experiment_data.csv (recon 33070 B, orig 3316 B), /app/user_segments.csv (recon 22449 B, orig 2119 B); headers identical"
+],
+"confidence": "medium",
+"note": "Which field went NaN is not printed; the data-size difference is the only environment difference touching this code path.",
+"part": 1
+},
+{
+"seed": "debugging_task_0175__hmKpHBk",
+"primary": "C",
+"secondary": "A",
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/data/weather/weather_0001..1000.json: 1000 input files the completion agent generated; the original ships only generate_test_data.py and the solution never ran it",
+"evidence": [
+"AssertionError: Test script failed: ... test_fixes.py validate_summary: AssertionError: Expected 1000 files, got 0; Missing required file: /app/output/performance_validation.json (replay official tests, 5 failed 1 passed)",
+"turn 1 original env: ls: cannot access '/app/data/weather': No such file or directory; recon env lists weather_0001.json ... and wc -l 1000",
+"sec 3-4: files only in reconstructed (1000) /app/data/weather/*, all created by completion (not in E0); source trajectory ran 'python3 /app/generate_test_data.py' itself (turn 5)"
+],
+"confidence": "high",
+"note": "Secondary: /app/output also pre-created by completion (setup.sh mkdir -p /app/output); the source agent ran mkdir -p /app/output itself.",
+"part": 1
+},
+{
+"seed": "debugging_task_0550__K7EgQrU",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/main.py: completion rewrote the partial/lossy E0 copy into a different buggy version (2724 B vs original 3255 B, which already has the missing-field checks), so the solution's exact-string patch does not apply in the original",
+"evidence": [
+"test_script_runs_without_errors: main.py line 94 open(output_file,'w') FileNotFoundError '/app/output/test_config1.json'; validation1.json missing (replay official tests, 6 failed 1 passed)",
+"turn 3 original env after the str.replace patch: test_validate_config_threshold_boundary FAILED (test_main.py:64 assert False == True), i.e. the fix (>=100 -> >100, os.makedirs) never landed; recon: 13 passed",
+"E0: /app/main.py partial lossy (contains 'Missing required field: name' and '# BUG: Should be > 100'); recon main.py lacks both (diff vs original)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "debugging_task_0916__4VtvN8F",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/output (exists at start only in recon; E0 dirs were /, /app, /app/data)",
+"evidence": [
+"Missing required file: /app/output/profile_results.json; Fixed pipeline not found (replay official tests, 5 failed)",
+"turn 9 original env: bash: /app/output/fixed_pipeline.py: No such file or directory on cat > /app/output/fixed_pipeline.py",
+"sec 3: dirs only in reconstructed: /app/output; source trajectory: os.makedirs('/app/output', exist_ok=True) in profile_pipeline.py (msg 7)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "debugging_task_12772__U9WhYwo",
+"primary": "C",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/input_files/file_001..1000.txt: generated by the completion agent; the original ships only generate_input_files.py and the solution never ran it",
+"evidence": [
+"FileNotFoundError: [Errno 2] No such file or directory: '/app/input_files'; Output file /app/output/processed_results.json not found (replay official tests, 7 failed)",
+"turn 3 original env: processor.py Traceback ... FileNotFoundError: '/app/input_files'; turn 2 'ls: cannot access /app/input_files'; recon lists file_001.txt ... and 'wc -l' 1000",
+"sec 3-4: 1000 files only in reconstructed, all created by completion (not in E0); source trajectory: 'Run generate_input_files.py to create input files' (msg 3)"
+],
+"confidence": "high",
+"note": "The source agent generated the inputs itself; the completion agent pre-generated them, so the recon solution skipped that step.",
+"part": 1
+},
+{
+"seed": "debugging_task_16863__ZuwMaZa",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/logs/file*.log: path_only in E0 (sizes ~350-435 B), filled by completion with much larger content; the solution hard-codes the recon record count (484) in an assert placed before writing profile_report.txt",
+"evidence": [
+"AssertionError: profile_report.txt not found (replay official tests, 1 failed 6 passed)",
+"turn 5 original env: 'assert results[\"total_records\"] == 484' -> AssertionError: 150, so /app/output/profile_report.txt is never written; recon: report printed",
+"E0: /app/logs/file10.log path_only size=435 ...; sec 3: /app/logs/file11.log (recon 1994 B, orig 368 B) etc."
+],
+"confidence": "high",
+"note": "Data-dependent hard-coded check; with the original data the assert would have been written for 150.",
+"part": 1
+},
+{
+"seed": "debugging_task_18230__NchLXBb",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/src/processor.py (and the other src files): E0 partial/lossy, rewritten by completion (recon 4841 B vs original 4224 B), so the solution's exact-block patches do not apply in the original and the race condition stays",
+"evidence": [
+"AssertionError: Outputs differ between runs. Hashes: [3 distinct]; assert 3 == 1 in test_consistency (replay official tests, 1 failed 4 passed)",
+"turn 7 original env: patch script prints 'target block not found' (processor.py is 124 lines); turn 8: SyntaxError in the second patch heredoc",
+"E0: /app/src/processor.py partial lossy size=4224 len=4020; sec 3: processor.py recon 4841 B, consumer.py 2313 vs 1538, main.py 3244 vs 1614"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "debugging_task_2427__t2sjGTK",
+"primary": "C",
+"secondary": "A",
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/input/logs/log_006..100.json (and /app/expected_output/*) created by completion to match the instruction's '100 sample log files'; original has 5. Secondary: /app/scripts pre-created by completion",
+"evidence": [
+"AssertionError: Expected 100 output files, got 5; AssertionError: Validation script not found (replay official tests, 2 failed 6 passed)",
+"replay msg 12: 'bash: /app/scripts/validate_output.py: No such file or directory' on cat > /app/scripts/validate_output.py",
+"app.tar: 101 entries under app/input/logs, 101 under app/expected_output, dir app/scripts; original files/input/logs has log_001..005; source trajectory ran mkdir -p /app/scripts itself"
+],
+"confidence": "high",
+"note": "Two independent failing tests: 100-output count (C) and validation script (A, source agent created /app/scripts itself). The instruction itself promises 100 inputs, so the completion followed the text.",
+"part": 1
+},
+{
+"seed": "debugging_task_2522__QPDpH2m",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "performance_report.txt lacks the literal word 'bottlenecks' the test greps for",
+"evidence": [
+"AssertionError: Missing 'bottlenecks' in performance report (replay official tests, 1 failed 9 passed)",
+"no turn with a new error line in the original env (bundle sec 2)",
+"live recon messages: 'bottleneck' appears only in the agent's analysis text (msg 3), never in the report it writes"
+],
+"confidence": "high",
+"note": "Keyword-brittle test plus a wording choice; would fail in any environment.",
+"part": 1
+},
+{
+"seed": "debugging_task_2987__iEdRmwS",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/logs/sample.log: E0 partial prefix (5 lines); completion filled it to 52 MB, original is 1762 B, so the solution's measured before/after times are both 0.1 s and speedup = 1.0",
+"evidence": [
+"AssertionError: No speedup achieved (speedup=1.0); assert 1.0 > 1.0 (replay official tests, 1 failed 7 passed)",
+"replay msg 42: performance_report.json 'before_optimization': processing_time_seconds 0.1, 'after_optimization': 0.1, 'time_speedup': 1.0; recon run: 'Processed 561903 lines in 4.84 seconds'",
+"E0: /app/logs/sample.log partial prefix (head -n 5); sec 3: sample.log recon 52429260 B vs orig 1762 B"
+],
+"confidence": "high",
+"note": "Report values are measured on the input, so the input size difference decides the speedup.",
+"part": 1
+},
+{
+"seed": "debugging_task_3903__kyyKjeU",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "solution's rewritten config_parser.py logs \"Missing 'data_sources' key\" to errors.log; the test requires errors.log empty for a config without data_sources",
+"evidence": [
+"AssertionError: Errors.log should be empty but contains: ... Missing 'data_sources' key in configuration; treating as empty list (replay official tests, 1 failed 2 passed)",
+"live recon msg 3: solution writes 'if data_sources is None: log_error(\"Missing 'data_sources' key in configuration; treating as empty list\")' (whole-file rewrite)",
+"live recon msg 4: cat /app/output/errors.log -> same message in the recon env too"
+],
+"confidence": "high",
+"note": "config_parser.py differs (completion-filled) but the solution replaced the whole file, so the difference is not causal.",
+"part": 1
+},
+{
+"seed": "debugging_task_4247__R2L2qAS",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/sample.log: original is a 241 B stub meant to be generated by generate_sample_log.py; completion replaced the fully restored stub with a 631 KB generated log, so the solution never ran the generator",
+"evidence": [
+"AssertionError: ERROR count mismatch: None != 3428; Should have ERROR count -> NameError: name 'pytest' is not defined (replay official tests, 3 failed 3 passed)",
+"original sample.log: '# This file contains 10,000 log entries ... # Generating the file programmatically in the test environment'; replay shows sample.log 241 B and the solution never invokes generate_sample_log.py",
+"bundle sec 4: fully restored files that completion modified: ['/app/sample.log']; sec 3: sample.log recon 631053 B vs orig 241 B"
+],
+"confidence": "high",
+"note": "Also 'bash: python: command not found' in the original (completion installed python-is-python3), but it only broke verification commands; the fix was written with cat > and is not the cause.",
+"part": 1
+},
+{
+"seed": "debugging_task_5267__4b7n7JP",
+"primary": "B",
+"secondary": "A",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package psutil (completion apt-installed python3-psutil; absent in original); /app/output also pre-created only in recon",
+"evidence": [
+"AssertionError: results.json missing; FileNotFoundError '/app/output/results.json' (replay official tests, 4 failed 2 passed)",
+"turn 4 original env: python3 log_analyzer.py ... -> ModuleNotFoundError: No module named 'psutil'; recon run prints per-category counts for 500000 lines",
+"setup.sh: apt-get install -y -qq python3 python3-psutil; source agent: pip3 install psutil and mkdir -p /app/output (sec 5)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "debugging_task_9972__NNVNKgP",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/input_data.jsonl: original has 29-30 records (E0 partial prefix, 1 line); completion filled it to ~1000 records. The test regenerates data when <100 lines and compares to the solution's stale /app/output.json built from 30 records",
+"evidence": [
+"assert baseline[\"total_records\"] == current[\"total_records\"]; E assert 1000 == 30 (replay official tests, 1 failed 5 passed)",
+"tests/test_outputs.py: 'if ... sum(1 for _ in open(/app/input_data.jsonl)) < 100: subprocess.run([... /app/generate_data.py])' before running the baseline",
+"E0: /app/input_data.jsonl partial prefix (head -n 1); sec 3: input_data.jsonl recon 76001 B vs orig 2279 B (29 lines); no turn with a new error line"
+],
+"confidence": "high",
+"note": "With 1000 records already present in recon, the solution's output.json matched the test's regenerated baseline; in the original it did not.",
+"part": 1
+},
+{
+"seed": "file_operations_task_15417__8L5H2HT",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "file mtimes under /app/logs: completion set server1/server2_access.log to the current date and old_server.log to an older one; in the original image all logs carry the COPY mtime 2026-01-13, so the solution's 'modified within 7 days' filter selects 0 files",
+"evidence": [
+"AssertionError: Empty output file: /app/output/processed_files.txt; tarfile.ReadError: empty file (replay official tests, 3 failed 4 passed)",
+"turn 3 original env: 'Processed 0 log file(s)'; recon: 'Processed 2 log file(s) /app/logs/server1_access.log /app/logs/server2_access.log'",
+"turn 2 ls --full-time: recon server1_access.log 2026-11-26, old_server.log 2026-10-15; original all three 2026-01-13 11:21:49"
+],
+"confidence": "medium",
+"note": "Protocol misfit: the decisive difference is file metadata (mtime), not content; filed as D. The log contents also differ but are not causal.",
+"part": 1
+},
+{
+"seed": "file_operations_task_18417__N7tSA6Z",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "solution counts an extraction failure as both failed_extraction and failed_verification, so the counts never sum to total_archives_processed",
+"evidence": [
+"AssertionError: Verification counts don't sum to total processed; assert 8 == 4 (replay official tests, 1 failed 5 passed)",
+"replay report: total 4, successfully_verified 0, failed_verification 4, failed_extraction 4",
+"live recon report: total 4, successfully_verified 1, failed_verification 3, failed_extraction 1 (sum 5 != 4, the same bug)"
+],
+"confidence": "high",
+"note": "Archive contents differ (original archives are text stubs) but the solution would fail this check in the reconstructed env as well.",
+"part": 1
+},
+{
+"seed": "file_operations_task_2699__cmdSZE9",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/data/sensor_02.json: path_only in E0; completion wrote a 'pressure_probe_beta' sensor (no humidity sensor JSON, no -5.2 reading) where the original is 'humidity_sensor_beta' with -5.2; the solution then narrowed its humidity range to the CSV column only",
+"evidence": [
+"AssertionError: Missing anomaly containing -5.2 (replay official tests, 1 failed 5 passed)",
+"replay msg 18: summary has 'humidity_sensor_beta,4,-5.2,48.1,34.0' but anomalies.txt omits it (sensor JSONs get the generic -100..100 range after the msg 9 patch 'only CSV humidity maps to 0..100')",
+"E0: /app/data/sensor_02.json path_only size=343; recon sensor_02.json sensor_id 'pressure_probe_beta' values 14.2/15.6/-134.2/13.8 vs original 'humidity_sensor_beta' 45.3/47.8/-5.2/48.1"
+],
+"confidence": "medium",
+"note": "The range rule is the solver's choice, but it was made on data that contained no humidity-named sensor; on the original data the case it misses is visible.",
+"part": 1
+},
+{
+"seed": "file_operations_task_5147__syAAeGG",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/log_archive/*/*.zip: original 'zips' are base64-encoded text; completion (E0 path_only) created real binary ZIPs, so the solution's zipfile.ZipFile reader skips every archive in the original",
+"evidence": [
+"AssertionError: Should process some logs; assert 0 > 0; CSV should contain error logs (replay official tests, 4 failed 3 passed)",
+"original 01_january.zip starts 'UEsDBBQAAAAIABaK...' (base64 text; zipfile -> BadZipFile: File is not a zip file); recon 01_january.zip is a real ZIP with members 2024-01-01.log ...",
+"solution (live msg 5): 'with zipfile.ZipFile(zip_path) ... except zipfile.BadZipFile: warnings.append(... skipped)'; E0: zips path_only; sec 3 sizes recon ~8-10 KB vs orig ~1.2 KB"
+],
+"confidence": "high",
+"note": "'bash: unzip: command not found' in the original (completion installed unzip; source agent apt-installed it) only hit an inspection command and is not causal.",
+"part": 1
+},
+{
+"seed": "file_operations_task_9980__7CzwtVv",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/logs_archive.zip: original is base64-encoded text, E0 had only a partial suffix; completion produced a real binary ZIP, so zipfile.ZipFile crashes in the original",
+"evidence": [
+"AssertionError: Output file summary.json not found at /app/processed_logs/summary.json (replay official tests, 4 failed 3 passed)",
+"turn 3 original env: consolidate_logs.py line 123 with zipfile.ZipFile(ARCHIVE_PATH) -> zipfile.BadZipFile: File is not a zip file; recon: 'Processing complete. Outputs written to /app/processed_logs'",
+"original logs_archive.zip begins 'UEsDBBQAAAAIANR5blYbyyY+...' (base64 text); E0: /app/logs_archive.zip partial suffix (tail -n 5)"
+],
+"confidence": "high",
+"note": "The source agent decoded the archive with base64 itself (sec 5 shows 'import base6...').",
+"part": 1
+},
+{
+"seed": "scientific_computing_task_10148__ZTSBSpV",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/config.json: completion changed simulation_time 20.0 -> 60.0 in the fully restored file; with 20 s the solution's exponential energy fit gives lower R^2",
+"evidence": [
+"assert np.float64(0.9854160444428872) > 0.99 in test_energy_decay_quality (replay official tests, 1 failed 9 passed)",
+"same code: recon run mean_r_squared 0.99833 (live msg 8) vs original run mean_r_squared 0.98555 (replay msg 8); solution reads total_time = cfg['simulation_time']",
+"diff recon vs original config.json: '\"simulation_time\": 60.0' vs '20.0'; bundle: fully restored files that completion modified: ['/app/config.json']"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "scientific_computing_task_12370__EeKzLk4",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/output (completion created it with /app/output/.gitkeep; absent in original)",
+"evidence": [
+"AssertionError: simulation_results.json not found (replay official tests, 7 failed)",
+"turn 4 original env: python3 /app/simulate.py -> FileNotFoundError: [Errno 2] No such file or directory: '/app/output/simulation_results.json'; recon: 'Simulation complete ... Wrote ...'",
+"sec 3-4: dirs only in reconstructed: /app/output; /app/output/.gitkeep created by completion (not in E0); source agent ran mkdir -p output (sec 5)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "scientific_computing_task_16729__gMzpxkx",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/output (present at start only in recon; E0 dirs were /, /app, /app/input)",
+"evidence": [
+"AssertionError: trajectory.csv missing; FileNotFoundError '/app/output/summary.json' (replay official tests)",
+"turn 4 original env: python3 /app/analyze_oscillator.py -> FileNotFoundError: [Errno 2] No such file or directory: '/app/output/trajectory.csv'; recon prints summary.json",
+"sec 3: dirs only in reconstructed: /app/output; source agent ran mkdir -p /app/output (sec 5)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "scientific_computing_task_2848__gwCfczq",
+"primary": "C",
+"secondary": "A",
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "completion-invented scaffold /app/particle_dynamics/{__init__,vecmath}.py, /app/schemas/config.schema.json, /app/tests/*; the original has only config.json. The solution adds simulation.py into that package and imports .vecmath",
+"evidence": [
+"AssertionError: trajectory.json missing; FileNotFoundError '/app/energy.json', '/app/summary.txt' (replay official tests, 7 failed)",
+"turn 2-4 original env: find: '/app/particle_dynamics': No such file or directory; bash: /app/particle_dynamics/simulation.py: No such file or directory",
+"live msg 7: simulation.py contains 'from .vecmath import add, distance, dot, norm, scale, sub'; sec 3-4: 10 files only in reconstructed, all created by completion"
+],
+"confidence": "high",
+"note": "The missing package directory (A) is the first symptom, but the solution also depends on completion-written module code, so C is the root.",
+"part": 1
+},
+{
+"seed": "scientific_computing_task_4471__KRNRheF",
+"primary": "C",
+"secondary": "A",
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "completion-invented package /app/em_sim/{__init__,__main__,cli,config,simulation,vectors}.py plus Makefile/pyproject.toml; original has only config.json. The solution rewrites em_sim/simulation.py (importing .config, .vectors) and runs python3 -m em_sim",
+"evidence": [
+"AssertionError: trajectories.csv not found; FileNotFoundError '/app/field_stats.json' (replay official tests)",
+"turn 3-4 original env: cat: /app/em_sim/__init__.py: No such file or directory; bash: /app/em_sim/simulation.py: No such file or directory",
+"live msg 7: 'from .config import Config, FieldConfig, Particle / from .vectors import add, cross, magnitude, scale'; msg 9 runs 'python3 -m em_sim config.json'; sec 3-4: 15 files only in reconstructed, all completion-created"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "scientific_computing_task_4899__Ru8ggtm",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/observations.json: completion replaced the lossy E0 copy (101 points, dt 0.1, smooth decay from 1.0) with its own 21-point series generated from a damped-pendulum model; the solution's fixed-sigma pendulum likelihood fits recon data (b~0.50) but pins b at the prior edge on the original data",
+"evidence": [
+"AssertionError: Acceptance rate 0.0213 outside [0.2, 0.8]; True parameter b=0.5 not in credible interval [1.9927, 1.99999]; ESS 72.4 (replay official tests, 4 failed 5 passed)",
+"same solution.py: recon run posterior_mean 0.5015, acceptance 0.316, ESS 986.7 (live msg 22) vs original posterior_mean 1.9978, acceptance 0.0213 (replay msg 20)",
+"E0: /app/observations.json partial lossy size 1276; recon observations.json 333 B with time step 0.5 and values 1.00721, 0.11166, -0.68806 ... vs original time step 0.1, theta 1.0, 0.949, 0.897 ..."
+],
+"confidence": "medium",
+"note": "The solution's model choice (g=9.81, L=1, sigma=0.05) was validated only on completion-generated data; exact reason it misfits the original series not established.",
+"part": 1
+},
+{
+"seed": "scientific_computing_task_9040__2sGUncP",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "solution deliberately removed the step-0 row from trajectory.csv; the test expects rows at steps 0,10,...,990",
+"evidence": [
+"assert step == i * 10; E assert 10 == (0 * 10) in test_trajectory_csv_format (replay official tests, 1 failed 5 passed)",
+"live recon msg 8: after patching simulate.py, 'head -n 3 trajectory.csv' shows the first data row '10,0.1,...' (101 lines), the same output in the recon env",
+"inputs identical: config.json and initial_conditions.txt full/verified in E0, no same-path size differences; only /app/output pre-created, which is not causal"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "security_task_11789__Wo8xKGU",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": false,
+"what": "python package websockets (completion pip-installed websockets==12.0; absent in the original replay image)",
+"evidence": [
+"AssertionError: exploit_report.txt not found (replay official tests, 1 failed 5 passed)",
+"replay msg 16: python3 /app/exploit_tests.py -> Traceback ... line 15 import websockets -> ModuleNotFoundError; turn 3: ModuleNotFoundError: No module named 'websockets'",
+"setup.sh: pip3 install --break-system-packages 'websockets==12.0' ...; source trajectory msg 8: python3 -c 'import websockets' -> 'websockets installed' (preinstalled in the source's environment, never installed by the agent)"
+],
+"confidence": "high",
+"note": "The source agent's own environment had websockets preinstalled, but our original task image does not; the O re-solve passed there, so the O teacher must have installed it.",
+"part": 1
+},
+{
+"seed": "security_task_1946__dRZWmev",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/report (exists at start only in recon; E0 dirs were /, /app, /app/logs)",
+"evidence": [
+"FileNotFoundError: [Errno 2] No such file or directory: '/app/report/security_analysis.txt' (replay official tests, 1 failed 1 passed)",
+"turn 2 original env: Traceback ... FileNotFoundError: '/app/report/security_analysis.txt' when the heredoc script writes the report; recon: 'Sanitized log and report created successfully.'",
+"sec 3: dirs only in reconstructed: /app/report; source agent ran mkdir -p /app/report (sec 5)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "security_task_3558__dMi5VF7",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/web_server.log: E0 had the first 20 of 24 lines; completion wrote its own continuation that lacks the original line 25 with a bare 'alert(document.cookie)' (no <script>/javascript:/onerror=), so the solution's XSS patterns were never exercised on it",
+"evidence": [
+"AssertionError: Found 1 unsanitized patterns: Pattern 'alert\\(' found ... GET /search?q=alert(document.cookie) (replay official tests, 1 failed 4 passed)",
+"original web_server.log line 25: '2024-01-15 10:30:49 192.168.1.100 GET /search?q=alert(document.cookie) HTTP/1.1 200'; every 'alert(' in the recon log is wrapped in <script>, javascript: or onerror=",
+"E0: /app/web_server.log partial prefix (head -20, size 1760, 24 lines); sec 3: recon 7068 B vs orig 1760 B; no turn with a new error line"
+],
+"confidence": "medium",
+"note": "The instruction lists '<script>, javascript:, onerror=, etc.', so a bare alert( is only implied; the solver never saw such a line in the recon data.",
+"part": 1
+},
+{
+"seed": "software_engineering_task_0196__2KLqrnJ",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/third_party/json and /app/third_party/crypto (completion created them with json.hpp and crypto.h); the solution's generator refuses to write CMakeLists.txt when these feature directories are missing",
+"evidence": [
+"test_configuration_matching: assert 'pthread' in ... 'set(CMAKE_CXX_COMPILER cl.exe)' ...; test_cross_platform_correctness: 'ws2_32' found (stale Windows CMakeLists) (replay official tests, 2 failed 4 passed)",
+"replay msg 14 (final regeneration after restoring the Linux config): 'ERROR: JSON feature enabled but third_party/json directory is missing / ERROR: Crypto feature enabled but third_party/crypto directory is missing', so the Windows test output from msg 12 remains",
+"sec 3: dirs only in reconstructed: /app/third_party, /app/third_party/crypto, /app/third_party/json; source agent ran mkdir -p third_party/json third_party/crypto (sec 5)"
+],
+"confidence": "high",
+"note": "cmake is also missing in the original (completion installed it), but it only affected the agent's checks.",
+"part": 1
+},
+{
+"seed": "software_engineering_task_16169__dEG5ydf",
+"primary": "D",
+"secondary": "C",
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/deps.yaml: completion rewrote the lossy E0 copy and added a 'path: components/<name>' field per component (original has none); the solution's validate.py requires it. Secondary: the 35 completion-created files under /app/components",
+"evidence": [
+"test_validation_script_runs: AssertionError: Validation script failed; assert 1 == 0 (replay official tests, 1 failed 6 passed)",
+"replay msg 8 build_report.json: \"valid\": false, errors 'Component core_lib has no path', ... for all 8 components; recon build_report.json: \"valid\": true",
+"original deps.yaml has 0 occurrences of 'path'; recon deps.yaml: '# `path` is the component directory ...' and 'path: \"components/core_lib\"'; E0: deps.yaml partial lossy"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "software_engineering_task_1959__xGALZzS",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "solution's hand-written dependency_report.json lists optional OpenSSL only under warnings, not in resolved/unresolved; the test requires every spec dependency in one of the two lists",
+"evidence": [
+"AssertionError: Dependency OpenSSL from input not in report; assert 'OpenSSL' in {'Boost', 'JSONParser', 'Threads'} (replay official tests, 1 failed 7 passed)",
+"live recon msg 6: dependency_report.json 'resolved_dependencies': ['Boost', 'Threads'], 'unresolved_dependencies': ['JSONParser'], OpenSSL only in 'warnings', the same file as in the replay",
+"project_spec.json is the same input in both envs; the differing src/include files are not read by this test; no turn with a new error line"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "software_engineering_task_3391__Sxop6eA",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/output (present at start only in recon; E0 dirs were /app, /app/input)",
+"evidence": [
+"AssertionError: pyproject.toml not found; can't open file '/app/output/verify_build.py' (replay official tests, 5 failed)",
+"turn 3 original env: bash: /app/output/pyproject.toml: No such file or directory on cat > /app/output/pyproject.toml; turn 4 same for verify_build.py",
+"sec 3: dirs only in reconstructed: /app/output; source agent ran mkdir -p /app/output (sec 5)"
+],
+"confidence": "high",
+"note": "The completion also added extra /app/input/src and tests files, but the failure is the missing output directory.",
+"part": 1
+},
+{
+"seed": "software_engineering_task_3840__XbiF7Zv",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": false,
+"what": "GTest (libgtest-dev) and python package jsonschema (python3-jsonschema), both apt-installed by completion; the original image has cmake but neither",
+"evidence": [
+"test_complete_build_process: assert len(summary['generated_files']) > 0; E assert 0 > 0 (replay official tests, 1 failed 11 passed)",
+"replay msg 8/20: 'CMake Error ... Could NOT find GTest (missing: GTEST_LIBRARY GTEST_INCLUDE_DIR GTEST_MAIN_LIBRARY)'; msg 28: fixed_generator.py line 12 import jsonschema -> ModuleNotFoundError; final build_summary.json: cmake_configured false, generated_files []",
+"setup.sh: apt-get install -y -qq cmake make g++ python3 python3-jsonschema libgtest-dev"
+],
+"confidence": "high",
+"note": "source_agent_did_it_itself refers to GTest (no install in the source trajectory); the source agent did pip3 install jsonschema itself. The extra completion-created src/api_impl.cpp is not the cause.",
+"part": 1
+},
+{
+"seed": "software_engineering_task_6286__HxshYdN",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "cmake (completion apt-installed cmake; absent in the original image)",
+"evidence": [
+"AssertionError: Missing required file: /app/build_report.json; FileNotFoundError: [Errno 2] No such file or directory: 'cmake' (replay official tests, 3 failed 3 passed)",
+"turn 8 original env: './build.sh: line 19: cmake: command not found'; ls: cannot access 'build' / 'dist'; recon: 'build.sh exit=0 ... Package created: dist/project-1.0.0.tar.gz'",
+"setup.sh: apt-get install -y -qq --no-install-recommends cmake make gcc g++ python3; source agent: apt-get install -y cmake (sec 5)"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "system_administration_task_13809__fAiFMfF",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "nginx (completion apt-installed nginx; absent in the original image)",
+"evidence": [
+"AssertionError: Invalid overall_status: failure; Verification script failed with exit code 1 (replay official tests, 2 failed 4 passed)",
+"turn 5-6 original env: 'bash: nginx: command not found'; '/app/manage_services.sh: line 67: nginx: command not found', 'Error: nginx configuration test failed'; recon verify output overall_status 'success'",
+"setup.sh: apt-get install -y -qq python3 nginx curl procps; source agent: apt-get install -y nginx (sec 5)"
+],
+"confidence": "high",
+"note": "The 'failure' status string is only emitted because nginx is missing; in recon the same script reports 'success'.",
+"part": 1
+},
+{
+"seed": "system_administration_task_19248__49FxQcu",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "status.json timestamp written timezone-aware ('...+00:00'); the test subtracts it from naive datetime.now()",
+"evidence": [
+"TypeError: can't subtract offset-naive and offset-aware datetimes in test_interval_respect (replay official tests, 1 failed 10 passed)",
+"live recon msg 10: status.json \"timestamp\": \"2026-11-27T09:01:47+00:00\" (same format as the replay's \"2026-11-27T23:42:28+00:00\")",
+"instruction example uses a naive timestamp '2024-01-15T10:30:00'; /app has no file differences (sec 3) and no turn with a new error line"
+],
+"confidence": "high",
+"note": null,
+"part": 1
+},
+{
+"seed": "data_processing_task_1640__fjNFChL",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/output (created empty by the completion agent; absent in the original)",
+"evidence": [
+"FileNotFoundError: [Errno 2] No such file or directory: '/app/output/server_summary.json' (replay test-stdout)",
+"turn 2 in original env: script writing /app/output/server_summary.json raises FileNotFoundError; same turn in recon env writes both outputs (bundle s2)",
+"completion.json final: 'Created empty /app/output/ with write permissions so the deliverable location exists'; source agent ran 'mkdir -p /app/output' (bundle s5)"
+],
+"confidence": "high",
+"note": "input_logs.jsonl content also differs (recon 12959 B vs orig 5080 B) but the failure is the missing directory, before any data is read.",
+"part": 2
+},
+{
+"seed": "data_processing_task_4906__jpLqiMs",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "solution sets total_bank_transactions = number of VALID bank records, inconsistent with invalid_records_bank",
+"evidence": [
+"FAILED test_summary_counts_consistent: AssertionError: Bank counts don't add up; assert 6 == (6 + 4) (replay test-stdout)",
+"reconcile.py: 'total_bank_transactions': len(bank) where bank holds only valid records (replay turn with cat > /app/reconcile.py)",
+"live recon run printed the same 'valid bank: 6', 'invalid bank: 4' (live result.json), so the same test would fail in the reconstructed env; no new error lines in original env (bundle s2)"
+],
+"confidence": "high",
+"note": "internal_ledger.csv differs in size but bank-side counts are identical in both envs and the bug is a definitional one.",
+"part": 2
+},
+{
+"seed": "data_querying_task_0712__u4tXgsY",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "Python package rdflib (installed by the completion agent via apt python3-rdflib / pip)",
+"evidence": [
+"FAILED test_output_files_exist: Results CSV file missing; FileNotFoundError '/app/results.csv' (replay test-stdout)",
+"turn 4 in original env: 'ModuleNotFoundError: No module named 'rdflib'' then 'cat: /app/results.csv: No such file or directory' (bundle s2)",
+"completion setup.sh: apt-get install python3 python3-rdflib; pip install --break-system-packages rdflib; source agent ran 'pip3 install rdflib || apt-get install -y python3-rdflib' (bundle s4, s5)"
+],
+"confidence": "high",
+"note": null,
+"part": 2
+},
+{
+"seed": "data_querying_task_2601__28dzkra",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "optimized query in /app/queries.txt starts with '# Optimization ...' comment lines; the test's regex stops the optimized query at the first '\\n#', leaving only PREFIX lines",
+"evidence": [
+"FAILED test_file_format: assert 'SELECT' in 'PREFIX EX: <HTTP://EXAMPLE.ORG/>\\nPREFIX RDFS: ...' (replay test-stdout)",
+"tests/test_outputs.py parse_queries_file: re.search(r'=== OPTIMIZED QUERY ===\\n(.*?)(?:\\n#|$)', ...) (original task tests)",
+"queries.txt is written by a fixed heredoc whose optimized query carries '# Optimization 1: ...' comments (replay result.json, cat > /app/queries.txt turn); identical text would be written and fail the same way in the reconstructed env"
+],
+"confidence": "high",
+"note": "The completion-created /app/run_sparql.py (extra file, C) is missing in the original so the agent's checks errored there, but the written queries.txt does not depend on it; the failure is the comment format vs the brittle regex.",
+"part": 2
+},
+{
+"seed": "data_querying_task_2629__m3jbn6V",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "Python package rdflib (installed by the completion agent: apt python3-rdflib + pip install rdflib)",
+"evidence": [
+"FAILED test_output_exists: Output file not found '/app/output/query_results.json' (replay test-stdout)",
+"turn 3 in original env: python3 /app/query_pubs.py -> 'ModuleNotFoundError: No module named 'rdflib'' (bundle s2); recon env reported rdflib 6.1.1",
+"completion setup.sh: apt-get install python3 python3-pip python3-rdflib; pip install rdflib; source agent ran 'pip install rdflib || apt install -y python3-rdflib' (bundle s4, s5)"
+],
+"confidence": "high",
+"note": "/app/output also pre-existed in recon, but the script calls os.makedirs, so the directory is not the cause.",
+"part": 2
+},
+{
+"seed": "data_querying_task_3018__Jfu9ELL",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "Python package rdflib (installed by the completion agent via apt python3-rdflib)",
+"evidence": [
+"FAILED test_output_files_exist: Results JSON file not found '/app/results/query_results.json' (replay test-stdout)",
+"turn 5 in original env: python3 /app/run_query.py -> 'ModuleNotFoundError: No module named 'rdflib'' (bundle s2); recon env printed 'rdflib 6.1.1'",
+"completion setup.sh: apt-get install -y -qq python3 python3-rdflib; source agent ran 'pip install rdflib' (bundle s4, s5)"
+],
+"confidence": "high",
+"note": null,
+"part": 2
+},
+{
+"seed": "data_querying_task_4159__tkjJ8fg",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "Python package rdflib (installed by the completion agent via apt python3-rdflib)",
+"evidence": [
+"FAILED test_output_files_exist: Missing output file: /app/output/bioinformatics_active.csv; test_output_directory_created: Output directory was not created (replay test-stdout)",
+"turn 3 in original env: python3 /app/solve_queries.py -> 'ModuleNotFoundError: No module named 'rdflib'' (bundle s2); the script's os.makedirs('/app/output') comes after 'from rdflib import Graph', so the missing directory is a cascade",
+"completion setup.sh: apt-get install python3 python3-pip python3-rdflib; source agent ran 'pip install rdflib || apt install -y python3-rdflib' (bundle s4, s5)"
+],
+"confidence": "high",
+"note": "/app/output also pre-existed in recon (completion-created) but the script creates it itself; root cause is the missing package.",
+"part": 2
+},
+{
+"seed": "data_querying_task_4636__ZhgN9bY",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "Python package rdflib (installed by the completion agent via apt python3-rdflib)",
+"evidence": [
+"FAILED test_output_exists: Results CSV file not found '/app/results.csv' (replay test-stdout)",
+"turn 3 in original env: python3 heredoc 'from rdflib import Graph' -> 'ModuleNotFoundError: No module named 'rdflib'' (bundle s2); recon printed 6.1.1",
+"completion setup.sh: apt-get install -y -qq python3 python3-rdflib; source agent ran 'pip3 install rdflib || apt install -y python3-rdflib' (bundle s4, s5)"
+],
+"confidence": "high",
+"note": null,
+"part": 2
+},
+{
+"seed": "data_science_task_0445__epin3dd",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/output (created empty by the completion agent; absent in the original)",
+"evidence": [
+"FAILED: grade_stats.csv missing; FileNotFoundError '/app/output/grade_stats.csv' (replay test-stdout)",
+"turn 4 in original env: python3 /app/analyze_scores.py -> 'FileNotFoundError: [Errno 2] No such file or directory: '/app/output/grade_stats.csv'' while recon printed 'Analysis complete' (bundle s2)",
+"completion.json final: 'Created /app/output/ as an empty, writable directory'; source agent ran 'mkdir -p output' (bundle s5)"
+],
+"confidence": "high",
+"note": "exam_scores.csv content also differs (recon 1742 B vs orig 749 B) but the run never reaches output comparison.",
+"part": 2
+},
+{
+"seed": "data_science_task_0834__XnV3Umi",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "processed_tickets.csv keeps unresolved tickets with NaN resolution_time_hours; the test's (df['resolution_time_hours'] >= 0).all() is False on NaN",
+"evidence": [
+"FAILED test_feature_engineering_logic: assert (df['resolution_time_hours'] >= 0).all() -> assert np.False_ (replay test-stdout)",
+"replay final check: 'shape (30, 18)', 'negative resolution 0', 'total_tickets_analyzed': 25, 'excluded_unresolved': 5 -> 5 NaN rows kept (replay result.json); original tickets.csv has 5 rows with empty resolved_at",
+"recon run: 'processed shape (80, 18) negative resolution 0', 'excluded_unresolved': 10 (live result.json); recon tickets.csv also has empty resolved_at rows, so the same NaN rows and the same test failure would occur there"
+],
+"confidence": "high",
+"note": "The only new error line in the original (cat /app/requirements.txt, a completion-created extra file) is harmless; the solution itself is wrong for this test wherever it runs.",
+"part": 2
+},
+{
+"seed": "data_science_task_10457__mWF552T",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/ab_test_data.csv: completion enlarged it (recon 64243 B vs orig 5362 B) so both groups exceed minimum_sample_size=100; the original's 100 participants leave the groups under 100, triggering a test branch the solution's reasoning text does not satisfy",
+"evidence": [
+"FAILED test_sample_size_validation: assert ('sample' in 'no statistically significant improvement ... (p=0.8407); continue testing or keep control.' or 'size' in ...) (replay test-stdout)",
+"tests: 'if control_count < min_size or treatment_count < min_size: assert ... 'sample' in reasoning or 'size' in reasoning' (original tests/test_outputs.py); replay report: total_participants 100",
+"bundle s3: /app/ab_test_data.csv recon 64243 B vs orig 5362 B; the solution only appends the min-size issue to data_quality_issues and never mentions it in the reasoning (replay analyze_ab_test.py), a path never exercised on the large recon data"
+],
+"confidence": "medium",
+"note": "A latent solution weakness exposed only by the original's small data; D because the completed fixture removed the under-sized condition the test checks, but one could argue F.",
+"part": 2
+},
+{
+"seed": "data_science_task_16329__vfaPLk5",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/ab_test_data.csv: completion enlarged it (recon 98501 B vs orig 3647 B); in the original variant A has 35 users, so the solution's min-100-users validation raises and no outputs are written",
+"evidence": [
+"FAILED test_output_files_exist: Missing output file: /app/day_of_week_analysis.csv (replay test-stdout)",
+"turn 5 in original env: python3 /app/analyze_ab_test.py -> 'ValueError: Variant A has only 35 users, below minimum 100'; recon printed 'Validation passed.' and wrote all outputs (bundle s2)",
+"bundle s3: /app/ab_test_data.csv recon 98501 B vs orig 3647 B; instruction asks to validate 'No variant has fewer than 100 users', which the original data violates"
+],
+"confidence": "high",
+"note": "The original fixture contradicts its own instruction; the completed fixture satisfied it, so the teacher's hard-fail validation never tripped in recon.",
+"part": 2
+},
+{
+"seed": "data_science_task_3742__YQinWZM",
+"primary": "A",
+"secondary": "E",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/output (created empty by the completion agent; absent in the original)",
+"evidence": [
+"FAILED test_output_exists: Missing output file: /app/output/category_summary.csv (replay test-stdout)",
+"original env, both the first and the final run of the analysis heredoc: 'OSError: Cannot save file into a non-existent directory: '/app/output'' (replay result.json); the script never creates the directory",
+"completion.json final: 'Created /app/output/ — empty and writable'; source agent ran 'mkdir -p output' (bundle s5)"
+],
+"confidence": "high",
+"note": "Secondary E: recon base had no pandas so the teacher apt-installed python3-pandas, which in the original (pip numpy 2.x in /usr/local) produced NumPy-1.x/numexpr ImportError noise; the run still died on the missing directory.",
+"part": 2
+},
+{
+"seed": "data_science_task_5097__ttX8VR7",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/ab_test_data.csv: completion replaced the stub with 5,000 users and a Bonferroni-significant winner (recon 130099 B vs orig 2620 B); on the original 100 users nothing is significant, so the summary omits the only term ('adjusted p=') that satisfies the test",
+"evidence": [
+"FAILED test_summary_content: Summary missing statistical terminology (needs one of 'p-value','p value','confidence','adjusted') (replay test-stdout)",
+"original-env summary: 'No treatment variant showed a statistically significant improvement after Bonferroni correction' and CIs written as '95% CI' (replay result.json, cat /app/statistical_summary.txt)",
+"recon summary: 'variant_c: +36.67% relative uplift, adjusted p=0.0052' (live result.json); completion.json: 'variant_c is the sole Bonferroni-significant winner'"
+],
+"confidence": "medium",
+"note": "Same code, different data, different text; the official test is also brittle on wording, so F is a defensible alternative.",
+"part": 2
+},
+{
+"seed": "debugging_task_0187__hPhuhir",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "fixed pipeline still prints 'Processed N events in X seconds' to stdout before the JSON, so json.loads(stdout) fails",
+"evidence": [
+"FAILED test_fixed_pipeline_identical_output: s = 'Processed 96 events in 0.00 seconds\\n{...' -> JSONDecodeError: Expecting value: line 1 column 1 (char 0) (replay test-stdout)",
+"original pipeline.py line 57 and recon pipeline.py line 57 both: print(f\"Processed {total_events} events in {processing_time:.2f} seconds\"); diff of the two files is whitespace only (original task files vs app.tar)",
+"no turn with a new error line in the original env (bundle s2); the same stdout would break the same test in the reconstructed env"
+],
+"confidence": "high",
+"note": "logs.jsonl differs hugely in size (3.4 MB vs 11.6 KB) but the failure is the stdout format the teacher kept.",
+"part": 2
+},
+{
+"seed": "debugging_task_0624__w2JJu4U",
+"primary": "C",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/data/input/file_0000.txt ... file_0999.txt (1000 input files the completion agent generated; the original ships only generate_test_files.py)",
+"evidence": [
+"FAILED test_all_files_processed: Expected 1000 input files, found 0; test_system_runs_correctly: Main script failed with error: float division by zero (replay test-stdout)",
+"turn 1/2 in original env: 'ls: cannot access '/app/data/input': No such file or directory'; turn 3: python3 main.py -> 'ZeroDivisionError: float division by zero' while recon logged 'Found 1000 input files' (bundle s2)",
+"bundle s3/s4: 1001 files only in recon, all created by completion (not in E0); source trajectory: 'We need to generate the input files first, as they don't exist ... python3 generate_test_files.py' (data/seed_rows trajectories)"
+],
+"confidence": "high",
+"note": "The instruction describes /app/data/input as already holding 1000 files, so the solver is not asked to create them; the source agent generated them itself with the shipped script, the R1v teacher never needed to.",
+"part": 2
+},
+{
+"seed": "debugging_task_12188__AJLcJW5",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/tests unit suite: the original's tests/test_basic.py and tests/test_concurrent.py (in E0 from the replay) were replaced by the completion agent's tests/conftest.py + tests/test_file_processor.py, so the teacher's fix was never checked against the real unit tests (which expect 'File: <basename>' and graceful handling of a missing file)",
+"evidence": [
+"FAILED test_unit_tests_pass: Some unit tests failed; inner: assert 'File: test_0.log' in '...File: /tmp/tmptfdleikc/test_0.log...'; FileNotFoundError '/nonexistent/file.log' (replay test-stdout)",
+"turn 7 in original env: python3 -m pytest /app/tests/ shows the test_basic.py failures; the same turn in recon ran only the completion's tests and passed (bundle s2)",
+"E0 listed /app/tests/test_basic.py, /app/tests/test_concurrent.py, /app/bank_simulation.py; app.tar holds only tests/conftest.py and tests/test_file_processor.py (replay.jsonl e0 vs app.tar); completion.json: '/app/tests/: conftest.py + behavioral tests'"
+],
+"confidence": "medium",
+"note": "Protocol gap: the files are absent in recon (replaced) rather than same-path different content; D chosen because the provided test suite differs in content and the failure follows from it.",
+"part": 2
+},
+{
+"seed": "debugging_task_1627__goMUyhy",
+"primary": "D",
+"secondary": null,
+"stage": "replay",
+"source_agent_did_it_itself": null,
+"what": "/app/data_pipeline.py restored by the replay as a lossy copy with whitespace-only blank lines stripped ('                \\n' -> '\\n'), so the teacher's exact-string patch does not match the original file",
+"evidence": [
+"FAILED test_pipeline_performance: Pipeline still contains artificial slowdown 'time.sleep(0.0001)'; test_data_integrity: expected 5 readings, got 1 (replay test-stdout)",
+"turn 5 in original env: patch heredoc -> 'Traceback ... line 10 ... AssertionError' (assert old2 in s); recon printed 'patched' (bundle s2, replay result.json). Checked offline: old matches both files, old2/old3 match only the recon file",
+"original data_pipeline.py line 62 is '                $' (trailing spaces) vs recon blank line; replay.jsonl e0: data_pipeline.py completeness 'partial', partial_kind 'lossy', whitespace_sensitive False"
+],
+"confidence": "high",
+"note": "Completion also added logging lines to the file, but the mismatched hunks fail on whitespace from the replay restore.",
+"part": 2
+},
+{
+"seed": "debugging_task_17574__KnD353H",
+"primary": "A",
+"secondary": "B",
+"stage": "completion",
+"source_agent_did_it_itself": false,
+"what": "/app/output (the completion agent created it with /app/output/.gitkeep; absent in the original)",
+"evidence": [
+"FAILED: Pipeline failed with: ... File \"/app/pipeline_fixed.py\", line 151, in test_mode: with open('/app/output/results.json', 'w') -> FileNotFoundError (replay test-stdout)",
+"bundle s3/s4: dir /app/output and file /app/output/.gitkeep only in recon, not in E0, so created by completion",
+"source trajectory has no mkdir/makedirs (bundle s5 empty; regex search of the raw conversation found none)"
+],
+"confidence": "high",
+"note": "Secondary B: /usr/bin/time (apt 'time', installed by completion) is missing in the original ('bash: /usr/bin/time: No such file or directory'), which only broke the teacher's timing runs.",
+"part": 2
+},
+{
+"seed": "debugging_task_18249__gnb6NQg",
+"primary": "B",
+"secondary": "C",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "Python packages aiofiles and memory_profiler (completion ran pip install -r /app/requirements.txt)",
+"evidence": [
+"FAILED test_output_files_exist: Missing output file: /app/output/error_report.json; test_profile_output: Profile doesn't analyze key areas (replay test-stdout)",
+"turn 5 in original env: rewritten process_logs.py -> 'ModuleNotFoundError: No module named 'aiofiles''; turn 3: '/usr/bin/python3: No module named memory_profiler' (bundle s2)",
+"completion setup.sh: python3 -m pip install --break-system-packages -r /app/requirements.txt; source agent ran 'pip3 install -r requirements.txt' (bundle s4, s5)"
+],
+"confidence": "medium",
+"note": "Secondary C: /app/log_files/4..100.txt were generated by the completion agent (original ships 3 files + generate.py), so in the original the only successful run processed 3 files and test_summary_format fails 'assert 3 == 100'; either cause alone fails the task.",
+"part": 2
+},
+{
+"seed": "debugging_task_2503__sZ5ncjs",
+"primary": "F",
+"secondary": "D",
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "performance_analysis.json uses top-level key 'worker_configurations', not one of the keys the test accepts ('worker_counts','configurations','metrics')",
+"evidence": [
+"FAILED test_performance_analysis_format: assert ('worker_counts' in {'worker_configurations': ...} or 'configurations' in ... or 'metrics' in ...) (replay test-stdout)",
+"the JSON is produced by the teacher's own validate_fix.py, written identically in both envs; this test would fail in the reconstructed env too",
+"secondary D: test_consistency_across_runs fails because original /app/generate_test_files.py line 37 'for placeholder in template.count('{}')' raises TypeError; completion.json: 'restored the corrupted placeholder loop ... -> for _ in range(template.count('{}'))', so the teacher never saw or fixed the bug"
+],
+"confidence": "medium",
+"note": "Two independent failures; the env-independent key-name failure alone sinks the reward, so F is primary, with the completion's bug fix (D, stage completion) as a second, env-caused failure.",
+"part": 2
+},
+{
+"seed": "debugging_task_2638__aS6sxwN",
+"primary": "A",
+"secondary": "D",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/output (the completion agent created it with /app/output/.gitkeep; absent in the original)",
+"evidence": [
+"FAILED: Missing required file: /app/output/analysis.txt; processor: FileNotFoundError '/app/output/processed_stats.tmp' and '/app/output/processed_stats.json' (replay test-stdout)",
+"original env: 'bash: /app/output/analysis.txt: No such file or directory', 'cat: output/report.json: No such file or directory' (replay result.json)",
+"bundle s3/s4: /app/output/.gitkeep only in recon, created by completion; source agent ran 'mkdir -p /app/output' (bundle s5)"
+],
+"confidence": "high",
+"note": "Secondary D: completion rewrote src/processor.py (different intermediate-write code, whitespace), so the teacher's s.replace patches (which also added output_file.parent.mkdir) silently did not apply in the original.",
+"part": 2
+},
+{
+"seed": "debugging_task_3369__JPt24tA",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the teacher's rewritten log_processor.py writes processed_*.log files with only tab-separated entries and drops the 'Processed N entries from <file>' header the test requires",
+"evidence": [
+"FAILED test_processed_files_content: Processed file missing header: /app/output/processed/processed_sample2.log (replay test-stdout)",
+"teacher's cat > /app/log_processor.py: _process_file_sync writes only f\"{entry.ip}\\t{entry.timestamp}...\" lines (live result.json)",
+"recon run: head -3 processed_access_001.log shows the same header-less lines (live result.json), so the test would fail in the reconstructed env too; the shipped log_processor.py line 140 had the header, in both envs"
+],
+"confidence": "high",
+"note": null,
+"part": 2
+},
+{
+"seed": "debugging_task_4047__h8wtKsD",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/expected_output.txt and /app/input_data/file_3,6,7,8,9.txt: the original expected_output.txt is inconsistent with the original inputs (inputs give 203 words, expected has 209; e.g. 'a' 5 vs 3), while the completion made them consistent",
+"evidence": [
+"FAILED test_output_correct: {'a': 5, ...} == {'a': 3, ...}, {'for': 5} != {'for': 4}; test_output_exists: debug_report.txt not found (replay test-stdout)",
+"offline count of original input_data with the script's lower().split(): 'a'=5, 'for'=5, 203 unique vs expected_output.txt 'a'=3, 'for'=4, 209 keys",
+"original env: the teacher's verification loop 'if ! cmp -s output.txt expected_output.txt; then echo MISMATCH; exit 1' killed the shell after the first fixed run (replay ends at message 11 of 15), so debug_report.txt was never written; in recon all runs matched"
+],
+"confidence": "medium",
+"note": "The source agent also had to reverse-engineer the original's inconsistent expected file (trajectory: 'compute_expected.py ... try different tokenizations'); the lock fix itself applied correctly in the original.",
+"part": 2
+},
+{
+"seed": "debugging_task_4617__Y7owKb3",
+"primary": "F",
+"secondary": "D",
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "analysis.txt (a fixed heredoc) never contains the word 'concurrency', which the test requires; env-independent",
+"evidence": [
+"FAILED test_analysis_complete: Analysis missing 'concurrency' discussion (replay test-stdout)",
+"teacher's 'cat > /app/analysis.txt <<'EOF' ... Measured execution time: approximately 5.10 seconds for 50 log files ...' contains no 'concurrency' (live result.json), so this test fails in the reconstructed env too",
+"secondary D: completion generated all 50 test_data logs in '[ts] [LEVEL] msg' format (original 5 files use '[ts] LEVEL msg' and there are only 5), so in the original level_counts is {} and only 5 files are processed (test_results_correct, test_concurrent_execution)"
+],
+"confidence": "medium",
+"note": "The original fixture is internally inconsistent (instruction and expected_output.json assume 50 bracket-format files; only 5 unbracketed files ship); the env difference caused 2 of 3 failures but the third is env-independent.",
+"part": 2
+},
+{
+"seed": "debugging_task_7640__TMW3YNw",
+"primary": "D",
+"secondary": "C",
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/access_large.log: 10 lines in the original (generate_large_log.py ships to produce 500,000), 500,000 lines in recon (69 MB, filled by the completion agent)",
+"evidence": [
+"FAILED test_summary_format: Expected 500000 requests, got 10 (replay test-stdout)",
+"bundle s3: /app/access_large.log recon 69074323 B vs orig 820 B; recon 'wc -l' printed '500000 /app/access_large.log' (bundle s2 turn 1)",
+"source trajectory: 'access_large.log has only 9 lines, but the task mentions 500,000 lines. There's a generate_large_log.py ... We'll need to generate the large log first' (data/seed_rows trajectories); the R1v teacher never ran the generator"
+],
+"confidence": "high",
+"note": "Secondary C: /app/expected_summary.json exists only in recon (completion-created); the teacher's final check read it and raised FileNotFoundError in the original, but that only affected verification.",
+"part": 2
+},
+{
+"seed": "dependency_management_task_0164__HCRLUxB",
+"primary": "E",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "pip's PEP 668 marker /usr/lib/python3.12/EXTERNALLY-MANAGED, deleted by the completion agent in recon; present in the original, so the teacher's plain 'pip install openpyxl' fails there",
+"evidence": [
+"FAILED test_excel_package_installed: No Excel package found; test_verification_script_runs: ModuleNotFoundError: No module named 'openpyxl' (replay test-stdout)",
+"turn 1: original env 'error: externally-managed-environment' vs recon 'Successfully installed et-xmlfile-2.0.0 openpyxl-3.1.5' (bundle s2)",
+"completion setup.sh: 'rm -f /usr/lib/python3.12/EXTERNALLY-MANAGED && pip --version' (bundle s4)"
+],
+"confidence": "high",
+"note": "Protocol misfit: a pip-behaviour (E) difference but caused by the completion agent, not the base image; stage recorded as completion. openpyxl itself was not pre-installed in recon (the teacher installed it), so not B.",
+"part": 2
+},
+{
+"seed": "file_operations_task_1593__6fhiqsw",
+"primary": "D",
+"secondary": "B",
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/archives/*.zip: in the original all four are base64 text ('UEsDBB...'), not zip files; the completion agent rebuilt them as real zip archives (it modified the fully restored data_science.zip and wrote the three path-only ones)",
+"evidence": [
+"FAILED test_output_files_exist: Missing output file: /app/output/projects_metadata.csv (replay test-stdout)",
+"turn 3 in original env: python3 /app/process_archives.py -> 'zipfile.BadZipFile: File is not a zip file' at zipfile.ZipFile(archive_path) (replay result.json); recon printed 'Archives: 4, valid: 3, invalid: 1'",
+"offline: zipfile.is_zipfile() is False for all four original archives, whose first bytes are 'UEsDBBQAAAAIAM...' (base64 of PK\\x03\\x04); bundle s4: completion modified ['/app/archives/data_science.zip']"
+],
+"confidence": "high",
+"note": "Secondary B: unzip was installed by the completion agent and is missing in the original ('bash: unzip: command not found'), which only affected the teacher's inspection commands.",
+"part": 2
+},
+{
+"seed": "file_operations_task_2244__wAzAQEd",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "price_report.txt lines are written in the CATEGORIES list order (electronics, clothing, books, home, sports), not alphabetically as required",
+"evidence": [
+"FAILED test_text_report_format: Line 1 should start with 'books: ', got 'electronics: 10 item...'; test_text_report_content: Total mismatch for books (line-position mismatch) (replay test-stdout)",
+"original-env output: 'electronics: 10 items, $1,789.90 ... sports: ...' (replay result.json)",
+"recon output has the same order: 'electronics: 10 items, $3,944.49, ... books: ... sports: ...' (live result.json), so the test fails there too; no new error lines in the original (bundle s2)"
+],
+"confidence": "high",
+"note": "The 1-byte price-file differences change totals only, not the ordering bug.",
+"part": 2
+},
+{
+"seed": "file_operations_task_4081__8Lh7Grt",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/archive/error_logs.zip: in the original it is base64 text (1016 B, starts 'UEsDBB...'), which the replay restored exactly; the completion agent replaced it with a real 500 B zip",
+"evidence": [
+"FAILED test_output_files_exist: summary.json missing; test_temp_files_cleaned: Temporary files not cleaned: ['error_logs_extract'] (replay test-stdout)",
+"turn 3 in original env: /tmp/process_logs.py -> 'zipfile.BadZipFile: File is not a zip file' at zipfile.ZipFile(ZIP_PATH) (replay result.json); recon printed the full summary",
+"offline: zipfile.is_zipfile() is False for the original error_logs.zip; replay.jsonl e0: completeness 'full', exact 'verified', size 1016; bundle s4: 'fully restored files that completion modified: ['/app/archive/error_logs.zip']'"
+],
+"confidence": "high",
+"note": "The completion agent overwrote a verified-exact restored file; the crash then left the extract dir behind and wrote no outputs.",
+"part": 2
+},
+{
+"seed": "file_operations_task_5415__gTYK3oL",
+"primary": "B",
+"secondary": "D",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "command-line tool unzip (installed by the completion agent with 'apt-get install -y zip unzip')",
+"evidence": [
+"FAILED test_extracted_logs_exist: No log files found in extracted directory; test_output_structure_complete: Extracted logs directory is empty (replay test-stdout)",
+"turn 2 in original env: 'unzip -q /app/log_archive.zip -d /app/tmp_extract' -> 'bash: unzip: command not found'; turn 5: 'wc: '/app/extracted_logs/*.log': No such file or directory' (bundle s2)",
+"completion setup.sh: 'apt-get install -y zip unzip'; source agent ran 'apt-get update && apt-get install -y unzip' (bundle s4, s5)"
+],
+"confidence": "high",
+"note": "Secondary D: the completion also modified the fully restored log_archive.zip and manifest.json (recon 6046 B vs orig 1206 B), but nothing was extracted in the original at all.",
+"part": 2
+},
+{
+"seed": "scientific_computing_task_0566__xY9YEYW",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/output (the completion agent created it with /app/output/.gitkeep; absent in the original)",
+"evidence": [
+"FAILED: Missing file: /app/output/timeseries.csv (replay test-stdout)",
+"turn 2 in original env: python3 /app/simulate.py -> 'FileNotFoundError: [Errno 2] No such file or directory: '/app/output/timeseries.csv''; turn 5: 'ls: cannot access '/app/output'' (bundle s2)",
+"bundle s3/s4: /app/output/.gitkeep only in recon, created by completion; source agent ran 'mkdir -p /app/output' (bundle s5)"
+],
+"confidence": "high",
+"note": null,
+"part": 2
+},
+{
+"seed": "scientific_computing_task_11712__B4ep4ux",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/neural_data.npy: in the original a 77 B text placeholder ('# This file will contain synthetic neural data / # Generated by test setup code'); the completion agent overwrote the restored placeholder with a 21.6 MB pickled dict of real-looking data",
+"evidence": [
+"FAILED: Missing file: /app/results/spike_analysis.json (replay test-stdout)",
+"turn 5 in original env: python3 /app/run_analysis.py -> '_pickle.UnpicklingError: Failed to interpret file PosixPath('/app/neural_data.npy') as a pickle' (invalid load key '#'); recon wrote the full analysis (bundle s2)",
+"bundle s3/s4: neural_data.npy recon 21600484 B vs orig 77 B; 'fully restored files that completion modified: ['/app/neural_data.npy']'"
+],
+"confidence": "high",
+"note": "/app/results also pre-existed in recon, but run_analysis.py creates it (OUT_DIR.mkdir), so the directory is not the cause.",
+"part": 2
+},
+{
+"seed": "scientific_computing_task_16519__pXUUm9T",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the teacher's adaptive integrator never rejects a step (step_sizes.csv all accepted=True), but the test requires both accepted and rejected steps",
+"evidence": [
+"FAILED test_step_sizes_csv_format: Should have both accepted and rejected steps; assert 1 == 2 (replay test-stdout)",
+"recon run printed 'accepted count 10770', 'total steps 10770 rejected 0' (live result.json), so the same test fails in the reconstructed env",
+"bundle s3: the only /app differences are completion-created /app/output/.gitkeep and /app/requirements.txt; no new error lines in the original (bundle s2)"
+],
+"confidence": "high",
+"note": null,
+"part": 2
+},
+{
+"seed": "scientific_computing_task_1782__kM6QhD4",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/reference_data.npy: in the original a 67 B text placeholder ('[Base64 encoded numpy array would go here in actual implementation]'); the completion agent overwrote the restored placeholder with a real 1001-float array",
+"evidence": [
+"FAILED test_output_exists: JSON results file missing '/app/simulation_results.json' (replay test-stdout)",
+"turns 2/3/7 in original env: np.load('/app/reference_data.npy') -> 'ValueError: This file contains pickled (object) data...' so simulation.py dies; recon printed '(1001,) float64' and 'Done. Files written.' (bundle s2)",
+"bundle s3/s4: reference_data.npy recon 8136 B vs orig 67 B; 'fully restored files that completion modified: ['/app/reference_data.npy']'"
+],
+"confidence": "high",
+"note": null,
+"part": 2
+},
+{
+"seed": "scientific_computing_task_3632__tYaTchN",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the teacher deliberately cut trajectory.csv to 2000 data rows (t=0..19.99) after reading 'Trajectory CSV has 2001 rows (including header)'; the test wants 2001 data rows",
+"evidence": [
+"FAILED test_trajectory_format: Expected 2001 rows, got 2000 (replay test-stdout)",
+"recon: 'Modify the script to produce exactly 2000 data rows (header + 2000 = 2001 total lines)' and patch 't = np.arange(n_steps) * dt' (live result.json); same output in both envs",
+"bundle s3: only completion-created /app/output/.gitkeep and /app/requirements.txt differ; no new error lines in the original (bundle s2)"
+],
+"confidence": "high",
+"note": "The instruction's '2001 rows (including header)' conflicts with the test; an env-independent misreading.",
+"part": 2
+},
+{
+"seed": "scientific_computing_task_4508__aWNZAer",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the test requires model A+B+C to stay at its initial total (1e-6), which A+B->C kinetics does not conserve; the teacher (correctly for the chemistry) dropped that invariant, so its model output fails the test",
+"evidence": [
+"FAILED test_mass_conservation: Mass not conserved. Max deviation: 0.5079799049865112 (replay test-stdout)",
+"recon run: 'The script currently fails validation because it incorrectly checks A+B+C conservation, but the reaction A+B->C conserves A+...' and the check was replaced (live result.json); same code and same kinetics_data.json in both envs, so the recon output would fail the same test",
+"bundle s3: only /app/requirements.txt and /app/output differ; the output files were created in the original (test_output_files_exist PASSED)"
+],
+"confidence": "high",
+"note": "Test arguably wrong about the chemistry; env-independent either way.",
+"part": 2
+},
+{
+"seed": "scientific_computing_task_5883__VDk9iq9",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "summary.json 'simulation_parameters' is a flat dict (mass, length, damping, ...), while the test reads simulation_parameters['pendulum']['damping'] (the nested config.json layout)",
+"evidence": [
+"FAILED test_oscillation_detection: KeyError: 'pendulum' at summary['simulation_parameters']['pendulum']['damping'] (replay test-stdout)",
+"teacher's simulate_pendulum.py builds 'simulation_parameters': {'mass': m, 'length': L, 'damping': b, ...} and the recon output shows the same flat dict (live result.json)",
+"bundle s3: config.json identical in both envs; only completion-created /app/requirements.txt and /app/output/.gitkeep differ"
+],
+"confidence": "high",
+"note": null,
+"part": 2
+},
+{
+"seed": "security_task_0311__jekUh4v",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "/app/output (also /app/deploy, /app/security_tests), created empty by the completion agent; absent in the original",
+"evidence": [
+"FAILED test_output_correct: Forensic report not found at /app/output/forensic_report.txt (replay test-stdout)",
+"turn 9 in original env: cat > /app/output/forensic_report.txt -> 'bash: /app/output/forensic_report.txt: No such file or directory'; turn 10: FileNotFoundError '/app/deploy/patch_manifest.json' (bundle s2)",
+"bundle s3/s4: dirs /app/deploy, /app/output, /app/security_tests only in recon and not E0 dirs; source agent ran 'mkdir -p /app/output /app/security_tests /app/deploy' (bundle s5)"
+],
+"confidence": "high",
+"note": "The 'No matching distribution found for shlex' lines come from the verifier's dependency install and are unrelated.",
+"part": 2
+},
+{
+"seed": "security_task_12904__Kerr3V5",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "security_report.md never contains the literal phrase 'line numbers' (it uses a section '## Exact Vulnerable Lines'), which the test checks for",
+"evidence": [
+"FAILED test_output_correct: Missing section in report: line numbers (replay test-stdout)",
+"the report is a fixed heredoc 'cat > /app/analysis/security_report.md' with '## Exact Vulnerable Lines / - **Line 34:** ...'; identical in live and replay result.json, no 'line numbers' substring",
+"no new error lines in the original (bundle s2); the only /app difference is file_upload.py size (2079 vs 2131 B), which the test's phrase check does not depend on"
+],
+"confidence": "high",
+"note": null,
+"part": 2
+},
+{
+"seed": "security_task_3164__cM3CdSa",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the teacher's /app/sanitizer.py defines sanitize(), but the hidden test imports sanitize_input (a name the instruction never gives)",
+"evidence": [
+"FAILED test_vulnerability_fixed / test_output_correct / test_sanitizer_implementation: ImportError: cannot import name 'sanitize_input' from 'sanitizer' (replay test-stdout)",
+"teacher's cat > /app/sanitizer.py defines 'def sanitize(value):' (live result.json); same file written in both envs",
+"instruction.md never names sanitize_input; tests/test_outputs.py line 43 'from sanitizer import sanitize_input'"
+],
+"confidence": "high",
+"note": "users.db/schema.sql and login_handler.py differ between envs but play no part in the failure.",
+"part": 2
+},
+{
+"seed": "software_engineering_task_0060__kfTd86Y",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the teacher's build.sh runs the tests via 'ctest --output-on-failure', which does not echo the test binary's 'All tests passed!' to stdout as the test requires",
+"evidence": [
+"FAILED: Test program did not output expected success message; stdout ends '100% tests passed, 0 tests failed out of 1' (replay test-stdout)",
+"teacher's build.sh: 'ctest --output-on-failure' (live result.json); the recon build.sh output also showed only '100% tests passed' and the teacher ran /app/build/test_matrix separately to see 'All tests passed!'",
+"both original and recon tests/test_matrix.cpp print 'All tests passed!' (line 56); no new error lines in the original (bundle s2)"
+],
+"confidence": "high",
+"note": "The 'libopenblas-dev' pip error comes from the verifier's dependency install and is unrelated.",
+"part": 2
+},
+{
+"seed": "software_engineering_task_10845__dL5z42h",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "Python package jinja2 (apt python3-jinja2) and the cmake tool, both installed by the completion agent",
+"evidence": [
+"FAILED test_generated_c_file: module.c not generated; test_cmake_build: CMake build failed - libfastmath.so not found (replay test-stdout)",
+"turn 3 in original env: 'ModuleNotFoundError: No module named 'jinja2'', 'Error: Jinja2 is required', 'bash: cmake: command not found'; turn 4: 'cc1: fatal error: /app/build/module.c: No such file or directory' (bundle s2)",
+"completion setup.sh: apt-get install python3-jinja2 cmake gcc make ...; source agent ran 'apt-get update && apt-get install -y cmake make' and planned 'install jinja2 if needed' (bundle s4, s5; raw trajectory)"
+],
+"confidence": "high",
+"note": "source_agent_did_it_itself is true for cmake (explicit apt install); for jinja2 the trajectory only shows the plan to install it.",
+"part": 2
+},
+{
+"seed": "software_engineering_task_16832__PJqKfzN",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "the cmake tool (completion installed build-essential cmake libjansson-dev pkg-config)",
+"evidence": [
+"FAILED test_files_exist: Build directory not created; test_cmake_configuration: FileNotFoundError: 'cmake' (replay test-stdout)",
+"turn 3 in original env: 'bash: cmake: command not found' then 'Failed to load library: /app/build/libprocessor.so: cannot open shared object file' (bundle s2)",
+"completion setup.sh: apt-get install build-essential cmake libjansson-dev python3 pkg-config; source agent ran 'apt-get update && apt-get install -y cmake make gcc libjansson-dev' (bundle s4, s5)"
+],
+"confidence": "high",
+"note": null,
+"part": 2
+},
+{
+"seed": "software_engineering_task_2640__yrfAwqT",
+"primary": "E",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "pip's PEP 668 marker /usr/lib/python3.12/EXTERNALLY-MANAGED, removed by the completion agent in recon; present in the original, so verify_build.py's plain 'python -m pip install -r requirements.txt' fails there",
+"evidence": [
+"FAILED test_verify_build_script_runs: Build script failed with return code 1; test_build_report_valid: got 'BUILD STATUS: FAILURE' (replay test-stdout)",
+"original env, even after the count_tests fix: 'BUILD STATUS: FAILURE / TESTS PASSED: 0 / TESTS FAILED: 0' (pytest never ran, so an install step failed); recon after the same fix: 'BUILD STATUS: SUCCESS', 6 passed (replay vs live result.json)",
+"completion transcript.jsonl: Bash 'rm -f /usr/lib/python3.12/EXTERNALLY-MANAGED && ln -sf /usr/bin/python3 /usr/local/bin/python ...' after reasoning 'verify_build.py running pip install -r requirements.txt would fail with externally-managed-environment' (not in setup.sh)"
+],
+"confidence": "medium",
+"note": "verify_build.py writes its ERROR lines to a list it never outputs, so the exact pip error in the original is inferred, not seen; protocol misfit as in other completion-made pip changes (E with stage completion).",
+"part": 2
+},
+{
+"seed": "software_engineering_task_3654__sjaPiSF",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": false,
+"what": "the 'python' command (apt python-is-python3, installed by the completion agent); the original has only python3",
+"evidence": [
+"FAILED test_validation_script_runs: validate_build.py line 86 'TypeError: unsupported operand type(s) for -: 'list' and 'set''; test_validation_report_exists: validation_report.json not found (replay test-stdout)",
+"turn 4 in original env: the teacher's fix 'python - <<'PY' ... s.replace(... return sorted(set(REQUI...' and 'python validate_build.py' -> 'bash: python: command not found' (twice); recon printed the report (bundle s2)",
+"completion setup.sh: 'apt-get install -y -qq python-is-python3 ... python --version' (bundle s4); source agent shows no install of it (bundle s5 empty)"
+],
+"confidence": "high",
+"note": "The bug being fixed is the teacher's own; in the original the fix never ran because 'python' does not exist.",
+"part": 2
+},
+{
+"seed": "software_engineering_task_4788__sM8ZTPw",
+"primary": "F",
+"secondary": "D",
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "setup.py uses 'from setuptools import find_packages, setup', which does not contain the literal 'from setuptools import setup' (or 'import setuptools') the test requires",
+"evidence": [
+"FAILED test_setup_py_valid: assert ('from setuptools import setup' in 'from pathlib import Path\\n\\nfrom setuptools import find_packages, setup ...' or 'import setuptools' in ...) (replay test-stdout)",
+"setup.py is written by the teacher's heredoc and is identical in both envs, so this test fails in the reconstructed env too",
+"secondary D: test_build_process_completes fails on the original's own tests/test_utils.py ('assert 'a: 1' in \"{'a': 1, 'b': 2}\"' against the shipped 115 B utils.py stub); the completion agent wrote all six package/test files (data_processor/*.py, tests/*.py) with different content, so the teacher never saw that test"
+],
+"confidence": "medium",
+"note": "Two failures; the env-independent one alone sinks the reward.",
+"part": 2
+},
+{
+"seed": "software_engineering_task_8810__PBhfGu5",
+"primary": "F",
+"secondary": "D",
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "install.sh begins with '#!/usr/bin/env bash' but the test requires it to start with '#!/bin/bash'",
+"evidence": [
+"FAILED test_install_script: install.sh should start with #!/bin/bash (replay test-stdout)",
+"teacher's 'cat > /app/install.sh <<'EOF'\\n#!/usr/bin/env bash ...' (replay/live result.json), the same in both envs, so this fails in the reconstructed env too",
+"secondary D: test_cmake_configuration fails with ''calculate_distance' was not declared in this scope' because the original geom.h lacks the declaration, while the completion agent's geom.h adds 'extern \"C\" double calculate_distance(...)' (diff of original geom.h vs app.tar), so the teacher never had to add it"
+],
+"confidence": "medium",
+"note": "cmake was also missing in the original for the teacher's own runs (completion installed it), but the verifier installs it; the decisive failures are the shebang (F) and the header (D).",
+"part": 2
+},
+{
+"seed": "system_administration_task_17422__QzFec5x",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/web_server.py: the replay restored a lossy partial copy and the completion agent rewrote it into a different, working server (recon 3962 B vs orig 3164 B); the original server's request handling drops connections, so every health check fails there",
+"evidence": [
+"FAILED test_service_management_script: 'RemoteDisconnected('Remote end closed connection without response')', Server not responding on port 8080; test_log_analyzer: '/app/web_server.log' missing (replay test-stdout)",
+"original env: 'Web server started (PID 182)', then 'Health check 1/5 ... 5/5', 'Health check failed.', 'Skipping log analyzer'; recon: all checks passed and log_summary.json was written (replay vs live result.json)",
+"diff original vs app.tar web_server.py: original log_message uses self.code/self.responses and a logging FileHandler on web_server.log; the completion version replaces it with its own _write_access_log; replay.jsonl e0: web_server.py completeness 'partial', partial_kind 'lossy'"
+],
+"confidence": "medium",
+"note": "I did not run the original server; the handler-crash mechanism is inferred from the dropped connections and the rewritten log_message, but the env difference is the server file either way.",
+"part": 2
+},
+{
+"seed": "system_administration_task_8034__8LTr2sH",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "Python package psutil (apt python3-psutil, installed by the completion agent)",
+"evidence": [
+"FAILED test_output_files_exist: dashboard.json not found '/app/output/dashboard.json' (replay test-stdout)",
+"turn 2 in original env: python3 /app/health_monitor.py -> 'ModuleNotFoundError: No module named 'psutil''; recon printed 'Checked 7 services: 4 healthy, 3 alerts generated' (bundle s2)",
+"completion setup.sh: apt-get install python3 python3-psutil python3-requests; source agent ran 'apt-get update && apt-get install -y python3-psutil' (bundle s4, s5)"
+],
+"confidence": "high",
+"note": "/app/output also pre-existed in recon, but health_monitor.py calls os.makedirs(OUTPUT_DIR), so the directory is not the cause.",
+"part": 2
+},
+{
+"seed": "data_processing_task_3605__JgkqLnZ",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "final script deliberately drops the empty department from dept_summary.csv; row 105 (empty department) exists in both the original and reconstructed employees.csv",
+"evidence": [
+"FAILED test_consistency - AssertionError: Department mismatch between JSON and CSV; Extra items in the left set: '' (replay test-stdout)",
+"turn 4 analysis: 'row 105 has an empty department ... I'll exclude the blank department' and the script filters empty dept (live trial assistant turn 4)",
+"employees.csv differs only after line 20 (recon adds blank line and rows 121-124); row '105,Charlie Wilson,,82000' is in both (app.tar vs environment/files)"
+],
+"confidence": "medium",
+"note": "The content difference (extra rows, blank line) changed counts but not the failing assertion; the failure comes from a solver choice that would fail in either env.",
+"part": 3
+},
+{
+"seed": "data_querying_task_0372__dvZgJAY",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion ran apt-get install python3-rdflib); /app/output also pre-exists in recon but the script makes it with os.makedirs, so it is not the cause",
+"evidence": [
+"FAILED test_output_files_exist - Missing output file: /app/output/query1_renaissance_figures.json (replay test-stdout)",
+"turn 1 in original env: 'ModuleNotFoundError: No module named 'rdflib'' vs recon '6.1.1'; turn 11 python3 /app/analyze_kg.py -> ModuleNotFoundError: No module named 'rdflib' (replay)",
+"setup.sh: 'apt-get install -y -qq python3 python3-pip python3-rdflib'; source trajectory: 'pip install rdflib || apt-get update && apt-get install -y python3-rdflib'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "data_querying_task_1029__nrfxQ4B",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion ran apt-get install python3-rdflib)",
+"evidence": [
+"FAILED test_output_exists - CSV output file missing /app/query_results.csv (replay test-stdout)",
+"turn 3 in original env: 'ModuleNotFoundError: No module named 'rdflib'' when running the query script; recon printed rows (replay vs live)",
+"setup.sh: 'apt-get install -y -qq python3 python3-pip python3-rdflib'; source trajectory: 'pip3 install rdflib || ... apt install -y python3-rdflib'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "data_querying_task_2609__Akn3gVn",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion ran apt-get install python3-rdflib)",
+"evidence": [
+"FAILED test_results_file_exists - results.json file not found (replay test-stdout)",
+"turn 2 in original env: 'ModuleNotFoundError: No module named 'rdflib'' from the script that writes /app/results.json; recon printed the results (replay vs live)",
+"setup.sh: 'apt-get install -y -qq python3-rdflib'; source trajectory: 'pip install rdflib || apt update && apt install -y python3-rdflib'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "data_querying_task_2682__L6oT6ji",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion ran apt-get install python3-rdflib)",
+"evidence": [
+"FAILED test_files_exist - Missing file: /app/results.json (replay test-stdout)",
+"turn 1 original env: 'rdflib not available: No module named 'rdflib'' vs recon 'rdflib available 6.1.1'; turn 9 script that writes results.json fails the same way (replay)",
+"setup.sh: 'apt-get install -y -qq python3 python3-rdflib'; source trajectory: 'pip3 install rdflib || apt-get update && apt-get install -y python3-rdflib'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "data_querying_task_3636__7XCSb5T",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion ran apt-get install python3-rdflib)",
+"evidence": [
+"FAILED test_output_exists - Missing files: ['/app/results.json'] (replay test-stdout)",
+"turn 8 original env: 'ModuleNotFoundError: No module named 'rdflib'' from the script that writes /app/results.json (replay)",
+"setup.sh: 'apt-get install -y -qq python3-rdflib'; source trajectory: 'pip3 install --break-system-packages rdflib'"
+],
+"confidence": "high",
+"note": "movies.ttl also differs in size (recon 33795 B vs orig 4634 B), but the run never got past the import.",
+"part": 3
+},
+{
+"seed": "data_querying_task_4244__ySjKwCJ",
+"primary": "B",
+"secondary": "C",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion ran apt-get install python3-rdflib); secondary: completion also created /app/sparql_runner.py, /app/requirements.txt and /app/queries/ that the solver used early on",
+"evidence": [
+"FAILED test_output_exists - Output file not found /app/influential_users.json (replay test-stdout)",
+"turn 6 original env: 'python3 /app/generate_influential_users.py' -> 'ModuleNotFoundError: No module named 'rdflib'' (replay); recon ran it",
+"setup.sh: 'apt-get install -y -qq python3 python3-pip python3-rdflib jq'; source trajectory: 'pip install --break-system-packages rdflib'; turns 2-4 original: 'can't open file '/app/sparql_runner.py'' (extra file, not decisive)"
+],
+"confidence": "high",
+"note": "In recon the script produced an empty influential_users list, so it might have failed the content tests anyway; the file-missing failure is the rdflib cascade.",
+"part": 3
+},
+{
+"seed": "data_querying_task_4914__9DQjfoZ",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "python package rdflib (completion ran apt-get install python3-rdflib)",
+"evidence": [
+"FAILED test_all_files_exist - Missing file: /app/analysis.json (replay test-stdout)",
+"turn 4 original env: 'python3 /app/analyze.py' -> 'ModuleNotFoundError: No module named 'rdflib'', 'cat: /app/analysis.json: No such file or directory' (replay)",
+"setup.sh: 'apt-get install -y -qq python3 python3-rdflib'; source trajectory: 'pip3 install rdflib ... || apt-get install -y python3-rdflib'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "data_science_task_0492__QgnZ5WS",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "directory /app/output pre-exists in recon, not in original; analyze_logs.py writes into it without creating it",
+"evidence": [
+"FAILED - Missing output file: /app/output/endpoint_metrics.csv (replay test-stdout)",
+"turn 2 original env: analyze_logs.py line 102 'FileNotFoundError: [Errno 2] No such file or directory: '/app/output/endpoint_metrics.csv''; turn 3 'ls: cannot access '/app/output'' (replay)",
+"bundle s3: 'dirs only in reconstructed: /app/output'; completion.json final: '`/app/output` exists but is empty' (completion created it, not in E0 dirs); source trajectory: 'mkdir -p /app/output'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "data_science_task_0993__qNkKyYY",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "directory /app/output, created by the completion agent, absent in the original; run_analysis.py saves into it without creating it",
+"evidence": [
+"FAILED - Cleaned data file not found /app/output/experiment_cleaned.csv (replay test-stdout)",
+"turn 5 original env: 'OSError: Cannot save file into a non-existent directory: '/app/output'', 'ls: cannot access '/app/output'' (replay)",
+"completion.json final: 'created `/app/output` with ownership aligned to the workspace'; source trajectory: 'mkdir -p output'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "data_science_task_11360__x7htQoq",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "solution does not clip the normal-approximation CI to [0,1]; the official test expects max(0, p - 1.96 se)",
+"evidence": [
+"FAILED test_confidence_interval_accuracy - CI lower bound incorrect for A on 2024-03-01; abs(-0.2001 - 0) (replay test-stdout)",
+"analyze_ab_test.py: \"daily['ci_lower'] = daily['conversion_rate'] - 1.96*daily['se']\" with no clipping (live turn 3)",
+"reconstructed ab_test_events.csv also gives 2024-03-01 A: n=3, 1 conversion, lower bound -0.2 (computed from app.tar), so the same test fails there too"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "data_science_task_2187__ThpUzpz",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "weekly_retention stores a list per group instead of the single rate {A: rate, B: rate} the instruction asks for",
+"evidence": [
+"FAILED test_retention_calculation - TypeError: '<=' not supported between instances of 'int' and 'list' at assert 0 <= rate <= 100 (replay test-stdout)",
+"instruction: 'weekly_retention: Dictionary mapping cohort_week -> {A: rate, B: rate}'",
+"min signup_date is 2024-01-01 in both the original and reconstructed signups.csv, so the test reaches the same list-valued entry in either env"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "data_science_task_4039__ja3XceZ",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/experiment_data.csv: completion expanded it to 5000 users per group; the original has 150 per group, so the solver's hard 'at least 1000 users' check raises and no report is written",
+"evidence": [
+"FAILED test_report_exists - Report file not found /app/analysis_report.json (replay test-stdout)",
+"turn 2 original env: 'ValueError: Control has fewer than 1000 users' (replay); recon printed the report with control_sample_size 5000",
+"original experiment_data.csv has 150 Control / 150 Variant rows (environment/files) vs recon 348928 B, 5000 per group; instruction line 8: 'Both groups ... have at least 1000 users each'"
+],
+"confidence": "high",
+"note": "The instruction asks for the 1000-user validation, so the solver's raise is a reasonable reading that only the original's small data exposes.",
+"part": 3
+},
+{
+"seed": "debugging_task_0032__TLFYMVT",
+"primary": "F",
+"secondary": "D",
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "solution leaves the dropped-first-row bug (99 of 100 records) in both envs; secondary D: data_processor.py differs (orig 'import pandas  # Bug: ...' vs recon bare 'import pandas'), so the solver's replace('import pandas\\n','') did not apply in the original",
+"evidence": [
+"FAILED test_final_output_correct - Expected 100 records, got 99 (replay test-stdout; the test re-runs the scripts with pandas available)",
+"live recon turn 3: 'Processed 99 records', results.json total_records 99 (recon data.csv also has 100 rows), so this test fails in the reconstructed env as well",
+"replay turn 3: 'import pandas  # Bug: Unnecessary import that causes issues' -> ModuleNotFoundError: No module named 'pandas'; completion.json: 'Removed bug-annotating comments'"
+],
+"confidence": "medium",
+"note": "Two of three failing tests (results.json missing) come from the D edit mismatch, but the 99-record failure is environment-independent, so the case would fail anyway.",
+"part": 3
+},
+{
+"seed": "debugging_task_0535__jwmy88f",
+"primary": "C",
+"secondary": "D",
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "10 log files under /app/logs/{app,archive,mixed,services,system} created by the completion agent (original has none); the solver's /app/test_fix.py hard-codes their counts. Secondary D: completion rewrote leaky_processor.py's summary key 'processing_time_ms' to 'processing_time_seconds', and the solver kept the seconds key",
+"evidence": [
+"FAILED test_validation_script_runs - /app/test_fix.py returncode 1, 'output_correct': false, 'files_processed': 5; FAILED test_output_format - Missing 'processing_time_ms' in summary (replay test-stdout)",
+"test_fix.py (live turn 24): ok=(summary.total_files==10 and total_lines==1137920 and severity_counts=={'ERROR':109547,...}), numbers from the recon-only log files",
+"fdiff leaky_processor.py: orig \"'processing_time_ms': 0  # Placeholder\" vs recon \"'processing_time_seconds': round(elapsed, 2)\"; bundle s4: the 10 .log files are new in the completed env"
+],
+"confidence": "medium",
+"note": "The instruction itself names processing_time_seconds, so the solver might have used that key in the original too; the hard-coded file counts are the clearer env cause.",
+"part": 3
+},
+{
+"seed": "debugging_task_0861__F5687iL",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/expected_output.json and /app/sensor_data.json: completion found the original expected averages inconsistent with the data, quantized the data and regenerated the expected averages; the solver's plain-mean pipeline matches recon expected but not the original's (21.645 vs true mean 21.71)",
+"evidence": [
+"FAILED test_output_correct - Value mismatch for temperature.avg_value: 21.71 != 21.645 (replay test-stdout)",
+"completion.json final: 'the provided expected_output.json averages did not match sensor_data.json ... I quantized non-integer measurements ... and regenerated the expected averages'",
+"fdiff expected_output.json: orig avg 21.645 vs recon 21.7125; original temperature measurements average 21.71 (computed from environment/files)"
+],
+"confidence": "high",
+"note": "The original fixture is internally inconsistent; the O teacher run had to match expected_output.json deliberately, which the cleaned-up recon fixture never required.",
+"part": 3
+},
+{
+"seed": "debugging_task_12195__5XntXD5",
+"primary": "D",
+"secondary": null,
+"stage": "replay",
+"source_agent_did_it_itself": null,
+"what": "/app/pipeline.py restored without the trailing whitespace on blank lines that the original has, so the solver's exact-string patch (old process_data block) does not apply; the slow pipeline then hangs pytest and the later heredocs (debug_report.json) never run",
+"evidence": [
+"FAILED test_output_files_exist - Debug report must exist; test_performance_improvement - Processing too slow: 107.39s (replay test-stdout)",
+"turn 20 original env: 'python3 /tmp/patch_pipeline.py' -> 'old process_data block not found' vs recon 'pipeline.py updated successfully'; turn 23-24 original: commands echoed into a stuck terminal",
+"fdiff pipeline.py: only whitespace differences ('-        ' / '+' on blank lines); pipeline.py is in E0 and completion did not modify it"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "debugging_task_16790__N9ewaNS",
+"primary": "A",
+"secondary": "B",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "directory /app/output, created by the completion agent; secondary: /usr/bin/time (apt package 'time') installed by completion and used in the command that writes stats.json",
+"evidence": [
+"FAILED test_output_files_exist - Statistics JSON not found /app/output/stats.json; analysis.txt also missing (replay test-stdout)",
+"turn 6 original env: 'bash: /app/output/stats.json: No such file or directory' plus 'bash: /usr/bin/time: No such file or directory' in turns 2 and 5 (replay)",
+"completion.json final: 'Installed Python 3.12 with the python alias plus /usr/bin/time; /app/output/ exists empty'; setup.sh 'apt-get install -y -qq python-is-python3 time'; source trajectory: 'mkdir -p /app/output'"
+],
+"confidence": "high",
+"note": "Source agent created /app/output itself; no source install of time was listed.",
+"part": 3
+},
+{
+"seed": "debugging_task_1791__Ed7Ru4p",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/sample_transactions.json: completion added three withdrawals (acc_0 125, acc_4 200, acc_8 200) so that the net deposits cancel; with the original file a correct process_transactions leaves 10525 > 10000 and test_load_from_file fails",
+"evidence": [
+"FAILED test_bank_tests_pass - tests/test_bank.py::test_load_from_file assert 10525 <= 10000 (replay test-stdout)",
+"turn 4/6 original env: 'tests/test_bank.py:166: AssertionError' vs recon '7 passed' (replay vs live)",
+"fdiff sample_transactions.json: '+ withdraw acc_0 125', '+ withdraw acc_4 200', '+ withdraw acc_8 200'; bundle s4: fully restored file that completion modified"
+],
+"confidence": "high",
+"note": "The original fixture plus test are inconsistent for a straightforward implementation; completion repaired the fixture, removing the trap.",
+"part": 3
+},
+{
+"seed": "debugging_task_18496__cRcNezz",
+"primary": "C",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "the 1000 files /app/input_files/input_0000.json ... input_0999.json, generated by the completion agent via generate.py; the original ships only generate.py, so the solver's pipeline found 0 files",
+"evidence": [
+"FAILED test_script_performance - Processed 0 files, expected 1000; test_output_files_created - Found 0 output files (replay test-stdout)",
+"turn 4/9 original env: 'Found 0 files to process ... Files processed: 0' vs recon 'Found 1000 files to process' (replay vs live)",
+"completion.json final: 'completed /app/input_files/generate.py; generated 1000 input JSON files'; original environment/files has only input_files/generate.py"
+],
+"confidence": "high",
+"note": "The instruction says input_files contains 1000 JSON files, so the solver had no reason to generate them in recon.",
+"part": 3
+},
+{
+"seed": "debugging_task_2517__w7wweRb",
+"primary": "A",
+"secondary": "B",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "directories /app/debug and /app/output (completion created them with .gitkeep files); secondary: psutil/objgraph installed by completion and used in profiling turns",
+"evidence": [
+"FAILED test_memory_report_exists - Memory report not found /app/debug/memory_report.txt; test_analysis_json_exists - /app/debug/analysis.json (replay test-stdout)",
+"turn 6 original env: 'tee: debug/memory_trace.txt: No such file or directory', 'can't open file '/app/debug/profile_memory.py''; turn 10 'No such file or directory: 'output/processed.txt'', 'No module named 'objgraph'' (replay)",
+"bundle s4: /app/debug/.gitkeep and /app/output/.gitkeep new in completed env; setup.sh 'apt-get install -y -qq python3-objgraph python3-memory-profiler python3-psutil'; source trajectory: 'mkdir -p debug output'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "debugging_task_2750__7CcjNLf",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/package_data.json (completion modified: 5 packages with dict-style deps vs the original's 20 packages) and /app/analyze_packages.py (recon has dep['name'] code the original lacks); the solver's exact-string patches assert-fail on the original code and the original data yields 20 packages",
+"evidence": [
+"FAILED test_output_correct - Line 3 mismatch: got 'Total packages processed: 20', expected 'Total packages processed: 5' (replay test-stdout)",
+"turns 3-4 original env: patch script 'assert old in s' -> 'AssertionError'; report shows 'Total packages processed: 20' vs recon '5' (replay vs live)",
+"fdiff: package_data.json orig 1536 B with numpy/pandas/flask/django... vs recon 504 B; analyze_packages.py orig 'results['unique_deps'].add(dep)' vs recon 'dep_name = dep['name']'; bundle s4: package_data.json is a fully restored file that completion modified"
+],
+"confidence": "medium",
+"note": "analyze_packages.py was not flagged as modified by completion, so part of the code mismatch may come from the replay restore; the decisive count (20 vs 5) comes from the data file.",
+"part": 3
+},
+{
+"seed": "debugging_task_3608__5KRfuPG",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the solver writes performance.json with speedup_percentage 71.29 measured as (orig-fixed)/orig, a metric that cannot reach the test's >= 100 threshold in any env",
+"evidence": [
+"FAILED test_performance_improvement - Insufficient speedup: 71.29% (need at least 100%) (replay test-stdout)",
+"live recon turn 7: 'SPEEDUP_PERCENT 71.29' computed as (mean(orig)-mean(fixed))/mean(orig)*100; the same 71.29 is what the replay's performance.json carries",
+"original env replay turn 7 measured only 27.49, but the reported 71.29 already fails the threshold in recon"
+],
+"confidence": "high",
+"note": "The data and pipeline.py differ between envs, but the failing value is the recon-hardcoded number, which fails anyway.",
+"part": 3
+},
+{
+"seed": "debugging_task_4080__NPMPvYi",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/config.json and /app/process_data.py written from scratch by the completion agent with different fields (input_file, output_file, has_header, ...) than the original (threshold, enabled, output_path); the solver's config_fixed.json lacks the original's required fields",
+"evidence": [
+"FAILED test_config_is_valid_json - Missing 'threshold' field; test_output_files_exist - summary.txt not found (replay test-stdout)",
+"turn 2 original env: 'python3 /app/process_data.py' -> 'Missing required field: threshold', 'Failed to load configuration'; 'cat: /app/output/summary.txt: No such file or directory' (replay)",
+"fdiff config.json: orig '\"threshold\": \"0\"', '\"enabled\": \"true\"', '\"output_path\": \"output/summary.txt\"' vs recon input_file/output_file/has_header/min_valid_value/precision; completion.json: 'Created: ... /app/config.json ... /app/process_data.py'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "debugging_task_4778__dkJbxWy",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/dependency_analyzer.py, /app/requirements.txt and /app/dev_requirements.txt were written by the completion agent (different code and package lists); the solver's exact-string patches ('Target block not found') do not apply to the original analyzer, which keeps reporting 3 dependencies",
+"evidence": [
+"FAILED test_output_correct - Expected 5 dependencies, got 3 (replay test-stdout)",
+"turns 2-3 original env: 'Target block not found', report 'total_dependencies': 3 vs recon 'Analyzed 5 unique dependencies' (replay vs live)",
+"completion.json: n_files_e0 0, final lists dependency_analyzer.py, requirements.txt (flask/requests/sqlalchemy) and dev_requirements.txt as written; original requirements.txt is requests/numpy/pandas"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "debugging_task_9250__KmCPPxi",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/data/data_01.json ... data_49.json: completion rebuilt them with values tuned to match expected_stats.json (sum 2745); the original files sum to 2613, so the solver's correct aggregation mismatches the original expected file",
+"evidence": [
+"FAILED test_stats_correct - Value mismatch at total_sum: 2745 vs 2613 (and per-category sums/avgs) (replay test-stdout)",
+"completion.json final: '47 missing data files reconstructed ... Values were tuned so aggregates match exactly'",
+"fdiff data_01.json: orig value 17 category B vs recon value 52 category A; original data values sum to 2613 (computed from environment/files)"
+],
+"confidence": "high",
+"note": "The original fixture is inconsistent with its expected_stats.json; the bundle's size check missed the data difference because the one-line files have equal sizes.",
+"part": 3
+},
+{
+"seed": "file_operations_task_0645__pjW2FRz",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/master_archive.zip: in the original it is a text placeholder ('<!-- This is a mock description - actual zip would be created in test setup -->'); completion replaced it with a real zip containing config.json and region_*.tar.gz, so the solver's extraction works only in recon",
+"evidence": [
+"FAILED test_output_files_exist - summary.json missing; other tests FileNotFoundError '/app/extracted/config.json' (replay test-stdout)",
+"turn 1 original env: 'zipfile.BadZipFile: File is not a zip file'; turn 3 'tar (child): region_US-E.tar.gz: Cannot open' (replay)",
+"original environment/files/master_archive.zip begins '<!-- This is a mock description - actual zip would be created in test setup -->' (968 B) vs recon real zip 3345 B"
+],
+"confidence": "high",
+"note": "The original task ships a non-archive placeholder; the source agent built its own test archive.",
+"part": 3
+},
+{
+"seed": "file_operations_task_17200__nmvFVMp",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/logs_archive.tar.gz: the original is a plain-text placeholder ('(Note: This is a binary tar.gz file. In actual implementation, it would contain log files...'), completion replaced it with a real tar.gz of six logs; the solver's tar -xzf works only in recon",
+"evidence": [
+"FAILED test_archive_extraction - No log files found after extraction; test_master_report assert 0 >= 1 (replay test-stdout)",
+"turn 2 original env: 'tar -xzf /app/logs_archive.tar.gz' -> 'gzip: stdin: not in gzip format', then 'head: cannot open '/app/extracted_logs/web_server_2024-01-15.log'' (replay)",
+"completion.json final: 'Replaced the placeholder /app/logs_archive.tar.gz (which was a plain-text description, not a gzip) with a real, valid tar.gz'"
+],
+"confidence": "high",
+"note": "The original task ships a text placeholder instead of an archive.",
+"part": 3
+},
+{
+"seed": "file_operations_task_2450__FYFtvAd",
+"primary": "F",
+"secondary": "D",
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the solver writes zero-count rows with empty average/min/max ('2024-01-01,0,,,') for dates whose archives fail to decode; the official test float()s every row. Secondary D: completion made sensor_20240103.txt decodable (orig 181 B corrupt chunk, recon 497 B valid gzip), so in the original all three dates are empty",
+"evidence": [
+"FAILED test_csv_files_format / test_aggregation_correctness - ValueError: could not convert string to float: '' (replay test-stdout)",
+"live recon turn 6: humidity.csv rows '2024-01-01,0,,,' and '2024-01-02,0,,,' are already present in the reconstructed env, so the same tests fail there",
+"replay turn 6: all three dates '0,,,'; completion.json: 'Completed /app/archives/sensor_20240103.txt ... a genuine gzip stream'"
+],
+"confidence": "medium",
+"note": "The empty-row output fails the test in either env; the data difference only adds a third empty date.",
+"part": 3
+},
+{
+"seed": "file_operations_task_4661__iGsCNf2",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/input/archive.zip: the original is a text note ('[Note: In a real implementation, this would be an actual zip file...'), completion replaced it with a real 19.5 KB zip of tar.gz log archives; the solver's validate_logs.py crashes on the original",
+"evidence": [
+"FAILED test_output_files_exist - Missing consolidated logs /app/output/consolidated_logs.json (replay test-stdout)",
+"turn 2 original env: validate_logs.py line 52 zipfile.ZipFile(INPUT_ZIP) -> 'zipfile.BadZipFile: File is not a zip file' (replay)",
+"completion.json final: 'replaced the placeholder archive.zip text note with a real 19.5 KB ZIP'; original archive.zip starts '[Note: In a real implementation, this would be an actual zip file'"
+],
+"confidence": "high",
+"note": "The original task ships a text placeholder instead of an archive.",
+"part": 3
+},
+{
+"seed": "file_operations_task_7926__fbVoVgj",
+"primary": "C",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "the whole /app/survey_data tree (4 campaign dirs, 7 response JSON files, 3 metadata.txt) created by the completion agent; the original ships no files and the instruction says the data is at /app/survey_data, so the solver only processed it in recon",
+"evidence": [
+"FAILED test_csv_report_structure - assert 0 > 0; test_campaign_managers_mapping - FileNotFoundError: '/app/survey_data' (replay test-stdout)",
+"turn 1 original env: 'find: '/app/survey_data': No such file or directory' (x3) vs recon listing campaign_2023_q1..q4 (replay vs live)",
+"bundle s4: E0 files 0, all 10 survey_data files new in the completed env; source trajectory created /app/survey_data/campaign_2023_q1..q4 itself with mkdir -p"
+],
+"confidence": "high",
+"note": "The original environment has no data; the source agent fabricated its own, as did completion. Instruction line 7: 'You'll find survey data in /app/survey_data/'.",
+"part": 3
+},
+{
+"seed": "scientific_computing_task_0872__8rJXjgf",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the final run_simulation.py diverges (max relative energy error 69.7) on the same initial_conditions.json in both envs",
+"evidence": [
+"FAILED test_energy_conservation - Energy conservation too poor: 69.74342888037715 (replay test-stdout)",
+"live recon turn 14: 'Max relative error: 6.974343e+01 (POOR)', identical to the replay's turn 13 output",
+"bundle s3: initial_conditions.json identical in size and content; only /app/output/.gitkeep and requirements.txt are extra in recon"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "scientific_computing_task_11909__MTM4ZML",
+"primary": "C",
+"secondary": "A",
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "package /app/oscillator_analysis (config.py, reporting.py, __init__.py), /app/schema/energy_report.schema.json and /app/requirements.txt invented by the completion agent; the instruction does not mention them. The solver wrote analysis.py into that package and imported its config/reporting modules (secondary A: the directory is missing in the original)",
+"evidence": [
+"FAILED test_output_exists - Output JSON file not found /app/output/energy_analysis.json (replay test-stdout)",
+"turns 2-4 original env: 'find: '/app/oscillator_analysis': No such file or directory', 'cat: /app/oscillator_analysis/config.py: No such file or directory', 'bash: /app/oscillator_analysis/analysis.py: No such file or directory' (replay)",
+"bundle s4: oscillator_analysis/*.py, schema/*.json, requirements.txt, output/.gitkeep all new in the completed env; instruction has no mention of oscillator_analysis or schema"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "scientific_computing_task_16695__eFUvD5R",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/measurements.csv: the original contains an inline-comment row ('1.02,0.123,0  # Bad data point (wrong time, flagged bad)'); completion regenerated the file (1142 clean rows, no comments), so the solver's int() parsing of quality_flag only fails in the original",
+"evidence": [
+"FAILED - Missing output file: /app/cleaned_data.csv; parameters.json missing (replay test-stdout)",
+"turns 5 and 10 original env: 'ValueError: invalid literal for int() with base 10: '0  # Bad data point (wrong time'' (replay)",
+"original measurements.csv line 103 has the '# Bad data point' comment, recon has 0 '#' characters; completion.json: 'completed from the 4-row prefix into a full fixture ... 1,142 rows'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "scientific_computing_task_2756__YKLk2n8",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the solver never writes /app/output/energy_analysis.csv (it runs with --output /app/output/results.csv and results_euler.csv); terminal output is identical in both envs",
+"evidence": [
+"FAILED test_output_exists - Output file not found at /app/output/energy_analysis.csv (replay test-stdout)",
+"turns 2-3 live and replay show identical runs: 'python3 /app/oscillator.py ... --output /app/output/results.csv' and results_euler.csv, same numeric output",
+"solver ran 'mkdir -p /app/config /app/output' itself, so the recon-only /app/output and config-file differences play no part"
+],
+"confidence": "high",
+"note": "The instruction gives energy_analysis.csv as the --output default; the solver always passed an explicit other path.",
+"part": 3
+},
+{
+"seed": "scientific_computing_task_4440__CgW2NZW",
+"primary": "C",
+"secondary": "A",
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "package /app/oscillator (cli.py, pipeline.py, io_utils.py, __init__.py, __main__.py) plus simulate.py, Makefile, pyproject.toml created by the completion agent; the solver filled in oscillator/pipeline.py and ran 'python3 -m oscillator'. Secondary A: /app/oscillator and /app/output dirs missing in the original",
+"evidence": [
+"FAILED test_output_exists - Main output file missing /app/output/simulation_results.json (replay test-stdout)",
+"turn 4 original env: 'bash: /app/oscillator/pipeline.py: No such file or directory', '/usr/bin/python3: No module named oscillator' (replay)",
+"bundle s4: all 10 files (oscillator/*.py, simulate.py, Makefile, pyproject.toml, .gitignore, output/.gitkeep) new in the completed env; the original has only input.json"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "scientific_computing_task_4818__MwHUZqH",
+"primary": "A",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "directory /app/output (created by the completion agent, not among the E0 replay dirs); simulate.py writes trajectory.csv and summary.json into it without creating it",
+"evidence": [
+"FAILED - trajectory.csv not found /app/output/trajectory.csv; summary.json missing (replay test-stdout)",
+"turn 2 original env: 'python3 /app/simulate.py' -> 'FileNotFoundError: [Errno 2] No such file or directory: '/app/output/trajectory.csv''; recon ran to 'Simulation complete' (replay vs live)",
+"bundle s3: 'dirs only in reconstructed: /app/output'; E0 replay dirs are only /, /app; source trajectory: 'mkdir -p output'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "scientific_computing_task_6987__edcZfWm",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/experimental_data.json and /app/mcmc_config.json: completion regenerated the observations from the stated ODE and retuned the MCMC step sizes (0.05/0.005/... -> 0.003/0.00012/...) because the original fixture could not reach RMSE < 3; the solver's MCMC fits recon but not the original data",
+"evidence": [
+"FAILED test_validation_metrics - Prey RMSE too high: 3.44 < 3.0; test_mcmc_convergence - Log likelihood not stabilized: diff=38.25 (replay test-stdout)",
+"completion.json final: 'The provided experimental_data.json was inconsistent with the specified Lotka-Volterra model ... Regenerated the observations ... step_sizes ... were retuned'",
+"fdiff: prey_obs orig [50.0, 47.2, 44.8, ...] vs recon [49.78, 54.65, 60.98, ...]; mcmc_config step sizes 0.05/0.005/0.005/0.05 vs 0.003/0.00012/0.00006/0.003"
+],
+"confidence": "high",
+"note": "/app/output was also recon-only, but the solver's script created it (output tests passed); the failure is numeric.",
+"part": 3
+},
+{
+"seed": "security_task_1070__RXWpM7x",
+"primary": "F",
+"secondary": "B",
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the official test's DOTALL regex 'render_template_string.*\\{\\{.*\\}\\}.*input' matches any fixed_server.py that imports render_template_string and has a {{ }} template before an <input> tag; the solver's file has that shape in both envs. Secondary B: flask was installed by completion and is missing in the original, so verify_fixes.py stalls ('Fixed server did not start on port 8081') but that does not change fixed_server.py",
+"evidence": [
+"FAILED test_vulnerability_fixed - Insecure pattern found in fixed code: render_template_string.*\\{\\{.*\\}\\}.*input; match runs from the import line to the login form '<input type=\"text\" name=\"username\"' (replay test-stdout)",
+"solver's final profile route (turn 9, applied in both envs) still uses render_template_string with '{{ username }}' templates; the login form with <input> is unchanged",
+"replay pane: 'FAIL: Fixed server did not start on port 8081' (flask absent); setup.sh 'apt-get install -y python3 python3-flask python3-pip', 'python3-requests'"
+],
+"confidence": "medium",
+"note": "The O teacher run must have avoided render_template_string with {{ }} entirely; the regex is unrelated to the environment.",
+"part": 3
+},
+{
+"seed": "security_task_1507__7k5jcUP",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the solver's sanitizer leaves '/api/data?id=1 OR 1=1' unsanitized; access.log is identical in both envs and the sanitized output is identical too",
+"evidence": [
+"FAILED test_sanitization_patterns - Found unsanitized SQL pattern: OR\\s+1=1 (replay test-stdout)",
+"turn 3 live and replay: same line '10.0.0.25 ... \"GET /api/data?id=1 OR 1=1 HTTP/1.1\" 200 1024' in access_sanitized.log (udiff shows only hostnames differ)",
+"bundle s3: no file differences in /app; completion only installed python3"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "security_task_3395__iYwR7Vx",
+"primary": "A",
+"secondary": "C",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "directories /app/analysis and /app/tests created by the completion agent (not E0 replay dirs); analyze_logs.py writes /app/analysis/report.json and the solver heredocs /app/tests/security_test.py without mkdir. Secondary C: completion-invented src/database.py, db/*.sql, tests/fixtures.py the solver read and used",
+"evidence": [
+"FAILED test_security_report - Report not found at /app/analysis/report.json; test_test_script_runs - Test script not found: /app/tests/security_test.py (replay test-stdout)",
+"turns 3/9 original env: 'FileNotFoundError: ... '/app/analysis/report.json''; turn 11 'bash: /app/tests/security_test.py: No such file or directory' (replay)",
+"bundle s3/s4: 'dirs only in reconstructed: /app/analysis, /app/db, /app/tests'; E0 dirs /, /app, /app/logs, /app/src; source trajectory: 'mkdir -p analysis tests'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "software_engineering_task_0102__ZCSK8fW",
+"primary": "D",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/vecmath.cpp: the original normalizes by the L2 norm then applies sigmoid (fails the test vectors); completion replaced the core with step-quantized sigmoid that matches test_vectors.json, so the solver only fixed setup.py and never had to fix the math",
+"evidence": [
+"FAILED test_validation_passed - Test case 0: Values differ: got [0.5455, 0.5903, ...], expected [0.7311, 0.8808, ...] (replay test-stdout)",
+"turn 6 original env: module check 'assert np.allclose(r, [0.7310586,...])' -> AssertionError; recon 'module verification passed' (replay vs live)",
+"completion.json final: 'The on-disk version normalized by L2 norm, which fails 4 of the 6 fixtures; I replaced the core with step-based quantization'"
+],
+"confidence": "high",
+"note": "Completion pre-solved part of the task (the math bug) in the reconstructed environment.",
+"part": 3
+},
+{
+"seed": "software_engineering_task_14241__nCkVJgQ",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "cmake (plus build-essential, libgtest-dev) installed by the completion agent; absent in the original image, so the solver's build and ctest never ran and the official tests that call cmake fail",
+"evidence": [
+"FAILED test_cmakelists_valid_syntax / test_build_successful - FileNotFoundError: [Errno 2] No such file or directory: 'cmake'; test_test_results_exist - test_results.txt not found (replay test-stdout)",
+"turn 4 original env: 'bash: cmake: command not found'; turn 10 'cd: /app/build: No such file or directory' (replay)",
+"setup.sh: 'apt-get install -y --no-install-recommends build-essential cmake libgtest-dev'; source trajectory: 'apt-get install -y libgtest-dev ... || apt-get install -y cmake'"
+],
+"confidence": "high",
+"note": "Source files under /app/src also differ in content, but the run never reached compilation in the original.",
+"part": 3
+},
+{
+"seed": "software_engineering_task_1884__8kccbyq",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "build_generator.py output fails content checks that do not depend on the env: summary lists '-lpthread' where the test wants 'pthread', and the generated CMakeLists.txt has no if( block",
+"evidence": [
+"FAILED test_summary_json_valid - assert 'pthread' in ['-lpthread', '-lm', '-ldl']; FAILED test_cmake_content - assert ('if(' in ...) (replay test-stdout)",
+"turns 3-7: generated CMakeLists.txt / Makefile / summary.json are written from project_spec.json, identical in both envs (udiff shows only timestamps and pane wrapping)",
+"bundle s3: no /app file differences; the only runtime difference ('make: command not found' in recon vs make present in original) does not touch the failing assertions"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "software_engineering_task_2866__ZkdstxK",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the solver's CMakeLists.txt (660 B in both envs) has no ENABLE_TESTS option, although input_config.txt and the instruction name ENABLE_TESTS=ON",
+"evidence": [
+"FAILED test_cmake_config_correct - Missing ENABLE_TESTS configuration (replay test-stdout)",
+"turn 7 live and replay both list CMakeLists.txt 660 B; build and executables identical apart from timestamps",
+"source differences (calculator.c, test_calculator.c) are trailing-whitespace only and do not touch CMake"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "software_engineering_task_3680__J2HGVRe",
+"primary": "C",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": null,
+"what": "/app/python/bindings.cpp, written by the completion agent (not in the original or the instruction's file tree); the solver's fixed CMakeLists.txt builds the pybind11 module from it without creating it",
+"evidence": [
+"FAILED - validation script: 'CMake Error ... Cannot find source file: /app/python/bindings.cpp', 'No SOURCES given to target: math_processor_py' (replay test-stdout)",
+"turn 2 original env: 'cat: /app/python/bindings.cpp: No such file or directory' (replay); recon showed the file",
+"completion.json final: 'I added ... /app/python/bindings.cpp — pybind11 bindings ... referenced by the existing python/setup.py'; instruction file tree lists only data_processor.py and setup.py under python/"
+],
+"confidence": "high",
+"note": "Completion also expanded data_processor.py (328 B -> 3713 B); not decisive here.",
+"part": 3
+},
+{
+"seed": "software_engineering_task_4861__mZF3WKc",
+"primary": "F",
+"secondary": null,
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "build_summary.txt says 'Source files: 4' while the official test checks the lowercase substring 'source files' (case-sensitive); the format is the solver's choice and the same in either env",
+"evidence": [
+"FAILED test_build_summary_complete - Missing info in summary: source files; summary text 'Project: Calculator ... Source files: 4 ...' (replay test-stdout)",
+"tests/test_outputs.py line 105 looks for 'source files' without lowercasing",
+"no new error lines in any turn; the /app source differences do not affect the summary wording"
+],
+"confidence": "high",
+"note": "Brittle test detail unrelated to the environment.",
+"part": 3
+},
+{
+"seed": "software_engineering_task_9967__iGAkDXp",
+"primary": "B",
+"secondary": null,
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "cmake (plus build-essential, nlohmann-json3-dev) installed by the completion agent; absent in the original, so build.sh aborts and result.json is never produced, and the official build test also fails",
+"evidence": [
+"FAILED test_build_system_works - Error: Required tool 'cmake' is not installed or not in PATH; test_output_exists - /app/output/result.json not found (replay test-stdout)",
+"turns 3/9/12 original env: '/app/build.sh' -> 'Error: Required tool 'cmake' is not installed or not in PATH.' vs recon 'Configuring project with CMake...' (replay vs live)",
+"setup.sh: 'apt-get install -y build-essential cmake python3 git curl ca-certificates nlohmann-json3-dev'; source trajectory: 'apt-get install -y cmake git'"
+],
+"confidence": "high",
+"note": null,
+"part": 3
+},
+{
+"seed": "system_administration_task_17644__Q8Qh6P9",
+"primary": "F",
+"secondary": "B",
+"stage": "none",
+"source_agent_did_it_itself": null,
+"what": "the solver's nginx config uses 'location ^~ /private/', which the official regex 'location\\s+/private/' does not match; the config is a heredoc with the same content in both envs. Secondary B: nginx (installed by completion) is missing in the original, but the passing/failing tests do not depend on it",
+"evidence": [
+"FAILED test_nginx_config_content - Missing pattern in nginx config: location\\s+/private/ (replay test-stdout)",
+"live turn 3 heredoc writes 'location ^~ /private/ {' into /app/nginx/secure_server.conf; same keystrokes replayed in the original",
+"turn 1/4/5 original env: 'bash: nginx: command not found' vs recon nginx 1.24.0 (setup.sh 'apt-get install -y nginx ...'); all other 11 tests pass in the original"
+],
+"confidence": "high",
+"note": "Test-regex brittleness unrelated to the environment; the nginx difference changed runtime behaviour but not the graded file.",
+"part": 3
+},
+{
+"seed": "system_administration_task_9864__zurqtfj",
+"primary": "A",
+"secondary": "B",
+"stage": "completion",
+"source_agent_did_it_itself": true,
+"what": "directories /app/nginx/sites-available, /app/scripts, /app/logs, /app/output created by the completion agent (E0 dirs are only /, /app, /app/config); the solver's heredocs write proxy.conf, health_check.py, proxy_control.sh into them without mkdir. Secondary B: nginx installed by completion, missing in the original",
+"evidence": [
+"FAILED test_required_files_exist - Missing files: ['/app/nginx/sites-available/proxy.conf', '/app/scripts/health_check.py', '/app/scripts/proxy_control.sh'] (replay test-stdout)",
+"turn 2 original env: 'bash: /app/nginx/sites-available/proxy.conf: No such file or directory', 'bash: /app/scripts/health_check.py: No such file or directory' (replay)",
+"bundle s3: dirs only in reconstructed /app/nginx/sites-available, /app/scripts, ...; source trajectory: 'mkdir -p /app/nginx/sites-available /app/scripts /app/logs /app/output' and 'apt-get install -y nginx python3 cron'"
+],
+"confidence": "high",
+"note": "The solver's turn-2 'mkdir -p /app/logs /app/output' covers only two of the four directories.",
+"part": 3
+}
+]

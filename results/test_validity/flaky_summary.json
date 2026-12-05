@@ -1,0 +1,44 @@
+{
+ "n": 456,
+ "errors": 0,
+ "error_keys": [],
+ "runs_per_seed": 3,
+ "missing_junit_seeds": 0,
+ "all": {
+  "n": 456,
+  "flaky": 1,
+  "red_holds": 455,
+  "red_holds_incl_error": 456,
+  "agree_all": 452,
+  "flaky_rate": 0.0022,
+  "red_holds_rate": 0.9978,
+  "agree_all_rate": 0.9912
+ },
+ "exact_image": {
+  "n": 88,
+  "flaky": 0,
+  "red_holds": 88,
+  "red_holds_incl_error": 88,
+  "agree_all": 88,
+  "flaky_rate": 0.0,
+  "red_holds_rate": 1.0,
+  "agree_all_rate": 1.0
+ },
+ "install_replay": {
+  "n": 368,
+  "flaky": 1,
+  "red_holds": 367,
+  "red_holds_incl_error": 368,
+  "agree_all": 364,
+  "flaky_rate": 0.0027,
+  "red_holds_rate": 0.9973,
+  "agree_all_rate": 0.9891
+ },
+ "flaky_keys": [
+  "debugging_task_12195__5XntXD5"
+ ],
+ "red_fails_keys": [
+  "software_engineering_task_2862__UAse6Zy"
+ ],
+ "mean_seconds_per_seed": 276.8
+}

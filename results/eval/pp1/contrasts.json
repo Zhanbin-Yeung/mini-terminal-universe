@@ -1,0 +1,312 @@
+{
+ "n_tasks": 300,
+ "serving": {
+  "n_requests": {
+   "pp1": 24849,
+   "e1": 19441
+  },
+  "tok_per_llm_s": {
+   "pp1": 46.97986577181208,
+   "e1": 39.238003953753065
+  },
+  "median_request_s": {
+   "pp1": 5.222,
+   "e1": 6.688
+  },
+  "ratio_tok_per_s": 1.1973051898150522,
+  "ratio_duration": 0.7808014354066987,
+  "tolerance": 0.05,
+  "within": false,
+  "faster_round": "pp1",
+  "speed_matched_budget_s": 751.7
+ },
+ "per_row": {
+  "o_v2_pp": {
+   "trials": 300,
+   "completed": 0.59,
+   "verifier": 0.21333333333333335,
+   "timeout0": 0.19333333333333333,
+   "pass_given_completion": 0.327683615819209,
+   "agent_timeout": 123,
+   "turn_capped": 0,
+   "other_exc": {},
+   "overlength_share": 0.03666666666666667,
+   "overlength_n": 11,
+   "parse_fail_turns": 178,
+   "agent_turns": 13263,
+   "parse_fail_per_turn": 0.013420794692000302
+  },
+  "o_v2": {
+   "trials": 300,
+   "completed": 0.5166666666666667,
+   "verifier": 0.20666666666666667,
+   "timeout0": 0.18333333333333332,
+   "pass_given_completion": 0.3548387096774194,
+   "agent_timeout": 145,
+   "turn_capped": 0,
+   "other_exc": {},
+   "overlength_share": 0.20666666666666667,
+   "overlength_n": 62,
+   "parse_fail_turns": 97,
+   "agent_turns": 9684,
+   "parse_fail_per_turn": 0.010016522098306484
+  },
+  "base_nothink_pp": {
+   "trials": 300,
+   "completed": 0.65,
+   "verifier": 0.23333333333333334,
+   "timeout0": 0.20666666666666667,
+   "pass_given_completion": 0.31794871794871793,
+   "agent_timeout": 105,
+   "turn_capped": 0,
+   "other_exc": {
+    "VerifierTimeoutError": 1
+   },
+   "overlength_share": 0.013333333333333334,
+   "overlength_n": 4,
+   "parse_fail_turns": 36,
+   "agent_turns": 10053,
+   "parse_fail_per_turn": 0.0035810205908683975
+  },
+  "base_nothink": {
+   "trials": 300,
+   "completed": 0.6766666666666666,
+   "verifier": 0.22,
+   "timeout0": 0.20666666666666667,
+   "pass_given_completion": 0.3054187192118227,
+   "agent_timeout": 97,
+   "turn_capped": 0,
+   "other_exc": {
+    "VerifierTimeoutError": 1
+   },
+   "overlength_share": 0.023333333333333334,
+   "overlength_n": 7,
+   "parse_fail_turns": 20,
+   "agent_turns": 8499,
+   "parse_fail_per_turn": 0.0023532180256500765
+  }
+ },
+ "contrasts": {
+  "O_pp - O (primary on completion)": {
+   "completed": {
+    "est": 0.07333333333333333,
+    "lo": 0.013333333333333334,
+    "hi": 0.13333333333333333
+   },
+   "verifier": {
+    "est": 0.006666666666666667,
+    "lo": -0.03666666666666667,
+    "hi": 0.05
+   },
+   "timeout0": {
+    "est": 0.01,
+    "lo": -0.03333333333333333,
+    "hi": 0.05333333333333334
+   }
+  },
+  "Base_pp - Base": {
+   "completed": {
+    "est": -0.02666666666666667,
+    "lo": -0.07333333333333333,
+    "hi": 0.023333333333333334
+   },
+   "verifier": {
+    "est": 0.013333333333333334,
+    "lo": -0.02666666666666667,
+    "hi": 0.05333333333333334
+   },
+   "timeout0": {
+    "est": 0.0,
+    "lo": -0.03666666666666667,
+    "hi": 0.03666666666666667
+   }
+  },
+  "(O_pp - Base_pp) - (O - Base)": {
+   "completed": {
+    "est": 0.1,
+    "lo": 0.023333333333333334,
+    "hi": 0.17666666666666667
+   },
+   "verifier": {
+    "est": -0.006666666666666667,
+    "lo": -0.06333333333333334,
+    "hi": 0.05
+   },
+   "timeout0": {
+    "est": 0.01,
+    "lo": -0.04666666666666667,
+    "hi": 0.06666666666666667
+   }
+  },
+  "O - Base (e1)": {
+   "completed": {
+    "est": -0.16,
+    "lo": -0.21666666666666667,
+    "hi": -0.1
+   },
+   "verifier": {
+    "est": -0.013333333333333334,
+    "lo": -0.06,
+    "hi": 0.03333333333333333
+   },
+   "timeout0": {
+    "est": -0.023333333333333334,
+    "lo": -0.06666666666666667,
+    "hi": 0.02
+   }
+  },
+  "O_pp - Base_pp (pp1)": {
+   "completed": {
+    "est": -0.06,
+    "lo": -0.11333333333333333,
+    "hi": -0.006666666666666667
+   },
+   "verifier": {
+    "est": -0.02,
+    "lo": -0.06666666666666667,
+    "hi": 0.023333333333333334
+   },
+   "timeout0": {
+    "est": -0.013333333333333334,
+    "lo": -0.05333333333333334,
+    "hi": 0.03
+   }
+  },
+  "pass_given_completion O_pp - O": {
+   "est": -0.027155093858210355,
+   "lo": -0.10328492661334165,
+   "hi": 0.04837445527792583
+  },
+  "pass_given_completion Base_pp - Base": {
+   "est": 0.012529998736895254,
+   "lo": -0.04376288372611292,
+   "hi": 0.06680387139837579
+  },
+  "parse_fail_per_turn O_pp - O": {
+   "est": 0.003404272593693818,
+   "lo": -0.003729269417024358,
+   "hi": 0.011318007447198675
+  },
+  "overlength_share O_pp - O": {
+   "est": -0.17,
+   "lo": -0.22333333333333333,
+   "hi": -0.11666666666666667
+  },
+  "parse_fail_per_turn Base_pp - Base": {
+   "est": 0.001227802565218321,
+   "lo": -0.0011623915560865922,
+   "hi": 0.003587286314242729
+  },
+  "overlength_share Base_pp - Base": {
+   "est": -0.01,
+   "lo": -0.03,
+   "hi": 0.01
+  }
+ },
+ "contrasts_speed_matched": {
+  "O_pp - O (primary on completion)": {
+   "completed": {
+    "est": 0.04666666666666667,
+    "lo": -0.016666666666666666,
+    "hi": 0.11
+   },
+   "verifier": {
+    "est": -0.02,
+    "lo": -0.06333333333333334,
+    "hi": 0.023333333333333334
+   },
+   "timeout0": {
+    "est": 0.0033333333333333335,
+    "lo": -0.03666666666666667,
+    "hi": 0.04666666666666667
+   }
+  },
+  "Base_pp - Base": {
+   "completed": {
+    "est": -0.06333333333333334,
+    "lo": -0.11333333333333333,
+    "hi": -0.013333333333333334
+   },
+   "verifier": {
+    "est": -0.02,
+    "lo": -0.06,
+    "hi": 0.016666666666666666
+   },
+   "timeout0": {
+    "est": -0.006666666666666667,
+    "lo": -0.043333333333333335,
+    "hi": 0.03
+   }
+  },
+  "(O_pp - Base_pp) - (O - Base)": {
+   "completed": {
+    "est": 0.11,
+    "lo": 0.03333333333333333,
+    "hi": 0.18666666666666668
+   },
+   "verifier": {
+    "est": 0.0,
+    "lo": -0.056666666666666664,
+    "hi": 0.056666666666666664
+   },
+   "timeout0": {
+    "est": 0.01,
+    "lo": -0.043333333333333335,
+    "hi": 0.06666666666666667
+   }
+  },
+  "O - Base (e1)": {
+   "completed": {
+    "est": -0.16,
+    "lo": -0.22,
+    "hi": -0.1
+   },
+   "verifier": {
+    "est": -0.013333333333333334,
+    "lo": -0.06,
+    "hi": 0.03333333333333333
+   },
+   "timeout0": {
+    "est": -0.023333333333333334,
+    "lo": -0.06666666666666667,
+    "hi": 0.02
+   }
+  },
+  "O_pp - Base_pp (pp1)": {
+   "completed": {
+    "est": -0.05,
+    "lo": -0.10666666666666667,
+    "hi": 0.0033333333333333335
+   },
+   "verifier": {
+    "est": -0.013333333333333334,
+    "lo": -0.05333333333333334,
+    "hi": 0.02666666666666667
+   },
+   "timeout0": {
+    "est": -0.013333333333333334,
+    "lo": -0.056666666666666664,
+    "hi": 0.02666666666666667
+   }
+  },
+  "pass_given_completion O_pp - O": {
+   "est": -0.023477762931857216,
+   "lo": -0.09969027462316749,
+   "hi": 0.05179430262671103
+  },
+  "pass_given_completion Base_pp - Base": {
+   "est": 0.02066823730991646,
+   "lo": -0.03447368421052627,
+   "hi": 0.07750199362041466
+  }
+ },
+ "wording": "A presence penalty of 1.5 mitigates the trained model's non-termination by 7.3 points [1.3, 13.3]. Eval sampling mitigates a substantial part of the completion deficit: the O - Base completion gap changes by +10.0 [+2.3, +17.7] pts.",
+ "wording_speed_matched": "At the speed-matched budget: The trained model's non-termination is not changed by a presence penalty of 1.5, which in vLLM penalises repetition inside one reply only.",
+ "pp2_trigger": {
+  "a_primary_lo": 0.013333333333333334,
+  "a": true,
+  "b_gap_change_verifier_est": -0.006666666666666667,
+  "b": false,
+  "triggered": false
+ }
+}

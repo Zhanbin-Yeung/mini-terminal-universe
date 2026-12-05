@@ -1,0 +1,253 @@
+{
+ "n_seeds": 1100,
+ "train": {
+  "path_strict": {
+   "n": 1092,
+   "r1_mean": 0.5452,
+   "r1v_mean": 0.875,
+   "diff_mean": 0.3298,
+   "diff_ci95": [
+    0.3081,
+    0.3512
+   ],
+   "r1_zero_share": 0.161,
+   "r1v_full_share": 0.651
+  },
+  "path_loose": {
+   "n": 1092,
+   "r1_mean": 0.5893,
+   "r1v_mean": 0.8992,
+   "diff_mean": 0.3099,
+   "diff_ci95": [
+    0.2884,
+    0.3312
+   ],
+   "r1_zero_share": 0.139,
+   "r1v_full_share": 0.692
+  },
+  "field_strict": {
+   "n": 1088,
+   "r1_mean": 0.1891,
+   "r1v_mean": 0.794,
+   "diff_mean": 0.6049,
+   "diff_ci95": [
+    0.589,
+    0.6208
+   ],
+   "r1_zero_share": 0.157,
+   "r1v_full_share": 0.293
+  },
+  "value_strict": {
+   "n": 827,
+   "r1_mean": 0.0863,
+   "r1v_mean": 0.3563,
+   "diff_mean": 0.27,
+   "diff_ci95": [
+    0.2466,
+    0.2937
+   ],
+   "r1_zero_share": 0.746,
+   "r1v_full_share": 0.161
+  },
+  "pathfield": {
+   "n": 1092,
+   "r1_mean": 0.2721,
+   "r1v_mean": 0.8128,
+   "diff_mean": 0.5406,
+   "diff_ci95": [
+    0.5267,
+    0.5549
+   ],
+   "r1_zero_share": 0.027,
+   "r1v_full_share": 0.252
+  }
+ },
+ "all_with_r1": {
+  "path_strict": {
+   "n": 1096,
+   "r1_mean": 0.5446,
+   "r1v_mean": 0.8752,
+   "diff_mean": 0.3306,
+   "diff_ci95": [
+    0.3092,
+    0.3527
+   ],
+   "r1_zero_share": 0.161,
+   "r1v_full_share": 0.651
+  },
+  "path_loose": {
+   "n": 1096,
+   "r1_mean": 0.5887,
+   "r1v_mean": 0.8993,
+   "diff_mean": 0.3106,
+   "diff_ci95": [
+    0.2898,
+    0.3324
+   ],
+   "r1_zero_share": 0.14,
+   "r1v_full_share": 0.692
+  },
+  "field_strict": {
+   "n": 1092,
+   "r1_mean": 0.1891,
+   "r1v_mean": 0.7944,
+   "diff_mean": 0.6053,
+   "diff_ci95": [
+    0.5895,
+    0.6208
+   ],
+   "r1_zero_share": 0.157,
+   "r1v_full_share": 0.294
+  },
+  "value_strict": {
+   "n": 830,
+   "r1_mean": 0.086,
+   "r1v_mean": 0.3556,
+   "diff_mean": 0.2696,
+   "diff_ci95": [
+    0.2462,
+    0.294
+   ],
+   "r1_zero_share": 0.747,
+   "r1v_full_share": 0.16
+  },
+  "pathfield": {
+   "n": 1096,
+   "r1_mean": 0.2719,
+   "r1v_mean": 0.8131,
+   "diff_mean": 0.5412,
+   "diff_ci95": [
+    0.5272,
+    0.5553
+   ],
+   "r1_zero_share": 0.027,
+   "r1v_full_share": 0.252
+  }
+ },
+ "anchors_per_seed_median": {
+  "path": 5.0,
+  "field": 17.0,
+  "value": 3.0,
+  "format": 0.0
+ },
+ "r1_chars_median": 544.0,
+ "r1v_chars_median": 3434.0,
+ "by_domain_train_pathfield": {
+  "data_processing": {
+   "n": 66,
+   "r1_mean": 0.341,
+   "r1v_mean": 0.9403,
+   "diff_mean": 0.5994
+  },
+  "data_querying": {
+   "n": 50,
+   "r1_mean": 0.331,
+   "r1v_mean": 0.7602,
+   "diff_mean": 0.4292
+  },
+  "data_science": {
+   "n": 172,
+   "r1_mean": 0.1844,
+   "r1v_mean": 0.9026,
+   "diff_mean": 0.7182
+  },
+  "debugging": {
+   "n": 170,
+   "r1_mean": 0.2557,
+   "r1v_mean": 0.7319,
+   "diff_mean": 0.4761
+  },
+  "dependency_management": {
+   "n": 4,
+   "r1_mean": 0.2422,
+   "r1v_mean": 0.3523,
+   "diff_mean": 0.1101
+  },
+  "file_operations": {
+   "n": 153,
+   "r1_mean": 0.3246,
+   "r1v_mean": 0.869,
+   "diff_mean": 0.5444
+  },
+  "model_training": {
+   "n": 3,
+   "r1_mean": 0.127,
+   "r1v_mean": 0.6349,
+   "diff_mean": 0.5079
+  },
+  "scientific_computing": {
+   "n": 130,
+   "r1_mean": 0.2712,
+   "r1v_mean": 0.9602,
+   "diff_mean": 0.689
+  },
+  "security": {
+   "n": 136,
+   "r1_mean": 0.2681,
+   "r1v_mean": 0.6044,
+   "diff_mean": 0.3363
+  },
+  "software_engineering": {
+   "n": 144,
+   "r1_mean": 0.3143,
+   "r1v_mean": 0.7737,
+   "diff_mean": 0.4594
+  },
+  "system_administration": {
+   "n": 64,
+   "r1_mean": 0.2333,
+   "r1v_mean": 0.8297,
+   "diff_mean": 0.5964
+  }
+ },
+ "old_vs_new_r1_same_seeds": {
+  "pathfield": {
+   "n": 661,
+   "old_mean": 0.2268,
+   "new_mean": 0.2787,
+   "diff_mean": 0.0519,
+   "diff_ci95": [
+    0.0402,
+    0.0639
+   ],
+   "share_new_gt_old": 0.513,
+   "share_new_lt_old": 0.263
+  },
+  "path_strict": {
+   "n": 661,
+   "old_mean": 0.4819,
+   "new_mean": 0.5559,
+   "diff_mean": 0.0739,
+   "diff_ci95": [
+    0.0457,
+    0.102
+   ],
+   "share_new_gt_old": 0.297,
+   "share_new_lt_old": 0.177
+  },
+  "field_strict": {
+   "n": 657,
+   "old_mean": 0.1466,
+   "new_mean": 0.1861,
+   "diff_mean": 0.0395,
+   "diff_ci95": [
+    0.0282,
+    0.0506
+   ],
+   "share_new_gt_old": 0.429,
+   "share_new_lt_old": 0.196
+  },
+  "value_strict": {
+   "n": 532,
+   "old_mean": 0.0521,
+   "new_mean": 0.0786,
+   "diff_mean": 0.0265,
+   "diff_ci95": [
+    0.0139,
+    0.0395
+   ],
+   "share_new_gt_old": 0.117,
+   "share_new_lt_old": 0.038
+  }
+ }
+}

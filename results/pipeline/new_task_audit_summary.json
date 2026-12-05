@@ -1,0 +1,249 @@
+{
+ "n": 100,
+ "primary_good": {
+  "x": 94,
+  "n": 100,
+  "pct": 94.0,
+  "wilson95": [
+   87.5,
+   97.2
+  ]
+ },
+ "lenient_good": {
+  "x": 95,
+  "n": 100,
+  "pct": 95.0,
+  "wilson95": [
+   88.8,
+   97.8
+  ]
+ },
+ "reviewer_only_good": {
+  "x": 93,
+  "n": 100,
+  "pct": 93.0,
+  "wilson95": [
+   86.3,
+   96.6
+  ]
+ },
+ "per_criterion": {
+  "grounded": {
+   "pass": 99,
+   "unclear": 1,
+   "pass_wilson95": [
+    94.6,
+    99.8
+   ]
+  },
+  "solvable": {
+   "pass": 98,
+   "fail": 2,
+   "pass_wilson95": [
+    93.0,
+    99.4
+   ]
+  },
+  "consistent": {
+   "pass": 96,
+   "fail": 2,
+   "unclear": 2,
+   "pass_wilson95": [
+    90.2,
+    98.4
+   ]
+  },
+  "strict": {
+   "pass": 98,
+   "fail": 2,
+   "pass_wilson95": [
+    93.0,
+    99.4
+   ]
+  },
+  "no_leak": {
+   "pass": 100,
+   "pass_wilson95": [
+    96.3,
+    100.0
+   ]
+  }
+ },
+ "subset_r1plus_v2": {
+  "x": 65,
+  "n": 68,
+  "pct": 95.6,
+  "wilson95": [
+   87.8,
+   98.5
+  ]
+ },
+ "subset_r1plus_v2_lenient": {
+  "x": 66,
+  "n": 68,
+  "pct": 97.1,
+  "wilson95": [
+   89.9,
+   99.2
+  ]
+ },
+ "teacher_passed": {
+  "x": 66,
+  "n": 69,
+  "pct": 95.7,
+  "wilson95": [
+   88.0,
+   98.5
+  ]
+ },
+ "teacher_failed": {
+  "x": 28,
+  "n": 31,
+  "pct": 90.3,
+  "wilson95": [
+   75.1,
+   96.7
+  ]
+ },
+ "teacher_pass_among_good": {
+  "x": 65,
+  "n": 94,
+  "pct": 69.1,
+  "wilson95": [
+   59.2,
+   77.6
+  ],
+  "note": "teacher pass AND in train"
+ },
+ "teacher_reward_1_among_good": 66,
+ "teacher_reward_1_among_not_good": 3,
+ "not_good_failing_criteria": {
+  "consistent": 4,
+  "solvable": 2,
+  "grounded": 1,
+  "strict": 2
+ },
+ "adjudicated": 18,
+ "adjudication_changed": 3,
+ "by_reviewer_file": {
+  "verdicts_c5_001_025.json": {
+   "x": 23,
+   "n": 25,
+   "pct": 92.0,
+   "wilson95": [
+    75.0,
+    97.8
+   ]
+  },
+  "verdicts_c5_026_050.json": {
+   "x": 24,
+   "n": 25,
+   "pct": 96.0,
+   "wilson95": [
+    80.5,
+    99.3
+   ]
+  },
+  "verdicts_c5_051_075.json": {
+   "x": 25,
+   "n": 25,
+   "pct": 100.0,
+   "wilson95": [
+    86.7,
+    100.0
+   ]
+  },
+  "verdicts_c5_076_100.json": {
+   "x": 22,
+   "n": 25,
+   "pct": 88.0,
+   "wilson95": [
+    70.0,
+    95.8
+   ]
+  }
+ },
+ "by_domain": {
+  "data_processing": {
+   "x": 8,
+   "n": 8,
+   "pct": 100.0,
+   "wilson95": [
+    67.6,
+    100.0
+   ]
+  },
+  "data_querying": {
+   "x": 2,
+   "n": 2,
+   "pct": 100.0,
+   "wilson95": [
+    34.2,
+    100.0
+   ]
+  },
+  "data_science": {
+   "x": 15,
+   "n": 16,
+   "pct": 93.8,
+   "wilson95": [
+    71.7,
+    98.9
+   ]
+  },
+  "debugging": {
+   "x": 9,
+   "n": 10,
+   "pct": 90.0,
+   "wilson95": [
+    59.6,
+    98.2
+   ]
+  },
+  "file_operations": {
+   "x": 16,
+   "n": 18,
+   "pct": 88.9,
+   "wilson95": [
+    67.2,
+    96.9
+   ]
+  },
+  "scientific_computing": {
+   "x": 15,
+   "n": 15,
+   "pct": 100.0,
+   "wilson95": [
+    79.6,
+    100.0
+   ]
+  },
+  "security": {
+   "x": 12,
+   "n": 12,
+   "pct": 100.0,
+   "wilson95": [
+    75.7,
+    100.0
+   ]
+  },
+  "software_engineering": {
+   "x": 9,
+   "n": 11,
+   "pct": 81.8,
+   "wilson95": [
+    52.3,
+    94.9
+   ]
+  },
+  "system_administration": {
+   "x": 8,
+   "n": 8,
+   "pct": 100.0,
+   "wilson95": [
+    67.6,
+    100.0
+   ]
+  }
+ }
+}

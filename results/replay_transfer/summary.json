@@ -1,0 +1,467 @@
+{
+ "o": {
+  "n_items": 1092,
+  "n_scored": 1089,
+  "unresolved": 0,
+  "live_no_reward": 3,
+  "live1_replay1": 383,
+  "live1_replay0": 1,
+  "live0_replay1": 0,
+  "live0_replay0": 705,
+  "agreement": 0.9991,
+  "live_pass_rate": 0.3526,
+  "replay_pass_rate": 0.3517,
+  "transfer_rate": 0.9974,
+  "suspect_twice": 4,
+  "exhausted": 1,
+  "replay_exceptions": {
+   "VerifierTimeoutError": 4
+  },
+  "n_replayed": 1092,
+  "replay_pass_rate_all": 0.3507,
+  "wall_seconds": {
+   "median": 77,
+   "mean": 106,
+   "max": 1302
+  },
+  "recordings_with_rejected_turn": 240,
+  "rejected_turns_replayed_identically": 240,
+  "rejected_mismatch_seeds": [],
+  "divergence": {
+   "compared": 1092,
+   "diverged": 927,
+   "rate": 0.8489,
+   "median_first_turn": 2,
+   "replay_pass_rate_diverged": 0.3276,
+   "replay_pass_rate_never_diverged": 0.4878
+  },
+  "transcript_similarity": {
+   "n": 1092,
+   "min": 0.3266,
+   "q05": 0.8543,
+   "q25": 0.9373,
+   "median": 0.9703
+  },
+  "replay_pass_rate_by_transcript_similarity": {
+   "[0.0,0.8)": {
+    "n": 26,
+    "replay_pass": 0.3462,
+    "live_pass": 0.3462
+   },
+   "[0.8,0.9)": {
+    "n": 93,
+    "replay_pass": 0.2688,
+    "live_pass": 0.2688
+   },
+   "[0.9,0.95)": {
+    "n": 227,
+    "replay_pass": 0.3084,
+    "live_pass": 0.3084
+   },
+   "[0.95,1.0]": {
+    "n": 746,
+    "replay_pass": 0.374,
+    "live_pass": 0.3769
+   }
+  },
+  "diverged_vs_o_floor": {
+   "threshold": 0.8543,
+   "rule": "transcript_similarity < O q05",
+   "o_n": 1089,
+   "rate": 0.0495,
+   "replay_pass_diverged": 0.2963,
+   "replay_pass_not_diverged": 0.3536
+  },
+  "grade_kind": {
+   "tests_ran": 1079,
+   "collection_error": 9,
+   "no_pytest_run": 4
+  },
+  "grader_bootstrap": {
+   "not_used": 1092
+  },
+  "replay_pass_rate_tests_ran": 0.355,
+  "obs_similarity_mean": {
+   "median": 0.9902,
+   "min": 0.5063
+  }
+ },
+ "r1v": {
+  "n_items": 1092,
+  "n_scored": 0,
+  "unresolved": 0,
+  "live_no_reward": 1092,
+  "live1_replay1": 0,
+  "live1_replay0": 0,
+  "live0_replay1": 0,
+  "live0_replay0": 0,
+  "agreement": null,
+  "live_pass_rate": null,
+  "replay_pass_rate": null,
+  "transfer_rate": null,
+  "suspect_twice": 1,
+  "exhausted": 0,
+  "replay_exceptions": {
+   "VerifierTimeoutError": 1
+  },
+  "n_replayed": 1092,
+  "replay_pass_rate_all": 0.2436,
+  "wall_seconds": {
+   "median": 71,
+   "mean": 101,
+   "max": 1061
+  },
+  "recordings_with_rejected_turn": 178,
+  "rejected_turns_replayed_identically": 177,
+  "rejected_mismatch_seeds": [
+   "security_task_4407__hUkiwem"
+  ],
+  "divergence": {
+   "compared": 1092,
+   "diverged": 1089,
+   "rate": 0.9973,
+   "median_first_turn": 0
+  },
+  "transcript_similarity": {
+   "n": 1092,
+   "min": 0.0562,
+   "q05": 0.1946,
+   "q25": 0.4269,
+   "median": 0.6531
+  },
+  "replay_pass_rate_by_transcript_similarity": {
+   "[0.0,0.8)": {
+    "n": 756,
+    "replay_pass": 0.1825,
+    "live_pass": null
+   },
+   "[0.8,0.9)": {
+    "n": 156,
+    "replay_pass": 0.3526,
+    "live_pass": null
+   },
+   "[0.9,0.95)": {
+    "n": 82,
+    "replay_pass": 0.3293,
+    "live_pass": null
+   },
+   "[0.95,1.0]": {
+    "n": 98,
+    "replay_pass": 0.4694,
+    "live_pass": null
+   }
+  },
+  "diverged_vs_o_floor": {
+   "threshold": 0.8543,
+   "rule": "transcript_similarity < O q05",
+   "o_n": 1089,
+   "rate": 0.7665,
+   "replay_pass_diverged": 0.1971,
+   "replay_pass_not_diverged": 0.3961
+  },
+  "grade_kind": {
+   "tests_ran": 1078,
+   "collection_error": 13,
+   "no_pytest_run": 1
+  },
+  "grader_bootstrap": {
+   "not_used": 1092
+  },
+  "replay_pass_rate_tests_ran": 0.2468,
+  "obs_similarity_mean": {
+   "median": 0.7914,
+   "min": 0.205
+  },
+  "vs_o_replay_same_seeds": {
+   "n": 1092,
+   "o1_arm1": 233,
+   "o1_arm0": 150,
+   "o0_arm1": 33,
+   "o0_arm0": 676
+  }
+ },
+ "r1": {
+  "n_items": 1092,
+  "n_scored": 0,
+  "unresolved": 0,
+  "live_no_reward": 1092,
+  "live1_replay1": 0,
+  "live1_replay0": 0,
+  "live0_replay1": 0,
+  "live0_replay0": 0,
+  "agreement": null,
+  "live_pass_rate": null,
+  "replay_pass_rate": null,
+  "transfer_rate": null,
+  "suspect_twice": 3,
+  "exhausted": 1,
+  "replay_exceptions": {
+   "VerifierTimeoutError": 3,
+   "TerminalLost": 2
+  },
+  "n_replayed": 1092,
+  "replay_pass_rate_all": 0.033,
+  "wall_seconds": {
+   "median": 77,
+   "mean": 105,
+   "max": 1046
+  },
+  "recordings_with_rejected_turn": 146,
+  "rejected_turns_replayed_identically": 145,
+  "rejected_mismatch_seeds": [
+   "debugging_task_7405__qNTNZhj"
+  ],
+  "divergence": {
+   "compared": 1092,
+   "diverged": 1091,
+   "rate": 0.9991,
+   "median_first_turn": 0
+  },
+  "transcript_similarity": {
+   "n": 1092,
+   "min": 0.0257,
+   "q05": 0.1756,
+   "q25": 0.405,
+   "median": 0.6184
+  },
+  "replay_pass_rate_by_transcript_similarity": {
+   "[0.0,0.8)": {
+    "n": 771,
+    "replay_pass": 0.0233,
+    "live_pass": null
+   },
+   "[0.8,0.9)": {
+    "n": 144,
+    "replay_pass": 0.0417,
+    "live_pass": null
+   },
+   "[0.9,0.95)": {
+    "n": 95,
+    "replay_pass": 0.0632,
+    "live_pass": null
+   },
+   "[0.95,1.0]": {
+    "n": 82,
+    "replay_pass": 0.0732,
+    "live_pass": null
+   }
+  },
+  "diverged_vs_o_floor": {
+   "threshold": 0.8543,
+   "rule": "transcript_similarity < O q05",
+   "o_n": 1089,
+   "rate": 0.7784,
+   "replay_pass_diverged": 0.0247,
+   "replay_pass_not_diverged": 0.062
+  },
+  "grade_kind": {
+   "tests_ran": 1076,
+   "collection_error": 11,
+   "no_pytest_run": 5
+  },
+  "grader_bootstrap": {
+   "not_used": 1092
+  },
+  "replay_pass_rate_tests_ran": 0.0335,
+  "obs_similarity_mean": {
+   "median": 0.7524,
+   "min": 0.191
+  },
+  "vs_o_replay_same_seeds": {
+   "n": 1092,
+   "o1_arm1": 31,
+   "o1_arm0": 352,
+   "o0_arm1": 5,
+   "o0_arm0": 704
+  }
+ },
+ "o_e0": {
+  "n_items": 200,
+  "n_scored": 200,
+  "unresolved": 0,
+  "live_no_reward": 0,
+  "live1_replay1": 40,
+  "live1_replay0": 40,
+  "live0_replay1": 1,
+  "live0_replay0": 119,
+  "agreement": 0.795,
+  "live_pass_rate": 0.4,
+  "replay_pass_rate": 0.205,
+  "transfer_rate": 0.5,
+  "suspect_twice": 0,
+  "exhausted": 0,
+  "replay_exceptions": {},
+  "n_replayed": 200,
+  "replay_pass_rate_all": 0.205,
+  "wall_seconds": {
+   "median": 175,
+   "mean": 192,
+   "max": 779
+  },
+  "recordings_with_rejected_turn": 39,
+  "rejected_turns_replayed_identically": 39,
+  "rejected_mismatch_seeds": [],
+  "divergence": {
+   "compared": 200,
+   "diverged": 200,
+   "rate": 1.0,
+   "median_first_turn": 0.0,
+   "replay_pass_rate_diverged": 0.205
+  },
+  "transcript_similarity": {
+   "n": 200,
+   "min": 0.0985,
+   "q05": 0.1837,
+   "q25": 0.3684,
+   "median": 0.6833
+  },
+  "replay_pass_rate_by_transcript_similarity": {
+   "[0.0,0.8)": {
+    "n": 119,
+    "replay_pass": 0.0924,
+    "live_pass": 0.4202
+   },
+   "[0.8,0.9)": {
+    "n": 26,
+    "replay_pass": 0.4231,
+    "live_pass": 0.4231
+   },
+   "[0.9,0.95)": {
+    "n": 21,
+    "replay_pass": 0.3333,
+    "live_pass": 0.3333
+   },
+   "[0.95,1.0]": {
+    "n": 34,
+    "replay_pass": 0.3529,
+    "live_pass": 0.3529
+   }
+  },
+  "diverged_vs_o_floor": {
+   "threshold": 0.8543,
+   "rule": "transcript_similarity < O q05",
+   "o_n": 1089,
+   "rate": 0.655,
+   "replay_pass_diverged": 0.1069,
+   "replay_pass_not_diverged": 0.3913
+  },
+  "grade_kind": {
+   "tests_ran": 198,
+   "collection_error": 2
+  },
+  "grader_bootstrap": {
+   "installed": 200
+  },
+  "replay_pass_rate_bootstrap_noop_only": {
+   "n": 0,
+   "replay_pass": null
+  },
+  "replay_pass_rate_tests_ran": 0.2071,
+  "obs_similarity_mean": {
+   "median": 0.8073,
+   "min": 0.4031
+  },
+  "vs_o_replay_same_seeds": {
+   "n": 200,
+   "o1_arm1": 40,
+   "o1_arm0": 40,
+   "o0_arm1": 1,
+   "o0_arm0": 119
+  }
+ },
+ "o_completed": {
+  "n_items": 200,
+  "n_scored": 200,
+  "unresolved": 0,
+  "live_no_reward": 0,
+  "live1_replay1": 62,
+  "live1_replay0": 18,
+  "live0_replay1": 6,
+  "live0_replay0": 114,
+  "agreement": 0.88,
+  "live_pass_rate": 0.4,
+  "replay_pass_rate": 0.34,
+  "transfer_rate": 0.775,
+  "suspect_twice": 0,
+  "exhausted": 0,
+  "replay_exceptions": {},
+  "n_replayed": 200,
+  "replay_pass_rate_all": 0.34,
+  "wall_seconds": {
+   "median": 129,
+   "mean": 147,
+   "max": 1264
+  },
+  "recordings_with_rejected_turn": 39,
+  "rejected_turns_replayed_identically": 39,
+  "rejected_mismatch_seeds": [],
+  "divergence": {
+   "compared": 200,
+   "diverged": 200,
+   "rate": 1.0,
+   "median_first_turn": 0.0,
+   "replay_pass_rate_diverged": 0.34
+  },
+  "transcript_similarity": {
+   "n": 200,
+   "min": 0.0985,
+   "q05": 0.2543,
+   "q25": 0.5332,
+   "median": 0.7249
+  },
+  "replay_pass_rate_by_transcript_similarity": {
+   "[0.0,0.8)": {
+    "n": 124,
+    "replay_pass": 0.3065,
+    "live_pass": 0.3952
+   },
+   "[0.8,0.9)": {
+    "n": 26,
+    "replay_pass": 0.5769,
+    "live_pass": 0.5769
+   },
+   "[0.9,0.95)": {
+    "n": 30,
+    "replay_pass": 0.2333,
+    "live_pass": 0.2667
+   },
+   "[0.95,1.0]": {
+    "n": 20,
+    "replay_pass": 0.4,
+    "live_pass": 0.4
+   }
+  },
+  "diverged_vs_o_floor": {
+   "threshold": 0.8543,
+   "rule": "transcript_similarity < O q05",
+   "o_n": 1089,
+   "rate": 0.665,
+   "replay_pass_diverged": 0.3233,
+   "replay_pass_not_diverged": 0.3731
+  },
+  "grade_kind": {
+   "tests_ran": 189,
+   "collection_error": 11
+  },
+  "grader_bootstrap": {
+   "installed": 126,
+   "no-op": 74
+  },
+  "replay_pass_rate_bootstrap_noop_only": {
+   "n": 74,
+   "replay_pass": 0.3514
+  },
+  "replay_pass_rate_tests_ran": 0.3598,
+  "obs_similarity_mean": {
+   "median": 0.8186,
+   "min": 0.2659
+  },
+  "vs_o_replay_same_seeds": {
+   "n": 200,
+   "o1_arm1": 62,
+   "o1_arm0": 18,
+   "o0_arm1": 6,
+   "o0_arm0": 114
+  }
+ }
+}

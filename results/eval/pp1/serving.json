@@ -1,0 +1,20 @@
+{
+ "n_requests": {
+  "pp1": 24849,
+  "e1": 19441
+ },
+ "tok_per_llm_s": {
+  "pp1": 46.97986577181208,
+  "e1": 39.238003953753065
+ },
+ "median_request_s": {
+  "pp1": 5.222,
+  "e1": 6.688
+ },
+ "ratio_tok_per_s": 1.1973051898150522,
+ "ratio_duration": 0.7808014354066987,
+ "tolerance": 0.05,
+ "within": false,
+ "faster_round": "pp1",
+ "speed_matched_budget_s": 751.7
+}

@@ -1,0 +1,9 @@
+{
+ "n": 456,
+ "errors": 0,
+ "suite_fail_rate": 1.0,
+ "mean_pass_share_under_stub": 0.185,
+ "exact_image": 88,
+ "suite_fail_rate_exact_image": 1.0,
+ "with_failed_install_lines": 13
+}

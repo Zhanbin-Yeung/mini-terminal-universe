@@ -1,0 +1,109 @@
+{
+ "arms": {
+  "o": {
+   "n": 1092,
+   "pass": 383.0,
+   "rate": 0.3507
+  },
+  "o_completed": {
+   "n": 200,
+   "pass": 68.0,
+   "rate": 0.34
+  },
+  "o_e0": {
+   "n": 200,
+   "pass": 41.0,
+   "rate": 0.205
+  },
+  "r1": {
+   "n": 1092,
+   "pass": 36.0,
+   "rate": 0.033
+  },
+  "r1v": {
+   "n": 1092,
+   "pass": 266.0,
+   "rate": 0.2436
+  }
+ },
+ "pairs": [
+  {
+   "a": "o",
+   "b": "r1v",
+   "name": "environment (G3)",
+   "n": 1092,
+   "a_rate": 0.3507,
+   "b_rate": 0.2436,
+   "diff_pts": 10.7,
+   "ci95_pts": [
+    8.3,
+    13.0
+   ]
+  },
+  {
+   "a": "o",
+   "b": "r1",
+   "name": "environment + instruction",
+   "n": 1092,
+   "a_rate": 0.3507,
+   "b_rate": 0.033,
+   "diff_pts": 31.8,
+   "ci95_pts": [
+    29.0,
+    34.6
+   ]
+  },
+  {
+   "a": "r1v",
+   "b": "r1",
+   "name": "instruction",
+   "n": 1092,
+   "a_rate": 0.2436,
+   "b_rate": 0.033,
+   "diff_pts": 21.1,
+   "ci95_pts": [
+    18.7,
+    23.5
+   ]
+  },
+  {
+   "a": "o",
+   "b": "o_completed",
+   "name": "original - completed reconstruction",
+   "n": 200,
+   "a_rate": 0.4,
+   "b_rate": 0.34,
+   "diff_pts": 6.0,
+   "ci95_pts": [
+    1.5,
+    11.0
+   ]
+  },
+  {
+   "a": "o_completed",
+   "b": "o_e0",
+   "name": "completed reconstruction - replayed workspace only",
+   "n": 200,
+   "a_rate": 0.34,
+   "b_rate": 0.205,
+   "diff_pts": 13.5,
+   "ci95_pts": [
+    8.5,
+    19.0
+   ]
+  },
+  {
+   "a": "o",
+   "b": "o_e0",
+   "name": "original - replayed workspace only",
+   "n": 200,
+   "a_rate": 0.4,
+   "b_rate": 0.205,
+   "diff_pts": 19.5,
+   "ci95_pts": [
+    14.0,
+    25.5
+   ]
+  }
+ ]
+}

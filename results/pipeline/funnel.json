@@ -1,0 +1,215 @@
+{
+ "seeds": 1100,
+ "topup": 352,
+ "sufficient": 1096,
+ "insufficient": [
+  "data_querying_task_0978__HuQBmbb",
+  "data_science_task_1912__vFZRLya",
+  "file_operations_task_2157__s2eByaw",
+  "scientific_computing_task_8764__rqMecyF"
+ ],
+ "intent_timeouts": [
+  "data_science_task_0176__Hb5mUck",
+  "data_science_task_1109__xHeeoRE",
+  "scientific_computing_task_17195__hy7xBpq",
+  "security_task_14191__SPDEWL9"
+ ],
+ "train_intersection": 1092,
+ "train_check": true,
+ "rejudged": [
+  "data_science_task_3326__U7XFCvz",
+  "file_operations_task_7108__Svd5TJk",
+  "software_engineering_task_0786__iseC2EF",
+  "software_engineering_task_5501__dss74Ea"
+ ],
+ "u_lt_half": 549,
+ "m3": {
+  "envs_attempted": 547,
+  "outcome": {
+   "no_candidate": 8,
+   "verified": 456,
+   "verifier_failed_check": 59,
+   "verifier_unparsed": 19,
+   "verifier_rejected": 5
+  },
+  "verified": 456,
+  "verified_share": 0.8336,
+  "verified_ci95": [
+   0.8,
+   0.862
+  ],
+  "single_ws_no_candidate": 8,
+  "in_train": {
+   "envs": 543,
+   "verified": 453
+  }
+ },
+ "r1plus": {
+  "trials": 456,
+  "reward": {
+   "0.0": 120,
+   "1.0": 334,
+   "None": 2
+  },
+  "passed": 334,
+  "pass_rate": 0.7325,
+  "pass_ci95": [
+   0.69,
+   0.771
+  ],
+  "passed_in_train": 331
+ },
+ "by": {
+  "domain|data_processing": {
+   "n": 66,
+   "sufficient": 66,
+   "m3": 38,
+   "verified": 33,
+   "r1plus_pass": 26
+  },
+  "domain|data_querying": {
+   "n": 51,
+   "sufficient": 50,
+   "m3": 29,
+   "verified": 26,
+   "r1plus_pass": 17
+  },
+  "domain|data_science": {
+   "n": 175,
+   "sufficient": 174,
+   "m3": 85,
+   "verified": 79,
+   "r1plus_pass": 53
+  },
+  "domain|debugging": {
+   "n": 170,
+   "sufficient": 170,
+   "m3": 86,
+   "verified": 51,
+   "r1plus_pass": 47
+  },
+  "domain|dependency_management": {
+   "n": 4,
+   "sufficient": 4,
+   "m3": 1,
+   "verified": 1,
+   "r1plus_pass": 0
+  },
+  "domain|file_operations": {
+   "n": 154,
+   "sufficient": 153,
+   "m3": 76,
+   "verified": 64,
+   "r1plus_pass": 38
+  },
+  "domain|model_training": {
+   "n": 3,
+   "sufficient": 3,
+   "m3": 1,
+   "verified": 1,
+   "r1plus_pass": 1
+  },
+  "domain|scientific_computing": {
+   "n": 132,
+   "sufficient": 131,
+   "m3": 71,
+   "verified": 61,
+   "r1plus_pass": 47
+  },
+  "domain|security": {
+   "n": 137,
+   "sufficient": 137,
+   "m3": 67,
+   "verified": 56,
+   "r1plus_pass": 42
+  },
+  "domain|software_engineering": {
+   "n": 144,
+   "sufficient": 144,
+   "m3": 65,
+   "verified": 56,
+   "r1plus_pass": 45
+  },
+  "domain|system_administration": {
+   "n": 64,
+   "sufficient": 64,
+   "m3": 28,
+   "verified": 28,
+   "r1plus_pass": 18
+  },
+  "subset|easy": {
+   "n": 225,
+   "sufficient": 225,
+   "m3": 120,
+   "verified": 100,
+   "r1plus_pass": 73
+  },
+  "subset|medium": {
+   "n": 831,
+   "sufficient": 827,
+   "m3": 400,
+   "verified": 332,
+   "r1plus_pass": 247
+  },
+  "subset|mixed": {
+   "n": 44,
+   "sufficient": 44,
+   "m3": 27,
+   "verified": 24,
+   "r1plus_pass": 14
+  }
+ },
+ "completion": {
+  "installs_seeds": 918,
+  "new_files_seeds": 416,
+  "path_collisions_seeds": 81,
+  "modified_full_files_seeds": 118,
+  "compactions_seeds": 3,
+  "stop_reason": {
+   "final": 1092,
+   "wall_clock": 7,
+   "success": 1
+  },
+  "cc_absent_in_image_false": 0
+ },
+ "intent_clipped": 0,
+ "cost_usd": {
+  "proxy_by_stage": {
+   "verif": 45.933,
+   "comp": 32.953,
+   "sws": 29.482,
+   "intent": 12.452,
+   "judge": 8.999,
+   "other": 0.0,
+   "probe": 0.0
+  },
+  "proxy_calls": {
+   "other": 1,
+   "probe": 1,
+   "intent": 1100,
+   "comp": 17738,
+   "judge": 5759,
+   "sws": 5781,
+   "verif": 15975
+  },
+  "proxy_total": 129.82,
+  "teacher_by_arm": {
+   "r1": 8.187,
+   "r1v": 8.165,
+   "r1plus": 5.78
+  },
+  "teacher_trials": {
+   "r1": 1092,
+   "r1v": 1096,
+   "r1plus": 456
+  },
+  "teacher_total": 22.13,
+  "total": 151.95,
+  "per_seed_1100": 0.1381,
+  "per_train_seed_1092": 0.1391,
+  "verifier_per_m3_env": 0.084,
+  "m3_stages_per_env": 0.1484,
+  "per_kept_r1plus_row": 0.2453,
+  "o_counted_trials_1092": 7.31
+ }
+}

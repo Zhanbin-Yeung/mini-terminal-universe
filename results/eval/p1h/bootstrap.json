@@ -1,0 +1,185 @@
+{
+ "suite": "heldout",
+ "n_boot": 10000,
+ "pairs": [],
+ "retention": [],
+ "drift": [],
+ "strata": [],
+ "batch_pairs": [],
+ "pairs_v2": [
+  {
+   "name": "O - R1v (environment loss)",
+   "role": "headline",
+   "a": "o_v2",
+   "b": "r1v_v2",
+   "rounds": [
+    "e1",
+    "e2"
+   ],
+   "planned_tasks": 600,
+   "precision_round1": null
+  },
+  {
+   "name": "O - R1 (full-pipeline loss)",
+   "role": "headline",
+   "a": "o_v2",
+   "b": "r1_v2",
+   "rounds": [
+    "e1",
+    "e2"
+   ],
+   "planned_tasks": 600,
+   "precision_round1": null
+  },
+  {
+   "name": "R1v - R1 (instruction-recovery loss)",
+   "role": "headline",
+   "a": "r1v_v2",
+   "b": "r1_v2",
+   "rounds": [
+    "e1",
+    "e2"
+   ],
+   "planned_tasks": 600,
+   "precision_round1": null
+  },
+  {
+   "name": "R1+ - R1 (new tasks + verifier)",
+   "role": "headline",
+   "a": "r1plus_v2",
+   "b": "r1_v2",
+   "rounds": [
+    "e1",
+    "e2"
+   ],
+   "planned_tasks": 600,
+   "precision_round1": null
+  },
+  {
+   "name": "O - Base (G1)",
+   "role": "headline",
+   "a": "o_v2",
+   "b": "base_nothink",
+   "rounds": [
+    "e1",
+    "e2"
+   ],
+   "planned_tasks": 600,
+   "precision_round1": null
+  },
+  {
+   "name": "R1 - Base",
+   "role": "headline",
+   "a": "r1_v2",
+   "b": "base_nothink",
+   "rounds": [
+    "e1",
+    "e2"
+   ],
+   "planned_tasks": 600,
+   "precision_round1": null
+  },
+  {
+   "name": "R1v - Base",
+   "role": "headline",
+   "a": "r1v_v2",
+   "b": "base_nothink",
+   "rounds": [
+    "e1",
+    "e2"
+   ],
+   "planned_tasks": 600,
+   "precision_round1": null
+  },
+  {
+   "name": "R1+ - Base",
+   "role": "headline",
+   "a": "r1plus_v2",
+   "b": "base_nothink",
+   "rounds": [
+    "e1",
+    "e2"
+   ],
+   "planned_tasks": 600,
+   "precision_round1": null
+  },
+  {
+   "name": "S - Base",
+   "role": "reference",
+   "a": "s_nothink_v2",
+   "b": "base_nothink",
+   "rounds": [
+    "e1"
+   ],
+   "planned_tasks": 300,
+   "precision_round1": null
+  },
+  {
+   "name": "Base thinking-off - Base native",
+   "role": "reference",
+   "a": "base_nothink",
+   "b": "base_native",
+   "rounds": [
+    "e1"
+   ],
+   "planned_tasks": 300,
+   "precision_round1": null
+  },
+  {
+   "name": "gate_a - gate_f",
+   "role": "reference, descriptive (D6)",
+   "a": "gate_a",
+   "b": "gate_f",
+   "rounds": [
+    "e1"
+   ],
+   "planned_tasks": 300,
+   "precision_round1": null
+  },
+  {
+   "name": "gate_a - Base",
+   "role": "reference, descriptive (D6)",
+   "a": "gate_a",
+   "b": "base_nothink",
+   "rounds": [
+    "e1"
+   ],
+   "planned_tasks": 300,
+   "precision_round1": null
+  },
+  {
+   "name": "gate_f - Base",
+   "role": "reference, descriptive (D6)",
+   "a": "gate_f",
+   "b": "base_nothink",
+   "rounds": [
+    "e1"
+   ],
+   "planned_tasks": 300,
+   "precision_round1": null
+  }
+ ],
+ "retention_v2": [
+  {
+   "row": "r1_v2",
+   "o": "o_v2",
+   "base": "base_nothink",
+   "descriptive": false,
+   "note": "not reported: G1 (O - Base (G1)) CI lower bound not above 0 (pre-registered condition)"
+  },
+  {
+   "row": "r1v_v2",
+   "o": "o_v2",
+   "base": "base_nothink",
+   "descriptive": false,
+   "note": "not reported: G1 (O - Base (G1)) CI lower bound not above 0 (pre-registered condition)"
+  },
+  {
+   "row": "r1plus_v2",
+   "o": "o_v2",
+   "base": "base_nothink",
+   "descriptive": true,
+   "note": "not reported: G1 (O - Base (G1)) CI lower bound not above 0 (pre-registered condition)"
+  }
+ ]
+}

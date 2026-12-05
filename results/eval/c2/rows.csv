@@ -1,0 +1,2 @@
+row,batch,items,finished,pass_rate,timeout_share,overflow_share,median_turns,median_out_tokens,median_llm_share,task_mean,tasks,overflow,agent_timeout,terminal_lost,suspect_reruns,suspect_twice,infra_reruns,unresolved,excluded,pending,other_exc
+o_v2c,c2,300,300,0.2,0.45,0.0,28.5,17908.5,0.797,0.2,300,0,135,0,2,1,0,0,0,0,"{""VerifierTimeoutError"": 1}"

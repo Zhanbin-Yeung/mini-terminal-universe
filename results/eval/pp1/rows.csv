@@ -1,0 +1,3 @@
+row,batch,items,finished,pass_rate,timeout_share,overflow_share,median_turns,median_out_tokens,median_llm_share,task_mean,tasks,overflow,agent_timeout,terminal_lost,suspect_reruns,suspect_twice,infra_reruns,unresolved,excluded,pending,other_exc
+base_nothink_pp,pp1,300,300,0.2333,0.35,0.0,25.0,13563.5,0.785,0.2333,300,0,105,0,3,1,1,0,0,0,"{""VerifierTimeoutError"": 1}"
+o_v2_pp,pp1,300,300,0.2133,0.41,0.0,42.5,20040.5,0.792,0.2133,300,0,123,0,0,0,0,0,0,0,{}

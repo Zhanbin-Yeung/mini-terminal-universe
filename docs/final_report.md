@@ -1,6 +1,6 @@
 # Final report: Mini Terminal-Universe
 
-Status: final, 2026-12-02; two record-only data-quality additions on 2026-12-05 (test validity of the new-task suites, §4.1; per-case attribution of the environment loss, §5.1). Every pre-registered experiment and registered post-hoc round has run or, where conditional, was not triggered; this includes the verifier-accuracy study (C6, §4). Each number below names the file it comes from; files under `runs/` and `data/` are local run outputs, not in the repository. Times are UTC.
+Status: final, 2026-12-02; two record-only data-quality additions on 2026-12-05 (test validity of the new-task suites, §4.1; per-case attribution of the environment loss, §5.1). Every pre-registered experiment and registered post-hoc round has run or, where conditional, was not triggered; this includes the verifier-accuracy study (C6, §4). Each number below names the file it comes from; files under `runs/` and `data/` were local run outputs and are no longer kept; the summary files are in `results/` (see `results/README.md`). A reorganized Chinese report is in `docs/report_zh.md`. Times are UTC.
 
 ## 1. Summary
 

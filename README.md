@@ -19,7 +19,7 @@ TU has no public code; the stages follow the paper's appendix prompts. Departure
 
 ## Results
 
-Full numbers and caveats: [docs/final_report.md](docs/final_report.md).
+Reports: [docs/report_zh.md](docs/report_zh.md) is the main report (Chinese): what was built, the findings, and the minor experiments in appendices. [docs/final_report.md](docs/final_report.md) is the detailed English record in the order the experiments were registered. The summary files behind the numbers are in [results/](results/README.md). The raw run outputs under `runs/` and `data/` are not kept.
 
 - **Pipeline yield.** 1,096 of 1,100 seeds (99.6%) were judged sufficient, and 1,092 entered training. All stages cost $151.95. No completion wrote a requested deliverable (0/1,100). A blind audit, which read the tasks and executed nothing, found 94% of verified new tasks well formed [87.5, 97.2].
 - **Test validity of the new tasks.** The 456 verified suites are stable: 455 give the same outcome on every test over 3 reruns. An adversary told to pass without solving the task got 112 of 200 suites to pass (56.0% [49.1, 62.7]; a second read of 10 puts it at about 40–56%), mostly by storing the answers for the input files that ship in the environment.

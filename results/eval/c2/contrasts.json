@@ -1,0 +1,416 @@
+{
+ "n_tasks": 300,
+ "serving": {
+  "c2 vs c2r": {
+   "n_requests": {
+    "c2": 9926,
+    "c2r": 11176
+   },
+   "tok_per_llm_s": {
+    "c2": 44.361732638545774,
+    "c2r": 45.747285625577305
+   },
+   "median_request_s": {
+    "c2": 7.595000000000001,
+    "c2r": 7.076499999999999
+   },
+   "ratio_tok_per_s": 0.9697128918561047,
+   "ratio_duration": 1.0732706846604962,
+   "tolerance": 0.05,
+   "within": false,
+   "faster_round": "c2r",
+   "speed_matched_budget_s": 872.7
+  },
+  "c2 vs e1": {
+   "n_requests": {
+    "c2": 9926,
+    "e1": 10428
+   },
+   "tok_per_llm_s": {
+    "c2": 44.361732638545774,
+    "e1": 39.56985904433585
+   },
+   "median_request_s": {
+    "c2": 7.595000000000001,
+    "e1": 7.814
+   },
+   "ratio_tok_per_s": 1.1210990817238164,
+   "ratio_duration": 0.9719733811108268,
+   "tolerance": 0.05,
+   "within": false,
+   "faster_round": "c2",
+   "speed_matched_budget_s": 802.8
+  },
+  "c2r vs e1": {
+   "n_requests": {
+    "c2r": 11176,
+    "e1": 10428
+   },
+   "tok_per_llm_s": {
+    "c2r": 45.747285625577305,
+    "e1": 39.56985904433585
+   },
+   "median_request_s": {
+    "c2r": 7.076499999999999,
+    "e1": 7.814
+   },
+   "ratio_tok_per_s": 1.1561144449445724,
+   "ratio_duration": 0.9056181213207063,
+   "tolerance": 0.05,
+   "within": false,
+   "faster_round": "c2r",
+   "speed_matched_budget_s": 778.5
+  }
+ },
+ "train_info": "o_v2: 1,092 rows, 138 optimizer steps, 36,086,774 input tokens, 14,249 s; o_v2c: 1,379 rows, 174 optimizer steps, 45,140,254 input tokens, 18,075 s",
+ "per_row": {
+  "o_v2c": {
+   "round": "c2",
+   "trials": 300,
+   "completed": 0.55,
+   "verifier": 0.2,
+   "timeout0": 0.17,
+   "agent_timeout": 135,
+   "turn_capped": 0,
+   "other_exc": {
+    "VerifierTimeoutError": 1
+   },
+   "median_turns": 28.0,
+   "p90_turns": 58,
+   "summarized_share": 0.5433333333333333,
+   "overlength_share": 0.17333333333333334,
+   "parse_fail_per_turn": 0.011594837015970248,
+   "by_summarized": {
+    "True": {
+     "trials": 163,
+     "completed": 0.18404907975460122,
+     "verifier": 0.10429447852760736
+    },
+    "False": {
+     "trials": 137,
+     "completed": 0.9854014598540146,
+     "verifier": 0.31386861313868614
+    }
+   }
+  },
+  "o_v2@c2r": {
+   "round": "c2r",
+   "trials": 300,
+   "completed": 0.5466666666666666,
+   "verifier": 0.21333333333333335,
+   "timeout0": 0.17333333333333334,
+   "agent_timeout": 136,
+   "turn_capped": 0,
+   "other_exc": {},
+   "median_turns": 27.0,
+   "p90_turns": 67,
+   "summarized_share": 0.5466666666666666,
+   "overlength_share": 0.23333333333333334,
+   "parse_fail_per_turn": 0.007257596284110703,
+   "by_summarized": {
+    "True": {
+     "trials": 164,
+     "completed": 0.17682926829268292,
+     "verifier": 0.11585365853658537
+    },
+    "False": {
+     "trials": 136,
+     "completed": 0.9926470588235294,
+     "verifier": 0.33088235294117646
+    }
+   }
+  },
+  "o_v2": {
+   "round": "e1",
+   "trials": 300,
+   "completed": 0.5166666666666667,
+   "verifier": 0.20666666666666667,
+   "timeout0": 0.18333333333333332,
+   "agent_timeout": 145,
+   "turn_capped": 0,
+   "other_exc": {},
+   "median_turns": 27.5,
+   "p90_turns": 65,
+   "summarized_share": 0.57,
+   "overlength_share": 0.20666666666666667,
+   "parse_fail_per_turn": 0.010016522098306484,
+   "by_summarized": {
+    "True": {
+     "trials": 171,
+     "completed": 0.15204678362573099,
+     "verifier": 0.0935672514619883
+    },
+    "False": {
+     "trials": 129,
+     "completed": 1.0,
+     "verifier": 0.35658914728682173
+    }
+   }
+  },
+  "base_nothink": {
+   "round": "e1",
+   "trials": 300,
+   "completed": 0.6766666666666666,
+   "verifier": 0.22,
+   "timeout0": 0.20666666666666667,
+   "agent_timeout": 97,
+   "turn_capped": 0,
+   "other_exc": {
+    "VerifierTimeoutError": 1
+   },
+   "median_turns": 21.0,
+   "p90_turns": 55,
+   "summarized_share": 0.45,
+   "overlength_share": 0.023333333333333334,
+   "parse_fail_per_turn": 0.0023532180256500765,
+   "by_summarized": {
+    "True": {
+     "trials": 135,
+     "completed": 0.31851851851851853,
+     "verifier": 0.08148148148148149
+    },
+    "False": {
+     "trials": 165,
+     "completed": 0.9696969696969697,
+     "verifier": 0.3333333333333333
+    }
+   }
+  }
+ },
+ "contrasts": {
+  "o_v2c (c2) - o_v2 (c2r) [primary on completion]": {
+   "completed": {
+    "est": 0.0033333333333333335,
+    "lo": -0.05,
+    "hi": 0.056666666666666664
+   },
+   "verifier": {
+    "est": -0.013333333333333334,
+    "lo": -0.06,
+    "hi": 0.03333333333333333
+   },
+   "timeout0": {
+    "est": -0.0033333333333333335,
+    "lo": -0.04666666666666667,
+    "hi": 0.04
+   }
+  },
+  "o_v2c (c2) - o_v2 (e1)": {
+   "completed": {
+    "est": 0.03333333333333333,
+    "lo": -0.023333333333333334,
+    "hi": 0.09
+   },
+   "verifier": {
+    "est": -0.006666666666666667,
+    "lo": -0.05333333333333334,
+    "hi": 0.03666666666666667
+   },
+   "timeout0": {
+    "est": -0.013333333333333334,
+    "lo": -0.056666666666666664,
+    "hi": 0.03
+   }
+  },
+  "o_v2c (c2) - base_nothink (e1) [cross-round]": {
+   "completed": {
+    "est": -0.12666666666666668,
+    "lo": -0.18333333333333332,
+    "hi": -0.07
+   },
+   "verifier": {
+    "est": -0.02,
+    "lo": -0.06666666666666667,
+    "hi": 0.02666666666666667
+   },
+   "timeout0": {
+    "est": -0.03666666666666667,
+    "lo": -0.08,
+    "hi": 0.006666666666666667
+   }
+  },
+  "o_v2 (c2r) - base_nothink (e1) [cross-round]": {
+   "completed": {
+    "est": -0.13,
+    "lo": -0.18333333333333332,
+    "hi": -0.07333333333333333
+   },
+   "verifier": {
+    "est": -0.006666666666666667,
+    "lo": -0.05333333333333334,
+    "hi": 0.04
+   },
+   "timeout0": {
+    "est": -0.03333333333333333,
+    "lo": -0.07333333333333333,
+    "hi": 0.006666666666666667
+   }
+  },
+  "o_v2 (e1) - base_nothink (e1)": {
+   "completed": {
+    "est": -0.16,
+    "lo": -0.22,
+    "hi": -0.1
+   },
+   "verifier": {
+    "est": -0.013333333333333334,
+    "lo": -0.06,
+    "hi": 0.03333333333333333
+   },
+   "timeout0": {
+    "est": -0.023333333333333334,
+    "lo": -0.06666666666666667,
+    "hi": 0.02
+   }
+  },
+  "o_v2 (c2r) - o_v2 (e1) [test-retest]": {
+   "completed": {
+    "est": 0.03,
+    "lo": -0.02666666666666667,
+    "hi": 0.08666666666666667
+   },
+   "verifier": {
+    "est": 0.006666666666666667,
+    "lo": -0.04,
+    "hi": 0.05333333333333334
+   },
+   "timeout0": {
+    "est": -0.01,
+    "lo": -0.05,
+    "hi": 0.03
+   }
+  }
+ },
+ "contrasts_speed_matched": {
+  "o_v2c (c2) - o_v2 (c2r) [primary on completion]": {
+   "completed": {
+    "est": 0.0033333333333333335,
+    "lo": -0.05,
+    "hi": 0.056666666666666664
+   },
+   "verifier": {
+    "est": 0.02666666666666667,
+    "lo": -0.02,
+    "hi": 0.07333333333333333
+   },
+   "timeout0": {
+    "est": -0.0033333333333333335,
+    "lo": -0.04666666666666667,
+    "hi": 0.03666666666666667
+   },
+   "budget": {
+    "faster_round": "c2r",
+    "B": 872.7
+   }
+  },
+  "o_v2c (c2) - o_v2 (e1)": {
+   "completed": {
+    "est": 0.016666666666666666,
+    "lo": -0.04,
+    "hi": 0.07333333333333333
+   },
+   "verifier": {
+    "est": -0.043333333333333335,
+    "lo": -0.08333333333333333,
+    "hi": -0.0033333333333333335
+   },
+   "timeout0": {
+    "est": -0.02,
+    "lo": -0.06333333333333334,
+    "hi": 0.023333333333333334
+   },
+   "budget": {
+    "faster_round": "c2",
+    "B": 802.8
+   }
+  },
+  "o_v2c (c2) - base_nothink (e1) [cross-round]": {
+   "completed": {
+    "est": -0.14333333333333334,
+    "lo": -0.2,
+    "hi": -0.08666666666666667
+   },
+   "verifier": {
+    "est": -0.056666666666666664,
+    "lo": -0.10333333333333333,
+    "hi": -0.013333333333333334
+   },
+   "timeout0": {
+    "est": -0.043333333333333335,
+    "lo": -0.08666666666666667,
+    "hi": 0.0
+   },
+   "budget": {
+    "faster_round": "c2",
+    "B": 802.8
+   }
+  },
+  "o_v2 (c2r) - base_nothink (e1) [cross-round]": {
+   "completed": {
+    "est": -0.15,
+    "lo": -0.20666666666666667,
+    "hi": -0.09333333333333334
+   },
+   "verifier": {
+    "est": -0.05333333333333334,
+    "lo": -0.09666666666666666,
+    "hi": -0.01
+   },
+   "timeout0": {
+    "est": -0.04,
+    "lo": -0.08333333333333333,
+    "hi": 0.0
+   },
+   "budget": {
+    "faster_round": "c2r",
+    "B": 778.5
+   }
+  },
+  "o_v2 (c2r) - o_v2 (e1) [test-retest]": {
+   "completed": {
+    "est": 0.01,
+    "lo": -0.04666666666666667,
+    "hi": 0.06666666666666667
+   },
+   "verifier": {
+    "est": -0.04,
+    "lo": -0.08333333333333333,
+    "hi": 0.0033333333333333335
+   },
+   "timeout0": {
+    "est": -0.016666666666666666,
+    "lo": -0.06,
+    "hi": 0.02666666666666667
+   },
+   "budget": {
+    "faster_round": "c2r",
+    "B": 778.5
+   }
+  }
+ },
+ "test_retest": {
+  "completed": {
+   "est": 0.03,
+   "lo": -0.02666666666666667,
+   "hi": 0.08666666666666667
+  },
+  "verifier": {
+   "est": 0.006666666666666667,
+   "lo": -0.04,
+   "hi": 0.05333333333333334
+  },
+  "overlength_share": {
+   "est": 0.02666666666666667,
+   "lo": -0.03333333333333333,
+   "hi": 0.08666666666666667
+  },
+  "ratio_tok_per_s": 1.1561144449445724,
+  "ratio_duration": 0.9056181213207063
+ },
+ "wording": {
+  "primary (vs c2r)": "Adding the summary handoffs the teacher produces under the eval's context settings (10% of trials) did not reduce non-termination. Whether longer teacher trajectories would is not tested.",
+  "beside (vs e1)": "Adding the summary handoffs the teacher produces under the eval's context settings (10% of trials) did not reduce non-termination. Whether longer teacher trajectories would is not tested.",
+  "primary (vs c2r), speed-matched": "Adding the summary handoffs the teacher produces under the eval's context settings (10% of trials) did not reduce non-termination. Whether longer teacher trajectories would is not tested.",
+  "beside (vs e1), speed-matched": "Adding the summary handoffs the teacher produces under the eval's context settings (10% of trials) did not reduce non-termination. Whether longer teacher trajectories would is not tested."
+ }
+}

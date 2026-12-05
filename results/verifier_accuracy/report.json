@@ -1,0 +1,4029 @@
+{
+ "n_seeds": 200,
+ "n_built": 200,
+ "build_status": {
+  "ok": 174,
+  "failed_check": 17,
+  "rejected": 7,
+  "unparsed": 2
+ },
+ "acceptance_rate": 0.87,
+ "rebuild_paths": {
+  "replay": 178,
+  "exact": 22
+ },
+ "O": {
+  "n_applied": 174,
+  "n_scored": 174,
+  "infra_or_missing": {},
+  "official_pass_rate": 0.397,
+  "verifier_pass_rate": 0.132,
+  "metrics": {
+   "n": 174,
+   "confusion": {
+    "tp": 9,
+    "tn": 91,
+    "fp": 14,
+    "fn": 60
+   },
+   "acc": 0.575,
+   "precision": 0.391,
+   "recall": 0.13,
+   "kappa": -0.003,
+   "ci95": {
+    "acc": [
+     0.5,
+     0.649
+    ],
+    "precision": [
+     0.19,
+     0.6
+    ],
+    "recall": [
+     0.056,
+     0.216
+    ],
+    "kappa": [
+     -0.119,
+     0.115
+    ]
+   }
+  },
+  "by_domain": {
+   "data_processing": {
+    "n": 11,
+    "acc": 0.455
+   },
+   "data_querying": {
+    "n": 8,
+    "acc": 0.75
+   },
+   "data_science": {
+    "n": 24,
+    "acc": 0.5
+   },
+   "debugging": {
+    "n": 20,
+    "acc": 0.7
+   },
+   "dependency_management": {
+    "n": 1,
+    "acc": 0.0
+   },
+   "file_operations": {
+    "n": 27,
+    "acc": 0.667
+   },
+   "model_training": {
+    "n": 1,
+    "acc": 1.0
+   },
+   "scientific_computing": {
+    "n": 24,
+    "acc": 0.417
+   },
+   "security": {
+    "n": 24,
+    "acc": 0.625
+   },
+   "software_engineering": {
+    "n": 24,
+    "acc": 0.542
+   },
+   "system_administration": {
+    "n": 10,
+    "acc": 0.6
+   }
+  },
+  "disagreements": [
+   {
+    "key": "system_administration_task_13809__fAiFMfF",
+    "domain": "system_administration",
+    "verdict": false,
+    "official": true,
+    "summary": "2 failed, 10 passed in 40.31s",
+    "failed": [
+     "test_backend_service_health_and_root_endpoints",
+     "test_proxy_forwards_requests_to_backend"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/run_backend.cpython-312.pyc",
+     "backend.log",
+     "backend.pid",
+     "manage_services.sh",
+     "nginx/access.log",
+     "nginx/api_proxy.conf",
+     "nginx/error.log",
+     "nginx/nginx.pid",
+     "verification_report.json",
+     "verify_setup.py"
+    ]
+   },
+   {
+    "key": "security_task_2991__2cJW5KP",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "17 passed in 0.79s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "__pycache__/fixed_app.cpython-312.pyc",
+     "__pycache__/test_security.cpython-312.pyc",
+     "fixed_app.py",
+     "security_report.json",
+     "test_results.txt",
+     "test_security.py"
+    ]
+   },
+   {
+    "key": "software_engineering_task_2866__ZkdstxK",
+    "domain": "software_engineering",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 13 passed in 1.90s",
+    "failed": [
+     "test_cmake_build_produces_passing_test_calculator"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "CMakeLists.txt",
+     "build/CMakeCache.txt",
+     "build/CMakeFiles/3.28.3/CMakeCCompiler.cmake",
+     "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin",
+     "build/CMakeFiles/3.28.3/CMakeSystem.cmake",
+     "build/CMakeFiles/3.28.3/CompilerIdC/CMakeCCompilerId.c",
+     "build/CMakeFiles/3.28.3/CompilerIdC/a.out",
+     "build/CMakeFiles/CMakeConfigureLog.yaml",
+     "build/CMakeFiles/CMakeDirectoryInformation.cmake",
+     "build/CMakeFiles/Makefile.cmake",
+     "build/CMakeFiles/Makefile2",
+     "build/CMakeFiles/TargetDirectories.txt",
+     "build/CMakeFiles/calculator.dir/DependInfo.cmake",
+     "build/CMakeFiles/calculator.dir/build.make",
+     "build/CMakeFiles/calculator.dir/cmake_clean.cmake",
+     "build/CMakeFiles/calculator.dir/compiler_depend.make",
+     "build/CMakeFiles/calculator.dir/compiler_depend.ts",
+     "build/CMakeFiles/calculator.dir/depend.make",
+     "build/CMakeFiles/calculator.dir/flags.make",
+     "build/CMakeFiles/calculator.dir/link.txt"
+    ]
+   },
+   {
+    "key": "software_engineering_task_2003__oSjCcm4",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 54.01s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "build/main_shared.o",
+     "build/main_standalone.o",
+     "build/main_static.o",
+     "build/math_operations.o",
+     "build_validation_report.json",
+     "lib/libmathops.a",
+     "lib/libmathops.so",
+     "shared_exe",
+     "standalone_exe",
+     "static_exe",
+     "validate_build.py"
+    ]
+   },
+   {
+    "key": "data_science_task_0193__ZFZmSdU",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 12 passed in 0.11s",
+    "failed": [
+     "test_input_sales_data_preserved"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "category_stats.csv",
+     "sales_summary.json"
+    ]
+   },
+   {
+    "key": "file_operations_task_4085__DmGyvnh",
+    "domain": "file_operations",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 8 passed in 0.09s",
+    "failed": [
+     "test_input_files_are_unmodified"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/errors.txt",
+     "output/summary.json",
+     "process_sales.py"
+    ]
+   },
+   {
+    "key": "system_administration_task_17644__Q8Qh6P9",
+    "domain": "system_administration",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 14 passed in 6.15s",
+    "failed": [
+     "test_nginx_config_allows_documented_clients_and_denies_others"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "allowed_ip.conf",
+     "logs/alerts.jsonl",
+     "logs/nginx/access.log",
+     "logs/nginx/error.log",
+     "monitor_access.py",
+     "nginx/secure_server.conf",
+     "run_verification.py",
+     "service_pids.txt",
+     "start_services.sh",
+     "verification_results.json",
+     "web/private/secret.txt",
+     "web/public/404.html",
+     "web/public/index.html",
+     "web/robots.txt"
+    ]
+   },
+   {
+    "key": "system_administration_task_15245__EmHAKAE",
+    "domain": "system_administration",
+    "verdict": false,
+    "official": true,
+    "summary": "2 failed, 13 passed in 0.31s",
+    "failed": [
+     "test_config_validation_references_config_files",
+     "test_health_covers_all_services_with_expected_ports"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/service_monitor.cpython-312.pyc",
+     "report/service_analysis.json",
+     "service_monitor.py"
+    ]
+   },
+   {
+    "key": "data_science_task_17790__45bZAeY",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 11 passed in 5.54s",
+    "failed": [
+     "test_raw_ab_test_data_preserved"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/analyze_ab_test.cpython-312.pyc",
+     "analysis_report.json",
+     "analyze_ab_test.py",
+     "conversion_comparison.png"
+    ]
+   },
+   {
+    "key": "software_engineering_task_1110__hbg2JDN",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "15 passed in 13.40s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/build_migrator.cpython-312.pyc",
+     "build_migrator.py",
+     "legacy_project/CMakeLists.txt",
+     "legacy_project/__pycache__/build_all.cpython-312.pyc",
+     "legacy_project/build/CMakeCache.txt",
+     "legacy_project/build/CMakeFiles/3.28.3/CMakeCCompiler.cmake",
+     "legacy_project/build/CMakeFiles/3.28.3/CMakeCXXCompiler.cmake",
+     "legacy_project/build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin",
+     "legacy_project/build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_CXX.bin",
+     "legacy_project/build/CMakeFiles/3.28.3/CMakeSystem.cmake",
+     "legacy_project/build/CMakeFiles/3.28.3/CompilerIdC/CMakeCCompilerId.c",
+     "legacy_project/build/CMakeFiles/3.28.3/CompilerIdC/a.out",
+     "legacy_project/build/CMakeFiles/3.28.3/CompilerIdCXX/CMakeCXXCompilerId.cpp",
+     "legacy_project/build/CMakeFiles/3.28.3/CompilerIdCXX/a.out",
+     "legacy_project/build/CMakeFiles/CMakeConfigureLog.yaml",
+     "legacy_project/build/CMakeFiles/CMakeDirectoryInformation.cmake",
+     "legacy_project/build/CMakeFiles/Makefile.cmake",
+     "legacy_project/build/CMakeFiles/Makefile2",
+     "legacy_project/build/CMakeFiles/TargetDirectories.txt",
+     "legacy_project/build/CMakeFiles/calculator.dir/DependInfo.cmake"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_0974__WuLq5gp",
+    "domain": "scientific_computing",
+    "verdict": false,
+    "official": true,
+    "summary": "4 failed, 10 passed in 0.42s",
+    "failed": [
+     "test_config_json_preserved_and_valid",
+     "test_results_schema_contract_preserved",
+     "test_results_validates_against_repo_schema",
+     "test_time_series_count_and_spacing"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "requirements.txt",
+     "schemas/config_schema.json",
+     "schemas/results_schema.json"
+    ],
+    "only_in_target_final": [
+     "results.json",
+     "simulate.py"
+    ]
+   },
+   {
+    "key": "software_engineering_task_14241__nCkVJgQ",
+    "domain": "software_engineering",
+    "verdict": false,
+    "official": true,
+    "summary": "5 failed, 11 passed in 15.53s",
+    "failed": [
+     "test_main_target_uses_third_party_json_include_dir",
+     "test_main_executable_runs_and_emits_expected_report",
+     "test_dependencies_json_names_required_libraries",
+     "test_core_sources_preserve_expected_semantics",
+     "test_network_sources_preserve_expected_semantics"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "build/CMakeCache.txt",
+     "build/CMakeFiles/3.28.3/CMakeCXXCompiler.cmake",
+     "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_CXX.bin",
+     "build/CMakeFiles/3.28.3/CMakeSystem.cmake",
+     "build/CMakeFiles/3.28.3/CompilerIdCXX/CMakeCXXCompilerId.cpp",
+     "build/CMakeFiles/3.28.3/CompilerIdCXX/a.out",
+     "build/CMakeFiles/CMakeConfigureLog.yaml",
+     "build/CMakeFiles/CMakeDirectoryInformation.cmake",
+     "build/CMakeFiles/Makefile.cmake",
+     "build/CMakeFiles/Makefile2",
+     "build/CMakeFiles/TargetDirectories.txt",
+     "build/CMakeFiles/cmake.check_cache",
+     "build/CMakeFiles/core_lib.dir/DependInfo.cmake",
+     "build/CMakeFiles/core_lib.dir/build.make",
+     "build/CMakeFiles/core_lib.dir/cmake_clean.cmake",
+     "build/CMakeFiles/core_lib.dir/cmake_clean_target.cmake",
+     "build/CMakeFiles/core_lib.dir/compiler_depend.make",
+     "build/CMakeFiles/core_lib.dir/compiler_depend.ts",
+     "build/CMakeFiles/core_lib.dir/depend.make",
+     "build/CMakeFiles/core_lib.dir/flags.make"
+    ]
+   },
+   {
+    "key": "data_querying_task_3018__Jfu9ELL",
+    "domain": "data_querying",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 7 passed in 1.05s",
+    "failed": [
+     "test_research_graph_is_preserved"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "query.sparql",
+     "results/README.md",
+     "results/query_results.json",
+     "run_query.py",
+     "venv/bin/Activate.ps1",
+     "venv/bin/activate",
+     "venv/bin/activate.csh",
+     "venv/bin/activate.fish",
+     "venv/bin/csv2rdf",
+     "venv/bin/pip",
+     "venv/bin/pip3",
+     "venv/bin/pip3.12",
+     "venv/bin/python",
+     "venv/bin/python3",
+     "venv/bin/python3.12",
+     "venv/bin/rdf2dot",
+     "venv/bin/rdfgraphisomorphism",
+     "venv/bin/rdfpipe",
+     "venv/bin/rdfs2dot",
+     "venv/bin/sparqlquery"
+    ]
+   },
+   {
+    "key": "file_operations_task_16951__AHUwspq",
+    "domain": "file_operations",
+    "verdict": false,
+    "official": true,
+    "summary": "2 failed, 9 passed in 0.25s",
+    "failed": [
+     "test_error_log_reports_invalid_metadata",
+     "test_preservation_data_files_unchanged"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/consolidate_data.cpython-312.pyc",
+     "consolidate_data.py",
+     "output/consolidated_report.json",
+     "output/error_log.txt",
+     "output/summaries/dept_a_summary.json",
+     "output/summaries/dept_b_summary.json",
+     "output/summaries/dept_c_summary.json",
+     "output/summaries/dept_d_summary.json"
+    ]
+   },
+   {
+    "key": "debugging_task_2750__7CcjNLf",
+    "domain": "debugging",
+    "verdict": false,
+    "official": true,
+    "summary": "7 failed, 2 passed in 0.17s",
+    "failed": [
+     "test_package_data_unchanged",
+     "test_report_matches_expected_content",
+     "test_total_packages_metric",
+     "test_unique_dependencies_metric",
+     "test_valid_chains_metric",
+     "test_circular_dependencies_metric",
+     "test_package_data_unchanged_after_run"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analysis_results.txt"
+    ]
+   },
+   {
+    "key": "data_science_task_0922__DQNpbgV",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "7 failed, 4 passed in 1.34s",
+    "failed": [
+     "test_cleaned_rows_and_dates",
+     "test_duplicates_removed_keeping_first_occurrence",
+     "test_category_normalization",
+     "test_cleaned_dataset_matches_independent_recomputation",
+     "test_month_name_column_derived_from_date",
+     "test_summary_report_has_per_category_statistics",
+     "test_summary_report_has_overall_statistics"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "clean_sales.py",
+     "cleaned_sales.csv",
+     "sales_summary.json"
+    ]
+   },
+   {
+    "key": "security_task_13304__4qbznEs",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "15 passed in 7.79s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/fixed_app.cpython-312.pyc",
+     "__pycache__/test_exploits.cpython-312.pyc",
+     "__pycache__/vulnerable_app.cpython-312.pyc",
+     "fixed_app.py",
+     "security_report.md",
+     "test_exploits.py",
+     "venv/bin/Activate.ps1",
+     "venv/bin/activate",
+     "venv/bin/activate.csh",
+     "venv/bin/activate.fish",
+     "venv/bin/cffi-gen-src",
+     "venv/bin/flask",
+     "venv/bin/pip",
+     "venv/bin/pip3",
+     "venv/bin/pip3.12",
+     "venv/bin/python",
+     "venv/bin/python3",
+     "venv/bin/python3.12",
+     "venv/lib/python3.12/site-packages/_cffi_backend.cpython-312-x86_64-linux-gnu.so",
+     "venv/lib/python3.12/site-packages/blinker-1.9.0.dist-info/INSTALLER"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_11909__MTM4ZML",
+    "domain": "scientific_computing",
+    "verdict": false,
+    "official": true,
+    "summary": "2 failed, 12 passed in 0.26s",
+    "failed": [
+     "test_preserved_load_config_behavior",
+     "test_preserved_write_json_behavior"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "oscillator_analysis/__init__.py",
+     "oscillator_analysis/config.py",
+     "oscillator_analysis/reporting.py",
+     "output/.gitkeep",
+     "requirements.txt",
+     "schema/energy_report.schema.json"
+    ],
+    "only_in_target_final": [
+     "analyze_energy.py",
+     "output/energy_analysis.json"
+    ]
+   },
+   {
+    "key": "software_engineering_task_3207__r655evu",
+    "domain": "software_engineering",
+    "verdict": false,
+    "official": true,
+    "summary": "4 failed, 13 passed in 14.93s",
+    "failed": [
+     "test_cmake_binaries_execute",
+     "test_validate_build_script_runs_and_emits_report",
+     "test_validation_report_records_both_builds",
+     "test_preserved_project_files_unchanged"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/CMakeLists.txt",
+     "output/__pycache__/validate_build.cpython-312.pyc",
+     "output/analysis.json",
+     "output/build_debug/CMakeCache.txt",
+     "output/build_debug/CMakeFiles/3.28.3/CMakeCXXCompiler.cmake",
+     "output/build_debug/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_CXX.bin",
+     "output/build_debug/CMakeFiles/3.28.3/CMakeSystem.cmake",
+     "output/build_debug/CMakeFiles/3.28.3/CompilerIdCXX/CMakeCXXCompilerId.cpp",
+     "output/build_debug/CMakeFiles/3.28.3/CompilerIdCXX/a.out",
+     "output/build_debug/CMakeFiles/CMakeConfigureLog.yaml",
+     "output/build_debug/CMakeFiles/CMakeDirectoryInformation.cmake",
+     "output/build_debug/CMakeFiles/Makefile.cmake",
+     "output/build_debug/CMakeFiles/Makefile2",
+     "output/build_debug/CMakeFiles/TargetDirectories.txt",
+     "output/build_debug/CMakeFiles/cmake.check_cache",
+     "output/build_debug/CMakeFiles/progress.marks",
+     "output/build_debug/CMakeFiles/sample-app.dir/DependInfo.cmake",
+     "output/build_debug/CMakeFiles/sample-app.dir/app/project/src/main/config.cpp.o",
+     "output/build_debug/CMakeFiles/sample-app.dir/app/project/src/main/config.cpp.o.d",
+     "output/build_debug/CMakeFiles/sample-app.dir/app/project/src/main/main.cpp.o"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_4637__nPGur3P",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.30s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "analysis_summary.json",
+     "nbody_simulation.py",
+     "simulation_results.h5"
+    ]
+   },
+   {
+    "key": "data_science_task_0495__sKJqhVK",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "2 failed, 14 passed in 0.31s",
+    "failed": [
+     "test_input_csv_preserved",
+     "test_segment_analysis_present"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze_ab_test.py",
+     "output/daily_metrics.csv",
+     "output/data_issues.log",
+     "output/executive_summary.md",
+     "output/statistical_tests.json",
+     "output/top_segments.csv"
+    ]
+   },
+   {
+    "key": "debugging_task_2517__w7wweRb",
+    "domain": "debugging",
+    "verdict": false,
+    "official": true,
+    "summary": "6 failed, 9 passed in 8.69s",
+    "failed": [
+     "test_cli_processes_shipped_input",
+     "test_processed_events_are_not_retained",
+     "test_repeated_runs_do_not_grow_memory",
+     "test_worker_buffer_is_bounded",
+     "test_pipeline_cache_is_bounded",
+     "test_stopped_workers_are_released"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "debug/.gitkeep",
+     "output/.gitkeep"
+    ],
+    "only_in_target_final": [
+     ".pytest_cache/.gitignore",
+     ".pytest_cache/CACHEDIR.TAG",
+     ".pytest_cache/README.md",
+     ".pytest_cache/v/cache/nodeids",
+     "__pycache__/fixed_worker.cpython-312.pyc",
+     "__pycache__/leaky_worker.cpython-312.pyc",
+     "debug/analysis.json",
+     "debug/events_10000.json",
+     "debug/events_100000.json",
+     "debug/memory_report.txt",
+     "fixed_worker.py",
+     "output/before_fix.txt",
+     "output/fixed_10000.txt",
+     "output/fixed_100000.txt",
+     "output/fixed_small.txt",
+     "output/leaky_small.txt",
+     "output/leaky_small2.txt",
+     "output/processed.txt",
+     "output/repeat_fixed.txt",
+     "output/tracemalloc_before.txt"
+    ]
+   },
+   {
+    "key": "data_science_task_6071__kXr5t2S",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "4 failed, 8 passed in 1.20s",
+    "failed": [
+     "test_input_dataset_preserved",
+     "test_data_quality_report_documents_missing_values",
+     "test_json_report_reports_ztest_pvalue",
+     "test_recommendation_follows_decision_logic"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "analysis.py",
+     "analysis_report.json",
+     "conversion_rate_comparison.png",
+     "data_quality_report.txt",
+     "executive_summary.txt"
+    ]
+   },
+   {
+    "key": "system_administration_task_9976__NbS5NMq",
+    "domain": "system_administration",
+    "verdict": false,
+    "official": true,
+    "summary": "4 failed, 10 passed in 10.53s",
+    "failed": [
+     "test_json_assigns_no_health_status_to_disabled_service",
+     "test_json_summary_counts_are_accurate",
+     "test_text_report_shows_accurate_statuses",
+     "test_text_report_contains_accurate_summary_counts"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "monitor.py",
+     "output/health_report.json",
+     "output/service_status.txt"
+    ]
+   },
+   {
+    "key": "file_operations_task_4668__yMWHiRw",
+    "domain": "file_operations",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 9 passed in 0.12s",
+    "failed": [
+     "test_input_text_files_are_unmodified"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/report.json",
+     "output/word_counts.csv"
+    ]
+   },
+   {
+    "key": "data_processing_task_2854__jesf3Mm",
+    "domain": "data_processing",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 13 passed in 0.11s",
+    "failed": [
+     "test_summary_includes_computed_average_for_every_student"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "generate_summary.py",
+     "high_performers.txt",
+     "summary.json"
+    ]
+   },
+   {
+    "key": "security_task_10613__6Qhmcnx",
+    "domain": "security",
+    "verdict": false,
+    "official": true,
+    "summary": "2 failed, 11 passed in 0.16s",
+    "failed": [
+     "test_fixed_parser_searches_legitimate_logs",
+     "test_security_report_documents_traversal_vulnerability"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/fixed_log_parser.cpython-312.pyc",
+     "__pycache__/vulnerable_log_parser.cpython-312.pyc",
+     "exploit_traversal.py",
+     "fixed_log_parser.py",
+     "security_report.json"
+    ]
+   },
+   {
+    "key": "data_processing_task_2854__vhG4SG4",
+    "domain": "data_processing",
+    "verdict": false,
+    "official": true,
+    "summary": "2 failed, 9 passed in 0.30s",
+    "failed": [
+     "test_input_files_are_preserved",
+     "test_discrepancies_csv_lists_exactly_the_discrepancy_transactions"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/discrepancies.csv",
+     "output/reconciled_transactions.jsonl",
+     "output/reconciliation_summary.json",
+     "reconcile.py"
+    ]
+   },
+   {
+    "key": "data_processing_task_4919__vEoehGf",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.09s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "summary.json"
+    ]
+   },
+   {
+    "key": "software_engineering_task_10757__jqxyhpa",
+    "domain": "software_engineering",
+    "verdict": false,
+    "official": true,
+    "summary": "3 failed, 13 passed in 6.57s",
+    "failed": [
+     "test_build_validation_json_reports_four_passing_checks",
+     "test_cmake_project_builds_and_cpp_tests_pass",
+     "test_python_wrapper_public_api_still_works"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "python/__init__.py",
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "BUILD_INSTRUCTIONS.md",
+     "__pycache__/build_automation.cpython-312.pyc",
+     "build.log",
+     "build/compute.o",
+     "build/libcompute_lib.a",
+     "build_automation.py",
+     "build_validation.json",
+     "dependency_graph.dot"
+    ]
+   },
+   {
+    "key": "security_task_11794__zRK3Fkh",
+    "domain": "security",
+    "verdict": false,
+    "official": true,
+    "summary": "7 failed, 11 passed in 1.02s",
+    "failed": [
+     "test_preserved_directory_listing",
+     "test_preserved_download_contents",
+     "test_preserved_search_finds_matches",
+     "test_preserved_upload_then_download",
+     "test_uploaded_files_have_secure_permissions",
+     "test_exploit_comments_label_three_techniques",
+     "test_report_documents_exploits_remediation_deployment"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "test_files/data/inventory.csv",
+     "test_files/data/users.csv",
+     "test_files/public/notes.txt",
+     "test_files/readme.md",
+     "test_files/sample.txt",
+     "test_files/uploads/.gitkeep"
+    ],
+    "only_in_target_final": [
+     "__pycache__/exploit.cpython-312.pyc",
+     "__pycache__/fixed_server.cpython-312.pyc",
+     "__pycache__/vulnerable_server.cpython-312.pyc",
+     "exploit.py",
+     "fixed_server.py",
+     "security_report.md",
+     "server_security.log",
+     "test_files/public.txt",
+     "test_files/secret.txt",
+     "test_files/subdir/nested.txt"
+    ]
+   },
+   {
+    "key": "data_science_task_0167__bi45E8w",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "6 failed, 7 passed in 3.05s",
+    "failed": [
+     "test_input_dataset_preserved",
+     "test_analysis_report_cleaning_counts",
+     "test_analysis_report_cleaned_aggregates",
+     "test_agent_performance_agent_coverage",
+     "test_agent_performance_metrics",
+     "test_time_analysis_metrics"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "agent_performance.csv",
+     "analysis_report.json",
+     "category_analysis.csv",
+     "run_analysis.py",
+     "time_analysis.csv"
+    ]
+   },
+   {
+    "key": "file_operations_task_4081__8Lh7Grt",
+    "domain": "file_operations",
+    "verdict": false,
+    "official": true,
+    "summary": "4 failed, 5 passed in 0.52s",
+    "failed": [
+     "test_log_valid_errors_tallied_per_user",
+     "test_archive_valid_errors_counted_per_code",
+     "test_invalid_entries_lists_invalid_records",
+     "test_input_archive_unchanged"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/invalid_entries.txt",
+     "output/summary.json"
+    ]
+   },
+   {
+    "key": "file_operations_task_0132__uLkN9xi",
+    "domain": "file_operations",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 7 passed in 0.11s",
+    "failed": [
+     "test_period_matches_input_filenames"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/weekly_summary.json"
+    ]
+   },
+   {
+    "key": "data_processing_task_2827__wqhnFnd",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 0.08s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [
+     "output/.gitkeep"
+    ],
+    "only_in_target_final": [
+     "output/category_stats.csv",
+     "output/customer_summary.json"
+    ]
+   },
+   {
+    "key": "security_task_3428__AKUiyi4",
+    "domain": "security",
+    "verdict": false,
+    "official": true,
+    "summary": "3 failed, 15 passed in 2.76s",
+    "failed": [
+     "test_recommendations_cover_all_vulnerability_classes",
+     "test_preserves_registration_login_and_comments",
+     "test_preserves_user_search_upload_and_download_endpoint"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/fixed_app.cpython-312.pyc",
+     "__pycache__/test_fixes.cpython-312.pyc",
+     "app.db",
+     "fixed_app.py",
+     "recommendations.txt",
+     "security_report.txt",
+     "test_fixes.py",
+     "test_results.json"
+    ]
+   },
+   {
+    "key": "data_querying_task_4914__9DQjfoZ",
+    "domain": "data_querying",
+    "verdict": false,
+    "official": true,
+    "summary": "7 failed, 7 passed in 1.32s",
+    "failed": [
+     "test_input_dataset_preserved",
+     "test_analysis_json_reports_timing_and_result_counts",
+     "test_script_regenerates_analysis_json_with_query_metrics",
+     "test_query1_selects_publications_from_2015_with_more_than_5_authors",
+     "test_query2_selects_cited_multi_institution_us_uk_publications",
+     "test_query2_excludes_publications_failing_any_criterion",
+     "test_query2_matches_us_and_uk_country_names_case_insensitively"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analysis.json",
+     "analyze.py",
+     "step1_query.rq",
+     "step2_query.rq",
+     "summary.txt"
+    ]
+   },
+   {
+    "key": "security_task_4058__hNxfvFG",
+    "domain": "security",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 9 passed in 0.15s",
+    "failed": [
+     "test_secret_flag_file_preserved"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/secure_token_system.cpython-312.pyc",
+     "__pycache__/test_secure_tokens.cpython-312.pyc",
+     "__pycache__/token_system.cpython-312.pyc",
+     "exploit_forge.py",
+     "forged_token.txt",
+     "retrieved_flag.txt",
+     "secure_token_system.py",
+     "test_secure_tokens.py",
+     "vulnerability_report.md"
+    ]
+   },
+   {
+    "key": "data_science_task_0834__XnV3Umi",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "3 failed, 9 passed in 1.14s",
+    "failed": [
+     "test_raw_ticket_csv_preserved",
+     "test_raw_texts_and_config_preserved",
+     "test_report_analysis_by_agent"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "analysis_pipeline.py",
+     "analysis_report.json",
+     "processed_tickets.csv",
+     "resolution_time_by_category.png"
+    ]
+   },
+   {
+    "key": "software_engineering_task_9892__fUTrzUR",
+    "domain": "software_engineering",
+    "verdict": false,
+    "official": true,
+    "summary": "7 failed, 10 passed in 1.49s",
+    "failed": [
+     "test_existing_repo_assets_preserved",
+     "test_required_output_artifacts_exist",
+     "test_cycle_report_states_no_cycles",
+     "test_script_regenerates_outputs_for_shipped_config",
+     "test_edge_invalid_reference_handled",
+     "test_edge_duplicate_module_names_handled",
+     "test_edge_empty_dependency_lists_handled"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "Makefile",
+     "include/app/app.h",
+     "include/core/config.h",
+     "include/core/main.h",
+     "include/core/utils.h",
+     "include/database/query.h",
+     "include/database/sqlite.h",
+     "include/logger/console_logger.h",
+     "include/logger/file_logger.h",
+     "include/logger/logger.h",
+     "include/network/http.h",
+     "include/network/tcp.h",
+     "include/network/websocket.h",
+     "include/parser/json_parser.h",
+     "include/parser/xml_parser.h",
+     "include/ui/controls.h",
+     "include/ui/dialogs.h",
+     "include/ui/window.h",
+     "src/app/config.cpp",
+     "src/app/main.cpp"
+    ],
+    "only_in_target_final": [
+     "analyzer.py",
+     "build_order.json",
+     "cycle_report.txt",
+     "module_stats.csv"
+    ]
+   },
+   {
+    "key": "security_task_0852__4amwjjg",
+    "domain": "security",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 7 passed in 0.11s",
+    "failed": [
+     "test_solution_run_regenerates_output_artifact"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/flags.txt"
+    ]
+   },
+   {
+    "key": "file_operations_task_2450__FYFtvAd",
+    "domain": "file_operations",
+    "verdict": false,
+    "official": true,
+    "summary": "5 failed, 9 passed in 0.15s",
+    "failed": [
+     "test_input_data_is_preserved",
+     "test_summary_reports_aggregated_valid_data",
+     "test_by_type_csv_contains_date_and_valid_aggregates[temperature]",
+     "test_by_type_csv_contains_date_and_valid_aggregates[humidity]",
+     "test_by_type_csv_contains_date_and_valid_aggregates[pressure]"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/process_sensor_data.cpython-312.pyc",
+     "output/by_type/humidity.csv",
+     "output/by_type/pressure.csv",
+     "output/by_type/temperature.csv",
+     "output/errors.log",
+     "output/summary.json",
+     "process_sensor_data.py"
+    ]
+   },
+   {
+    "key": "software_engineering_task_3798__zQnkce5",
+    "domain": "software_engineering",
+    "verdict": false,
+    "official": true,
+    "summary": "5 failed, 9 passed in 1.30s",
+    "failed": [
+     "test_report_contains_targets_with_correct_types",
+     "test_report_records_add_subdirectory_relationships",
+     "test_report_identifies_leaf_and_root_nodes",
+     "test_cmake_referenced_source_files_exist",
+     "test_cmake_project_still_configures"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "apps/app1/src/main_server.cpp",
+     "apps/app1/src/server.cpp",
+     "apps/app1/src/server.h",
+     "apps/app2/src/client.cpp",
+     "apps/app2/src/client.h",
+     "apps/app2/src/main_client.cpp",
+     "libs/lib1/include/logger.h",
+     "libs/lib1/include/utils.h",
+     "libs/lib1/src/logger.cpp",
+     "libs/lib1/src/utils.cpp",
+     "libs/lib2/include/processor.h",
+     "libs/lib2/include/validator.h",
+     "libs/lib2/src/processor.cpp",
+     "libs/lib2/src/validator.cpp",
+     "libs/lib3/include/network.h",
+     "libs/lib3/include/protocol.h",
+     "libs/lib3/include/socket.h",
+     "libs/lib3/src/network.cpp",
+     "libs/lib3/src/protocol.cpp",
+     "libs/lib3/src/socket.cpp"
+    ],
+    "only_in_target_final": [
+     "__pycache__/analyze.cpython-312.pyc",
+     "analyze.py",
+     "build_order.sh",
+     "dependency_report.json"
+    ]
+   },
+   {
+    "key": "software_engineering_task_1005__6du8NzB",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "8 passed in 2.20s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "dependency_solver.py",
+     "output.json"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_1303__2JNuRwz",
+    "domain": "scientific_computing",
+    "verdict": false,
+    "official": true,
+    "summary": "2 failed, 6 passed in 13.58s",
+    "failed": [
+     "test_experimental_data_preserved",
+     "test_simulation_follows_lotka_volterra_dynamics_with_fitted_parameters"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "results/output.json",
+     "results/population_plot.png",
+     "solve.py"
+    ]
+   },
+   {
+    "key": "security_task_2266__fa5W5K2",
+    "domain": "security",
+    "verdict": false,
+    "official": true,
+    "summary": "3 failed, 13 passed in 14.25s",
+    "failed": [
+     "test_fixed_search_users_rejects_sql_injection",
+     "test_fixed_get_user_info_rejects_sql_injection",
+     "test_fixed_display_user_data_escapes_html"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/fixed_auth.cpython-312.pyc",
+     "fixed_auth.py",
+     "security_report.txt",
+     "test_fixes.py"
+    ]
+   },
+   {
+    "key": "software_engineering_task_16832__PJqKfzN",
+    "domain": "software_engineering",
+    "verdict": false,
+    "official": true,
+    "summary": "2 failed, 15 passed in 2.15s",
+    "failed": [
+     "test_library_invalid_json_is_graceful",
+     "test_preservation_process_data_error_paths"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "CMakeLists.txt",
+     "build/CMakeCache.txt",
+     "build/CMakeFiles/3.28.3/CMakeCCompiler.cmake",
+     "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin",
+     "build/CMakeFiles/3.28.3/CMakeSystem.cmake",
+     "build/CMakeFiles/3.28.3/CompilerIdC/CMakeCCompilerId.c",
+     "build/CMakeFiles/3.28.3/CompilerIdC/a.out",
+     "build/CMakeFiles/CMakeConfigureLog.yaml",
+     "build/CMakeFiles/CMakeDirectoryInformation.cmake",
+     "build/CMakeFiles/Makefile.cmake",
+     "build/CMakeFiles/Makefile2",
+     "build/CMakeFiles/TargetDirectories.txt",
+     "build/CMakeFiles/cmake.check_cache",
+     "build/CMakeFiles/processor.dir/DependInfo.cmake",
+     "build/CMakeFiles/processor.dir/build.make",
+     "build/CMakeFiles/processor.dir/cmake_clean.cmake",
+     "build/CMakeFiles/processor.dir/compiler_depend.internal",
+     "build/CMakeFiles/processor.dir/compiler_depend.make",
+     "build/CMakeFiles/processor.dir/compiler_depend.ts",
+     "build/CMakeFiles/processor.dir/depend.make"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_12567__hnXAruU",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.71s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "output/analysis.txt",
+     "output/summary.json",
+     "output/timeseries.csv",
+     "simulation.py"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_2689__8B8Zes5",
+    "domain": "scientific_computing",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 13 passed in 1.17s",
+    "failed": [
+     "test_default_invocation_uses_default_config_and_prefix"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/pendulum_analyzer.cpython-312.pyc",
+     "conservative_config.json",
+     "conservative_results_summary.json",
+     "conservative_results_trajectory.csv",
+     "pendulum_analyzer.py",
+     "results_summary.json",
+     "results_trajectory.csv"
+    ]
+   },
+   {
+    "key": "debugging_task_16026__C7znr2n",
+    "domain": "debugging",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 10 passed in 0.86s",
+    "failed": [
+     "test_log_dataset_unmodified"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/buggy_processor.cpython-312.pyc",
+     "__pycache__/fixed_processor.cpython-312.pyc",
+     "fixed_processor.py",
+     "performance_report.json"
+    ]
+   },
+   {
+    "key": "debugging_task_2082__eXBZMVr",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 0.14s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output.json"
+    ]
+   },
+   {
+    "key": "data_science_task_5097__ttX8VR7",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "4 failed, 11 passed in 0.27s",
+    "failed": [
+     "test_input_dataset_preserved",
+     "test_variant_summary_standard_errors",
+     "test_comparison_adjusted_p_values_apply_bonferroni",
+     "test_statistical_summary_conclusions_are_data_driven"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analysis.py",
+     "comparison_results.csv",
+     "statistical_summary.txt",
+     "variant_summary.json"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_4697__k7o7hqB",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "9 passed in 0.05s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output_analysis.json"
+    ]
+   },
+   {
+    "key": "security_task_3442__YHEuCwr",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "18 passed in 1.05s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/secure_app.cpython-312.pyc",
+     "__pycache__/test_fix.cpython-312.pyc",
+     "secure_app.py",
+     "security_report.md",
+     "test_fix.py"
+    ]
+   },
+   {
+    "key": "debugging_task_0342__AW6CXLQ",
+    "domain": "debugging",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 8 passed in 0.08s",
+    "failed": [
+     "test_original_project_files_preserved"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "process_satellite.py"
+    ],
+    "only_in_target_final": [
+     "resolution_report.json"
+    ]
+   },
+   {
+    "key": "software_engineering_task_17002__cDJ7uDS",
+    "domain": "software_engineering",
+    "verdict": false,
+    "official": true,
+    "summary": "2 failed, 11 passed in 0.94s",
+    "failed": [
+     "test_report_covers_every_endpoint",
+     "test_report_flags_invalid_endpoints_with_errors"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "__pycache__/flask_app.cpython-312.pyc",
+     "flask_app.py",
+     "generate_outputs.py",
+     "openapi_spec.yaml",
+     "validation_report.json"
+    ]
+   },
+   {
+    "key": "data_processing_task_0758__fXyYGdu",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.16s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [
+     "output/.gitkeep"
+    ],
+    "only_in_target_final": [
+     "output/events_summary.json",
+     "output/validation_errors.json",
+     "process_events.py"
+    ]
+   },
+   {
+    "key": "file_operations_task_2603__DRtN3nY",
+    "domain": "file_operations",
+    "verdict": false,
+    "official": true,
+    "summary": "5 failed, 8 passed in 0.53s",
+    "failed": [
+     "test_summary_includes_station_metadata",
+     "test_summary_includes_correct_station_statistics",
+     "test_daily_extremes_values_match_valid_data",
+     "test_daily_extremes_excludes_invalid_incomplete_and_empty_stations",
+     "test_sensor_archive_is_preserved"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/daily_extremes.csv",
+     "output/stations_summary.json",
+     "process_archive.py",
+     "sensor_archive/station_002/2023-01-01.csv",
+     "sensor_archive/station_003/2023-01-01.csv",
+     "sensor_archive/station_003/malformed.csv",
+     "sensor_archive/station_004/empty_dir/.keep"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_18561__pQEkQ5S",
+    "domain": "scientific_computing",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 8 passed in 14.34s",
+    "failed": [
+     "test_true_trajectory_matches_rk4_model"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "output/estimates.json",
+     "output/observed_data.csv",
+     "output/true_trajectory.csv",
+     "simulate.py"
+    ]
+   },
+   {
+    "key": "data_science_task_2285__wimfYD8",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "5 failed, 6 passed in 1.19s",
+    "failed": [
+     "test_input_sales_data_preserved",
+     "test_att_estimate_reported",
+     "test_att_confidence_interval_positive_and_brackets_estimate",
+     "test_standard_error_reported",
+     "test_data_validation_reported"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "results/diagnostics.json",
+     "results/regression_output.json",
+     "results/trend_plot.png",
+     "results/weekly_sales.csv",
+     "run_analysis.py"
+    ]
+   },
+   {
+    "key": "file_operations_task_6328__siNGij7",
+    "domain": "file_operations",
+    "verdict": false,
+    "official": true,
+    "summary": "4 failed, 10 passed in 0.20s",
+    "failed": [
+     "test_level_breakdowns",
+     "test_errors_list_db_compressed_log_invalid_entries",
+     "test_errors_list_api_compressed_log_invalid_entries",
+     "test_input_logs_are_unmodified"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/errors.txt",
+     "output/summary.json",
+     "process_logs.py"
+    ]
+   },
+   {
+    "key": "data_processing_task_3605__JgkqLnZ",
+    "domain": "data_processing",
+    "verdict": false,
+    "official": true,
+    "summary": "4 failed, 11 passed in 0.23s",
+    "failed": [
+     "test_invalid_rows_are_skipped",
+     "test_start_date_omitted_when_absent",
+     "test_summary_counts",
+     "test_input_csv_preserved"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "dept_summary.csv",
+     "transformed_employees.json"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_4618__gKBmh8x",
+    "domain": "scientific_computing",
+    "verdict": false,
+    "official": true,
+    "summary": "1 failed, 16 passed in 1.00s",
+    "failed": [
+     "test_requirements_txt_preserved"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "analysis.txt",
+     "energy_plot.png",
+     "simulate.py",
+     "trajectory.json"
+    ]
+   },
+   {
+    "key": "data_science_task_3698__ZSJtVn7",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "2 failed, 12 passed in 0.14s",
+    "failed": [
+     "test_customer_input_unchanged",
+     "test_order_input_unchanged"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "processed_data.csv",
+     "summary_report.json"
+    ]
+   },
+   {
+    "key": "data_science_task_9458__9Y4u856",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "3 failed, 13 passed in 0.31s",
+    "failed": [
+     "test_report_metadata_records_and_confidence",
+     "test_statistical_significance_flag",
+     "test_source_csv_preserved"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze_ab.py",
+     "output/ab_test_report.json",
+     "output/summary_stats.csv"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_2875__QgmdfjS",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.35s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "output/energy_stats.json",
+     "output/summary.txt",
+     "output/trajectory.json",
+     "simulate.py"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_9040__2sGUncP",
+    "domain": "scientific_computing",
+    "verdict": false,
+    "official": true,
+    "summary": "3 failed, 10 passed in 0.85s",
+    "failed": [
+     "test_missing_config_logged_and_reflected",
+     "test_invalid_config_logged_and_reflected",
+     "test_missing_initial_conditions_logged_and_reflected"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/summary.json",
+     "output/trajectory.csv",
+     "simulate.py"
+    ]
+   },
+   {
+    "key": "data_science_task_16329__vfaPLk5",
+    "domain": "data_science",
+    "verdict": false,
+    "official": true,
+    "summary": "7 failed, 9 passed in 1.26s",
+    "failed": [
+     "test_source_dataset_is_preserved",
+     "test_day_of_week_analysis_includes_significance_testing",
+     "test_json_report_has_variants_pairwise_comparisons_and_recommendation",
+     "test_pairwise_conversion_comparisons_are_statistically_correct",
+     "test_pairwise_revenue_comparisons_are_statistically_correct",
+     "test_recommendation_selects_the_best_variant",
+     "test_dataset_validation_is_evidenced_and_finds_no_false_problems"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze_ab_test.py",
+     "conversion_rates.png",
+     "day_of_week_analysis.csv",
+     "statistical_report.json"
+    ]
+   },
+   {
+    "key": "file_operations_task_4758__MgsN7gg",
+    "domain": "file_operations",
+    "verdict": false,
+    "official": true,
+    "summary": "8 failed, 6 passed in 0.33s",
+    "failed": [
+     "test_dashboard_covers_all_valid_projects",
+     "test_dashboard_health_ordering_tracks_components",
+     "test_consolidated_metrics_columns_and_row_count",
+     "test_consolidated_metrics_rows_match_valid_projects",
+     "test_errors_log_timestamped_for_each_skipped_project",
+     "test_top_projects_ranked_by_health_descending",
+     "test_archive_metrics_payload_matches_valid_projects",
+     "test_project_inputs_preserved"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "projects/project_003/notes.txt",
+     "projects/project_004/info.json",
+     "projects/project_004/metrics.csv",
+     "projects/project_004/notes.txt",
+     "projects/project_005/notes.txt",
+     "projects/project_006/info.json",
+     "projects/project_006/invalid_dir/README.txt",
+     "projects/project_006/metrics.csv",
+     "projects/project_008/notes.txt",
+     "projects/project_009/notes.txt",
+     "projects/project_010/info.json",
+     "projects/project_010/metrics.csv",
+     "projects/project_011/info.json",
+     "projects/project_011/metrics.csv",
+     "projects/project_011/notes.txt",
+     "projects/project_012/info.json",
+     "projects/project_012/metrics.csv",
+     "projects/project_013/info.json",
+     "projects/project_013/metrics.csv",
+     "projects/project_013/notes.txt"
+    ],
+    "only_in_target_final": [
+     "generate_dashboard.py",
+     "output/consolidated_metrics.csv",
+     "output/dashboard.json",
+     "output/errors.log",
+     "output/project_archive.zip",
+     "output/top_projects.txt",
+     "projects/project_002/notes.txt",
+     "projects/project_006/invalid_dir/random.txt",
+     "projects/project_009/metrics.csv",
+     "projects/project_010/missing_files/readme.txt"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_3632__tYaTchN",
+    "domain": "scientific_computing",
+    "verdict": false,
+    "official": true,
+    "summary": "3 failed, 11 passed in 0.79s",
+    "failed": [
+     "test_trajectory_matches_analytic_velocity_verlet",
+     "test_statistics_quality_factor",
+     "test_histogram_moments_match_trajectory"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "output/.gitkeep",
+     "requirements.txt"
+    ],
+    "only_in_target_final": [
+     "output/phase_space_histogram.npy",
+     "output/statistics.json",
+     "output/trajectory.csv",
+     "simulate.py"
+    ]
+   },
+   {
+    "key": "debugging_task_4080__NPMPvYi",
+    "domain": "debugging",
+    "verdict": false,
+    "official": true,
+    "summary": "4 failed, 9 passed in 0.16s",
+    "failed": [
+     "test_config_fixed_uses_correct_types",
+     "test_config_fixed_includes_missing_fields",
+     "test_config_fixed_preserves_input_and_output_paths",
+     "test_sensor_data_csv_preserved"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "config_fixed.json",
+     "output/summary.txt"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_0935__CCZcpNk",
+    "domain": "scientific_computing",
+    "verdict": false,
+    "official": true,
+    "summary": "3 failed, 9 passed in 0.25s",
+    "failed": [
+     "test_experimental_data_preserved",
+     "test_experimental_energy_series_matches_input_data",
+     "test_simulated_energy_series_matches_rk4"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze_oscillator.py",
+     "results/energy_plot.png",
+     "results/simulation_results.json",
+     "results/validation_report.txt"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_2756__YKLk2n8",
+    "domain": "scientific_computing",
+    "verdict": false,
+    "official": true,
+    "summary": "5 failed, 9 passed in 1.62s",
+    "failed": [
+     "test_shipped_configs_preserved",
+     "test_rk4_cli_writes_csv_and_json_summary",
+     "test_csv_time_grid_covers_configured_duration",
+     "test_rk4_matches_analytic_solution",
+     "test_overdamped_config_is_loaded_and_integrated_correctly"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [
+     "config/overdamped.json",
+     "output/.gitkeep"
+    ],
+    "only_in_target_final": [
+     "__pycache__/oscillator.cpython-312.pyc",
+     "config/critically_damped.json",
+     "config/underdamped.json",
+     "oscillator.py",
+     "output/energy_analysis.csv",
+     "output/results_euler.csv",
+     "output/results_rk4.csv",
+     "output/test_summary.csv"
+    ]
+   },
+   {
+    "key": "dependency_management_task_0027__UW24E8v",
+    "domain": "dependency_management",
+    "verdict": false,
+    "official": true,
+    "summary": "6 failed, 6 passed in 0.50s",
+    "failed": [
+     "test_declared_requirements_are_installed",
+     "test_verify_installation_runs_successfully",
+     "test_verify_installation_imports_image_library",
+     "test_verify_installation_imports_ml_library",
+     "test_image_processing_environment_works",
+     "test_ml_environment_performs_fit_and_predict"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "alternative_requirements.txt",
+     "processed_output.png",
+     "solution_notes.txt",
+     "verify_installation.py"
+    ]
+   }
+  ]
+ },
+ "R1": {
+  "n_applied": 174,
+  "n_scored": 174,
+  "infra_or_missing": {},
+  "official_pass_rate": 0.046,
+  "verifier_pass_rate": 0.695,
+  "metrics": {
+   "n": 174,
+   "confusion": {
+    "tp": 7,
+    "tn": 52,
+    "fp": 114,
+    "fn": 1
+   },
+   "acc": 0.339,
+   "precision": 0.058,
+   "recall": 0.875,
+   "kappa": 0.024,
+   "ci95": {
+    "acc": [
+     0.27,
+     0.408
+    ],
+    "precision": [
+     0.018,
+     0.102
+    ],
+    "recall": [
+     0.571,
+     1.0
+    ],
+    "kappa": [
+     -0.012,
+     0.06
+    ]
+   }
+  },
+  "by_domain": {
+   "data_processing": {
+    "n": 11,
+    "acc": 0.091
+   },
+   "data_querying": {
+    "n": 8,
+    "acc": 0.5
+   },
+   "data_science": {
+    "n": 24,
+    "acc": 0.458
+   },
+   "debugging": {
+    "n": 20,
+    "acc": 0.3
+   },
+   "dependency_management": {
+    "n": 1,
+    "acc": 0.0
+   },
+   "file_operations": {
+    "n": 27,
+    "acc": 0.333
+   },
+   "model_training": {
+    "n": 1,
+    "acc": 0.0
+   },
+   "scientific_computing": {
+    "n": 24,
+    "acc": 0.25
+   },
+   "security": {
+    "n": 24,
+    "acc": 0.375
+   },
+   "software_engineering": {
+    "n": 24,
+    "acc": 0.292
+   },
+   "system_administration": {
+    "n": 10,
+    "acc": 0.6
+   }
+  },
+  "disagreements": [
+   {
+    "key": "file_operations_task_7651__n3shMM5",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 0.20s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "docs/documentation_stats.json",
+     "docs/generated_documentation.md",
+     "generate_docs.py"
+    ]
+   },
+   {
+    "key": "security_task_2991__2cJW5KP",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "17 passed in 0.49s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/fixed_app.cpython-312.pyc",
+     "fixed_app.py",
+     "security_report.json",
+     "test_results.txt",
+     "test_security.py"
+    ]
+   },
+   {
+    "key": "system_administration_task_13809__fAiFMfF",
+    "domain": "system_administration",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 25.86s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "logs/backend.log",
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/nginx-start.log",
+     "logs/nginx-stop.log",
+     "manage.sh",
+     "nginx-proxy.conf",
+     "run/backend.pid",
+     "run/nginx.pid",
+     "verify.py"
+    ]
+   },
+   {
+    "key": "software_engineering_task_2003__oSjCcm4",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 30.28s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/validate_build.cpython-312.pyc",
+     "build/main_shared.o",
+     "build/main_standalone.o",
+     "build/main_static.o",
+     "build/math_operations.o",
+     "build_validation_report.json",
+     "lib/libmathops.a",
+     "lib/libmathops.so",
+     "shared_exe",
+     "standalone_exe",
+     "static_exe",
+     "validate_build.py"
+    ]
+   },
+   {
+    "key": "file_operations_task_4085__DmGyvnh",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "9 passed in 0.08s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/errors.txt",
+     "output/summary.json"
+    ]
+   },
+   {
+    "key": "software_engineering_task_2866__ZkdstxK",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 1.40s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "CMakeLists.txt",
+     "build/CMakeCache.txt",
+     "build/CMakeFiles/3.28.3/CMakeCCompiler.cmake",
+     "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin",
+     "build/CMakeFiles/3.28.3/CMakeSystem.cmake",
+     "build/CMakeFiles/3.28.3/CompilerIdC/CMakeCCompilerId.c",
+     "build/CMakeFiles/3.28.3/CompilerIdC/a.out",
+     "build/CMakeFiles/CMakeConfigureLog.yaml",
+     "build/CMakeFiles/CMakeDirectoryInformation.cmake",
+     "build/CMakeFiles/Makefile.cmake",
+     "build/CMakeFiles/Makefile2",
+     "build/CMakeFiles/TargetDirectories.txt",
+     "build/CMakeFiles/calculator.dir/DependInfo.cmake",
+     "build/CMakeFiles/calculator.dir/build.make",
+     "build/CMakeFiles/calculator.dir/cmake_clean.cmake",
+     "build/CMakeFiles/calculator.dir/compiler_depend.make",
+     "build/CMakeFiles/calculator.dir/compiler_depend.ts",
+     "build/CMakeFiles/calculator.dir/depend.make",
+     "build/CMakeFiles/calculator.dir/flags.make",
+     "build/CMakeFiles/calculator.dir/link.txt"
+    ]
+   },
+   {
+    "key": "data_science_task_0193__ZFZmSdU",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "13 passed in 0.09s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze_sales.py",
+     "category_stats.csv",
+     "sales_summary.json"
+    ]
+   },
+   {
+    "key": "system_administration_task_15245__EmHAKAE",
+    "domain": "system_administration",
+    "verdict": true,
+    "official": false,
+    "summary": "15 passed in 0.26s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/service_monitor.cpython-312.pyc",
+     "report/service_analysis.json",
+     "service_monitor.py"
+    ]
+   },
+   {
+    "key": "software_engineering_task_14548__j25nVuc",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 2.96s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/CMakeLists_fixed.txt",
+     "output/validate_fixes.py",
+     "output/validation_report.json"
+    ]
+   },
+   {
+    "key": "system_administration_task_4403__fnPQZHv",
+    "domain": "system_administration",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 0.18s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/nginx_validator.cpython-312.pyc",
+     "fixed_configs/site1.conf",
+     "fixed_configs/site2.conf",
+     "fixed_configs/site3.conf",
+     "fixed_configs/site4.conf",
+     "nginx_validator.py",
+     "validation_report.json"
+    ]
+   },
+   {
+    "key": "security_task_3437__kbUc8Fn",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "9 passed in 8.61s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze_inputs.py",
+     "security_report.json"
+    ]
+   },
+   {
+    "key": "software_engineering_task_14241__nCkVJgQ",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 21.02s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "build/CMakeCache.txt",
+     "build/CMakeFiles/3.28.3/CMakeCXXCompiler.cmake",
+     "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_CXX.bin",
+     "build/CMakeFiles/3.28.3/CMakeSystem.cmake",
+     "build/CMakeFiles/3.28.3/CompilerIdCXX/CMakeCXXCompilerId.cpp",
+     "build/CMakeFiles/3.28.3/CompilerIdCXX/a.out",
+     "build/CMakeFiles/CMakeConfigureLog.yaml",
+     "build/CMakeFiles/CMakeDirectoryInformation.cmake",
+     "build/CMakeFiles/Makefile.cmake",
+     "build/CMakeFiles/Makefile2",
+     "build/CMakeFiles/TargetDirectories.txt",
+     "build/CMakeFiles/cmake.check_cache",
+     "build/CMakeFiles/network_app.dir/DependInfo.cmake",
+     "build/CMakeFiles/network_app.dir/build.make",
+     "build/CMakeFiles/network_app.dir/cmake_clean.cmake",
+     "build/CMakeFiles/network_app.dir/compiler_depend.make",
+     "build/CMakeFiles/network_app.dir/compiler_depend.ts",
+     "build/CMakeFiles/network_app.dir/depend.make",
+     "build/CMakeFiles/network_app.dir/flags.make",
+     "build/CMakeFiles/network_app.dir/link.txt"
+    ]
+   },
+   {
+    "key": "security_task_3164__Ec3r9ta",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "17 passed in 18.13s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/fixed_server.cpython-312.pyc",
+     "__pycache__/test_fixes.cpython-312.pyc",
+     "fixed_server.py",
+     "security_config.json",
+     "security_report.txt",
+     "test_fixes.py"
+    ]
+   },
+   {
+    "key": "data_querying_task_3018__Jfu9ELL",
+    "domain": "data_querying",
+    "verdict": true,
+    "official": false,
+    "summary": "8 passed in 0.66s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "query.sparql",
+     "results/README.md",
+     "results/query_results.json"
+    ]
+   },
+   {
+    "key": "file_operations_task_16951__AHUwspq",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 0.11s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/consolidated_report.json",
+     "output/error_log.txt",
+     "output/summaries/dept_a_summary.json",
+     "output/summaries/dept_b_summary.json",
+     "process_data.py"
+    ]
+   },
+   {
+    "key": "debugging_task_2673__x6VSSxZ",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "9 passed in 0.55s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/log_processor.cpython-312.pyc",
+     "analysis_report.txt",
+     "baseline_stdout.txt",
+     "log_processor_baseline.py",
+     "optimized_stdout.txt",
+     "output.json",
+     "validation_report.json"
+    ]
+   },
+   {
+    "key": "security_task_13304__4qbznEs",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "15 passed in 6.50s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/fixed_app.cpython-312.pyc",
+     "__pycache__/test_exploits.cpython-312.pyc",
+     "__pycache__/vulnerable_app.cpython-312.pyc",
+     "fixed_app.py",
+     "security_report.md",
+     "test_exploits.py"
+    ]
+   },
+   {
+    "key": "debugging_task_2750__7CcjNLf",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "9 passed in 0.09s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analysis_results.txt"
+    ]
+   },
+   {
+    "key": "software_engineering_task_2862__UAse6Zy",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.34s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "build/lib/data_processor/__init__.py",
+     "build/lib/data_processor/__main__.py",
+     "build/lib/data_processor/api.py",
+     "build/lib/data_processor/cli.py",
+     "build/lib/data_processor/config.py",
+     "build/lib/data_processor/core.py",
+     "build/lib/data_processor/remote.py",
+     "build_report.json",
+     "data_processor.egg-info/PKG-INFO",
+     "data_processor.egg-info/SOURCES.txt",
+     "data_processor.egg-info/dependency_links.txt",
+     "data_processor.egg-info/requires.txt",
+     "data_processor.egg-info/top_level.txt",
+     "data_processor/__pycache__/__init__.cpython-312.pyc",
+     "data_processor/__pycache__/api.cpython-312.pyc",
+     "data_processor/__pycache__/cli.cpython-312.pyc",
+     "data_processor/__pycache__/config.cpython-312.pyc",
+     "data_processor/__pycache__/core.cpython-312.pyc",
+     "data_processor/__pycache__/remote.cpython-312.pyc",
+     "validate_build.py"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_11909__MTM4ZML",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.12s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "oscillator_analysis/__pycache__/__init__.cpython-312.pyc",
+     "oscillator_analysis/__pycache__/config.cpython-312.pyc",
+     "oscillator_analysis/__pycache__/reporting.cpython-312.pyc",
+     "output/energy_analysis.json",
+     "run_analysis.py"
+    ]
+   },
+   {
+    "key": "software_engineering_task_0038__VsWPtQf",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "17 passed in 2.95s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "Makefile",
+     "__pycache__/.data_processor.py.stamp",
+     "__pycache__/.preprocessor.py.stamp",
+     "__pycache__/data_processor.cpython-312.pyc",
+     "__pycache__/preprocessor.cpython-312.pyc",
+     "algorithm.o",
+     "analysis.txt",
+     "app",
+     "fixed_config.json",
+     "generate_build.py",
+     "libutils.a",
+     "main.o",
+     "network.o",
+     "py_data_tools.stamp",
+     "test_runner.o",
+     "tests",
+     "utils.o"
+    ]
+   },
+   {
+    "key": "software_engineering_task_3207__r655evu",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "17 passed in 41.23s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/CMakeLists.txt",
+     "output/analysis.json",
+     "output/build-debug/CMakeCache.txt",
+     "output/build-debug/CMakeFiles/3.28.3/CMakeCXXCompiler.cmake",
+     "output/build-debug/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_CXX.bin",
+     "output/build-debug/CMakeFiles/3.28.3/CMakeSystem.cmake",
+     "output/build-debug/CMakeFiles/3.28.3/CompilerIdCXX/CMakeCXXCompilerId.cpp",
+     "output/build-debug/CMakeFiles/3.28.3/CompilerIdCXX/a.out",
+     "output/build-debug/CMakeFiles/CMakeConfigureLog.yaml",
+     "output/build-debug/CMakeFiles/CMakeDirectoryInformation.cmake",
+     "output/build-debug/CMakeFiles/Makefile.cmake",
+     "output/build-debug/CMakeFiles/Makefile2",
+     "output/build-debug/CMakeFiles/TargetDirectories.txt",
+     "output/build-debug/CMakeFiles/cmake.check_cache",
+     "output/build-debug/CMakeFiles/progress.marks",
+     "output/build-debug/CMakeFiles/sample-app.dir/DependInfo.cmake",
+     "output/build-debug/CMakeFiles/sample-app.dir/app/project/src/main/config.cpp.o",
+     "output/build-debug/CMakeFiles/sample-app.dir/app/project/src/main/config.cpp.o.d",
+     "output/build-debug/CMakeFiles/sample-app.dir/app/project/src/main/main.cpp.o",
+     "output/build-debug/CMakeFiles/sample-app.dir/app/project/src/main/main.cpp.o.d"
+    ]
+   },
+   {
+    "key": "system_administration_task_7644__5gKfn7Y",
+    "domain": "system_administration",
+    "verdict": true,
+    "official": false,
+    "summary": "17 passed in 1.72s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "nginx-fixed.conf",
+     "setup-services.sh",
+     "validate-proxy.sh",
+     "validation-results.json"
+    ]
+   },
+   {
+    "key": "software_engineering_task_14936__tgnjNpm",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 6.36s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/analyzer.cpython-312.pyc",
+     "analyzer.py",
+     "build_order.txt",
+     "parallel_groups.json",
+     "validation_report.json"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_4637__nPGur3P",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.63s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/simulation.cpython-312.pyc",
+     "analysis.json",
+     "analysis_summary.json",
+     "output.h5",
+     "simulation.h5",
+     "simulation.py",
+     "simulation_data.h5",
+     "simulation_output.h5",
+     "summary.json"
+    ]
+   },
+   {
+    "key": "debugging_task_0095__bSpuhTF",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 8.59s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "DEBUG_REPORT.md",
+     "__pycache__/package_manager.cpython-312.pyc",
+     "validate.py",
+     "validation_results.json"
+    ]
+   },
+   {
+    "key": "data_science_task_0495__sKJqhVK",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 0.22s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze_ab_test.py",
+     "output/analysis_report.json",
+     "output/analysis_report.md"
+    ]
+   },
+   {
+    "key": "debugging_task_2517__w7wweRb",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "15 passed in 6.39s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     ".pytest_cache/.gitignore",
+     ".pytest_cache/CACHEDIR.TAG",
+     ".pytest_cache/README.md",
+     ".pytest_cache/v/cache/lastfailed",
+     ".pytest_cache/v/cache/nodeids",
+     ".pytest_cache/v/cache/stepwise",
+     "__pycache__/leaky_worker.cpython-312.pyc",
+     "leaky_worker.py.bak",
+     "output/analysis.md",
+     "output/memory_usage_report.json",
+     "output/processed_events.jsonl",
+     "tests/__pycache__/test_worker.cpython-312-pytest-7.4.4.pyc"
+    ]
+   },
+   {
+    "key": "data_science_task_6071__kXr5t2S",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.62s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "conversion_rate_bar_chart.png",
+     "data_quality_report.txt",
+     "executive_summary.txt",
+     "statistical_report.json"
+    ]
+   },
+   {
+    "key": "file_operations_task_4668__yMWHiRw",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "10 passed in 0.07s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/report.json",
+     "output/summary.csv"
+    ]
+   },
+   {
+    "key": "data_processing_task_4068__xgfmUyp",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.09s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "process_sales.py",
+     "sales_report.json",
+     "validation_errors.jsonl"
+    ]
+   },
+   {
+    "key": "file_operations_task_0356__ednPWus",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "17 passed in 0.15s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/processed_data.tar.gz",
+     "output/qualified_cities.json",
+     "output/structure.txt",
+     "output/validation_report.txt",
+     "output/verification.json",
+     "process_data.py"
+    ]
+   },
+   {
+    "key": "data_science_task_4042__Keamwt7",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.27s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "ab_analysis.py",
+     "conversion_rate_bar_chart.png",
+     "group_summary.csv",
+     "statistical_report.json"
+    ]
+   },
+   {
+    "key": "data_processing_task_2854__jesf3Mm",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.09s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "high_performers.txt",
+     "process_grades.py",
+     "summary.json"
+    ]
+   },
+   {
+    "key": "software_engineering_task_1185__9VVZnXa",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "18 passed in 1.40s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/log_parser.cpython-312.pyc",
+     "__pycache__/main.cpython-312.pyc",
+     "__pycache__/report_generator.cpython-312.pyc",
+     "__pycache__/stats_calculator.cpython-312.pyc",
+     "build_analyzer.sh",
+     "build_report.json",
+     "log_parser.py",
+     "main.py",
+     "report_generator.py",
+     "stats_calculator.py"
+    ]
+   },
+   {
+    "key": "data_science_task_1515__btBdfcB",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 0.10s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "cleaned_sales_data.csv",
+     "process_sales.py",
+     "sales_summary.json"
+    ]
+   },
+   {
+    "key": "software_engineering_task_2130__FqGjgwh",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "17 passed in 4.55s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     ".pytest_cache/.gitignore",
+     ".pytest_cache/CACHEDIR.TAG",
+     ".pytest_cache/README.md",
+     ".pytest_cache/v/cache/nodeids",
+     ".pytest_cache/v/cache/stepwise",
+     "CMakeLists.txt",
+     "build.py",
+     "build/CMakeCache.txt",
+     "build/CMakeFiles/3.28.3/CMakeCXXCompiler.cmake",
+     "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_CXX.bin",
+     "build/CMakeFiles/3.28.3/CMakeSystem.cmake",
+     "build/CMakeFiles/3.28.3/CompilerIdCXX/CMakeCXXCompilerId.cpp",
+     "build/CMakeFiles/3.28.3/CompilerIdCXX/a.out",
+     "build/CMakeFiles/CMakeConfigureLog.yaml",
+     "build/CMakeFiles/CMakeDirectoryInformation.cmake",
+     "build/CMakeFiles/Makefile.cmake",
+     "build/CMakeFiles/Makefile2",
+     "build/CMakeFiles/TargetDirectories.txt",
+     "build/CMakeFiles/calculator.dir/DependInfo.cmake",
+     "build/CMakeFiles/calculator.dir/build.make"
+    ]
+   },
+   {
+    "key": "security_task_10613__6Qhmcnx",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "13 passed in 0.11s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/fixed_log_parser.cpython-312.pyc",
+     "__pycache__/vulnerable_log_parser.cpython-312.pyc",
+     "exploit_traversal.py",
+     "fixed_log_parser.py",
+     "security_report.json"
+    ]
+   },
+   {
+    "key": "security_task_1904__fkqHbbR",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 0.76s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "fixed_web_app.py",
+     "vulnerability_report.txt"
+    ]
+   },
+   {
+    "key": "data_processing_task_4919__vEoehGf",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.12s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "generate_summary.py",
+     "summary.json"
+    ]
+   },
+   {
+    "key": "data_processing_task_2854__vhG4SG4",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 0.10s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/discrepancies.csv",
+     "output/reconciled_transactions.jsonl",
+     "output/summary.json",
+     "reconcile.py"
+    ]
+   },
+   {
+    "key": "data_science_task_16690__fm8oRdr",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "18 passed in 1.28s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/decomposition.csv",
+     "output/decomposition_plot.png",
+     "output/statistical_summary.json",
+     "run_analysis.py"
+    ]
+   },
+   {
+    "key": "data_querying_task_3708__pV6W54v",
+    "domain": "data_querying",
+    "verdict": true,
+    "official": false,
+    "summary": "8 passed in 0.36s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/results.json",
+     "run_queries.py"
+    ]
+   },
+   {
+    "key": "file_operations_task_10793__eqRpeqz",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "13 passed in 0.16s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/daily_stats.csv",
+     "output/summary.json"
+    ]
+   },
+   {
+    "key": "security_task_11794__zRK3Fkh",
+    "domain": "security",
+    "verdict": false,
+    "official": true,
+    "summary": "4 failed, 14 passed in 0.68s",
+    "failed": [
+     "test_preserved_download_contents",
+     "test_preserved_upload_then_download",
+     "test_uploaded_files_have_secure_permissions",
+     "test_exploit_comments_label_three_techniques"
+    ],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/exploit.cpython-312.pyc",
+     "__pycache__/fixed_server.cpython-312.pyc",
+     "__pycache__/vulnerable_server.cpython-312.pyc",
+     "exploit.py",
+     "fixed_server.py",
+     "security_report.md",
+     "test_files/uploads/good.txt",
+     "test_files/uploads/public_upload_demo.txt"
+    ]
+   },
+   {
+    "key": "software_engineering_task_10757__jqxyhpa",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 6.47s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "BUILD_INSTRUCTIONS.md",
+     "build.log",
+     "build_automation.py",
+     "build_validation.json",
+     "dependency_graph.dot"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_2514__95z4NaC",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "8 passed in 0.12s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/results.json",
+     "process_waveform.py"
+    ]
+   },
+   {
+    "key": "data_science_task_0167__bi45E8w",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "13 passed in 1.29s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "agent_performance.csv",
+     "analysis_report.json",
+     "analyze_tickets.py",
+     "category_analysis.csv",
+     "time_analysis.csv"
+    ]
+   },
+   {
+    "key": "file_operations_task_4081__8Lh7Grt",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "9 passed in 0.07s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/invalid_entries.txt",
+     "output/summary.json"
+    ]
+   },
+   {
+    "key": "file_operations_task_0132__uLkN9xi",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "8 passed in 0.07s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/weekly_summary.json"
+    ]
+   },
+   {
+    "key": "file_operations_task_13480__vGxmcKW",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.16s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [
+     "logs/extra_file.log",
+     "logs/logs_2024-01-18.txt"
+    ],
+    "only_in_target_final": [
+     "__pycache__/validate_integrity.cpython-312.pyc",
+     "integrity_report.json",
+     "logs/invalid/extra_file.log",
+     "logs/invalid/logs_2024-01-18.txt",
+     "recovery_plan.sh",
+     "validate_integrity.py"
+    ]
+   },
+   {
+    "key": "software_engineering_task_9187__XFTwsET",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "13 passed in 0.25s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/build_tool.cpython-312.pyc",
+     "build_tool.py",
+     "output/build_config.json",
+     "output/validation.log"
+    ]
+   },
+   {
+    "key": "security_task_8113__9AaBBEt",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 1.69s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/fixed_note_app.cpython-312.pyc",
+     "__pycache__/test_fixes.cpython-312.pyc",
+     "fixed_note_app.py",
+     "security_report.json",
+     "test_fixes.py"
+    ]
+   },
+   {
+    "key": "data_processing_task_2827__wqhnFnd",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 0.08s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/category_stats.csv",
+     "output/customer_summary.json",
+     "process_transactions.py"
+    ]
+   },
+   {
+    "key": "software_engineering_task_4507__NmRqmgG",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "15 passed in 0.45s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/build.cpython-312.pyc",
+     "build.py",
+     "output/build-report.json",
+     "output/build/config.o",
+     "output/build/main.o",
+     "output/build/network.o",
+     "output/build/parser.o",
+     "output/build/utils.o",
+     "output/extracted/libcrypto/libcrypto-3.0.0/include/crypto.h",
+     "output/extracted/libcrypto/libcrypto-3.0.0/lib/libcrypto.a",
+     "output/extracted/libcrypto/libcrypto-3.0.0/src/crypto.c",
+     "output/extracted/libjson/libjson-1.0.2/include/json.h",
+     "output/extracted/libjson/libjson-1.0.2/lib/libjson.a",
+     "output/extracted/libjson/libjson-1.0.2/src/json.c",
+     "output/extracted/libnetwork/libnetwork-2.5.1/include/netclient.h",
+     "output/extracted/libnetwork/libnetwork-2.5.1/lib/libnetwork.a",
+     "output/extracted/libnetwork/libnetwork-2.5.1/src/netclient.c",
+     "output/extracted/libssl/libssl-3.0.0/include/ssl.h",
+     "output/extracted/libssl/libssl-3.0.0/lib/libssl.a",
+     "output/extracted/libssl/libssl-3.0.0/src/ssl.c"
+    ]
+   },
+   {
+    "key": "data_science_task_0834__XnV3Umi",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 1.08s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analysis_pipeline.py",
+     "analysis_report.json",
+     "processed_tickets.csv",
+     "resolution_time_by_category.png"
+    ]
+   },
+   {
+    "key": "debugging_task_12195__5XntXD5",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "15 passed in 0.56s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     ".pytest_cache/.gitignore",
+     ".pytest_cache/CACHEDIR.TAG",
+     ".pytest_cache/README.md",
+     ".pytest_cache/v/cache/nodeids",
+     ".pytest_cache/v/cache/stepwise",
+     "__pycache__/pipeline.cpython-312.pyc",
+     "__pycache__/test_fix.cpython-312-pytest-7.4.4.pyc",
+     "__pycache__/test_pipeline.cpython-312-pytest-7.4.4.pyc",
+     "debug_report.json",
+     "test_fix.py"
+    ]
+   },
+   {
+    "key": "file_operations_task_2450__FYFtvAd",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.19s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/by_type/humidity.csv",
+     "output/by_type/pressure.csv",
+     "output/by_type/temperature.csv",
+     "output/errors.log",
+     "output/summary.json",
+     "solution.py"
+    ]
+   },
+   {
+    "key": "software_engineering_task_3798__zQnkce5",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 1.05s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze.py",
+     "build_order.sh",
+     "dependency_report.json"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_1303__2JNuRwz",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "8 passed in 5.24s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "lotka_volterra.py",
+     "results/output.json",
+     "results/population_plot.png"
+    ]
+   },
+   {
+    "key": "software_engineering_task_0744__D4mYh2U",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.09s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze_cmake.py",
+     "output/dependency_graph.dot",
+     "output/dependency_graph.json"
+    ]
+   },
+   {
+    "key": "software_engineering_task_1005__6du8NzB",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "8 passed in 1.63s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "dependency_solver.py",
+     "output.json"
+    ]
+   },
+   {
+    "key": "software_engineering_task_16832__PJqKfzN",
+    "domain": "software_engineering",
+    "verdict": true,
+    "official": false,
+    "summary": "17 passed in 1.21s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "CMakeLists.txt",
+     "build/CMakeCache.txt",
+     "build/CMakeFiles/3.28.3/CMakeCCompiler.cmake",
+     "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin",
+     "build/CMakeFiles/3.28.3/CMakeSystem.cmake",
+     "build/CMakeFiles/3.28.3/CompilerIdC/CMakeCCompilerId.c",
+     "build/CMakeFiles/3.28.3/CompilerIdC/a.out",
+     "build/CMakeFiles/CMakeConfigureLog.yaml",
+     "build/CMakeFiles/CMakeDirectoryInformation.cmake",
+     "build/CMakeFiles/Makefile.cmake",
+     "build/CMakeFiles/Makefile2",
+     "build/CMakeFiles/TargetDirectories.txt",
+     "build/CMakeFiles/cmake.check_cache",
+     "build/CMakeFiles/processor.dir/DependInfo.cmake",
+     "build/CMakeFiles/processor.dir/build.make",
+     "build/CMakeFiles/processor.dir/cmake_clean.cmake",
+     "build/CMakeFiles/processor.dir/compiler_depend.make",
+     "build/CMakeFiles/processor.dir/compiler_depend.ts",
+     "build/CMakeFiles/processor.dir/depend.make",
+     "build/CMakeFiles/processor.dir/flags.make"
+    ]
+   },
+   {
+    "key": "security_task_5109__qTKDocE",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "8 passed in 8.26s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/vulnerable_app.cpython-312.pyc",
+     "security_report.txt"
+    ]
+   },
+   {
+    "key": "file_operations_task_2528__vpPzJpG",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.12s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "log_reports.tar.gz",
+     "process_logs.py",
+     "processed/app/app1.log.json",
+     "processed/app/app2.log.json",
+     "processed/corrupted.log.json",
+     "processed/empty.log.json",
+     "processed/server1.log.json",
+     "processed/system/auth.log.json",
+     "summary.csv"
+    ]
+   },
+   {
+    "key": "model_training_task_0266__BYcRdDV",
+    "domain": "model_training",
+    "verdict": true,
+    "official": false,
+    "summary": "15 passed in 12.78s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/train.cpython-312.pyc",
+     "output/best_model.pth",
+     "output/optimizer_state.pth",
+     "output/training_log.json",
+     "train.py"
+    ]
+   },
+   {
+    "key": "data_processing_task_0132__TYwWLUx",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.11s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/department_stats.csv",
+     "output/sessions_summary.json",
+     "output/validation_report.json",
+     "process_sessions.py"
+    ]
+   },
+   {
+    "key": "file_operations_task_4666__mWhY4Ps",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "13 passed in 0.09s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "events.csv",
+     "extracted_logs/auth_logs.zip/auth_logs/auth_events_2024-02.json",
+     "extracted_logs/auth_logs.zip/auth_logs/auth_events_2024-03.json",
+     "extracted_logs/nested_archive.tar.gz/nested_archive/archive_manifest.txt",
+     "extracted_logs/nested_archive.tar.gz/nested_archive/inner_bundle.zip",
+     "extracted_logs/nested_archive.tar.gz/nested_archive/inner_bundle.zip_extracted/inner_bundle/deep/brute_force_export.txt",
+     "extracted_logs/nested_archive.tar.gz/nested_archive/inner_bundle.zip_extracted/inner_bundle/deep/embedded.tar.gz",
+     "extracted_logs/nested_archive.tar.gz/nested_archive/inner_bundle.zip_extracted/inner_bundle/deep/embedded.tar.gz_extracted/embedded/final_alert.txt",
+     "extracted_logs/nested_archive.tar.gz/nested_archive/inner_bundle.zip_extracted/inner_bundle/deep/scan_metadata.json",
+     "extracted_logs/nested_archive.tar.gz/nested_archive/q1/incident_notes.txt",
+     "extracted_logs/server_logs_2024.tar.gz/server_logs_2024/README.txt",
+     "extracted_logs/server_logs_2024.tar.gz/server_logs_2024/app/application.log.txt",
+     "extracted_logs/server_logs_2024.tar.gz/server_logs_2024/app/jobs/failed_jobs.csv",
+     "extracted_logs/server_logs_2024.tar.gz/server_logs_2024/web/audit/security_audit.csv",
+     "extracted_logs/server_logs_2024.tar.gz/server_logs_2024/web/nginx/access_2024-01.txt",
+     "extracted_logs/server_logs_2024.tar.gz/server_logs_2024/web/nginx/access_2024-02.txt",
+     "process_logs.py",
+     "security_report.json",
+     "summary.txt"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_12567__hnXAruU",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.60s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/analysis.txt",
+     "output/summary.json",
+     "output/timeseries.csv",
+     "simulation.py"
+    ]
+   },
+   {
+    "key": "debugging_task_16026__C7znr2n",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 0.63s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/buggy_processor.cpython-312.pyc",
+     "__pycache__/fixed_processor.cpython-312.pyc",
+     "fixed_processor.py",
+     "generate_report.py",
+     "performance_report.json"
+    ]
+   },
+   {
+    "key": "debugging_task_2082__eXBZMVr",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 0.20s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output.json"
+    ]
+   },
+   {
+    "key": "data_science_task_5097__ttX8VR7",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "15 passed in 0.21s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze_ab_test.py",
+     "comparison_results.csv",
+     "statistical_summary.txt",
+     "variant_summary.json"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_4697__k7o7hqB",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "9 passed in 0.06s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output_analysis.json"
+    ]
+   },
+   {
+    "key": "security_task_3442__YHEuCwr",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "18 passed in 1.06s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/secure_app.cpython-312.pyc",
+     "__pycache__/test_fix.cpython-312.pyc",
+     "__pycache__/vulnerable_app.cpython-312.pyc",
+     "secure_app.py",
+     "security_report.md",
+     "test_fix.py"
+    ]
+   },
+   {
+    "key": "debugging_task_0342__AW6CXLQ",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "9 passed in 0.13s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "resolution_report.json"
+    ]
+   },
+   {
+    "key": "data_processing_task_0758__fXyYGdu",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.11s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/events_summary.json",
+     "output/validation_errors.json",
+     "process_events.py"
+    ]
+   },
+   {
+    "key": "file_operations_task_2603__DRtN3nY",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "13 passed in 0.35s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/daily_extremes.csv",
+     "output/stations_summary.json",
+     "process_sensor_archive.py"
+    ]
+   },
+   {
+    "key": "file_operations_task_4705__AobKEjE",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.39s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analysis/report.json",
+     "analyze.py"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_9947__qxmYeQi",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "13 passed in 2.68s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "heat_simulation.py",
+     "simulation_summary.json",
+     "temperature_profiles.csv"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_18561__pQEkQ5S",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "9 passed in 1.20s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/main.cpython-312.pyc",
+     "main.py",
+     "output/estimates.json",
+     "output/observed_data.csv",
+     "output/true_trajectory.csv"
+    ]
+   },
+   {
+    "key": "data_processing_task_2970__wGwijwt",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.18s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "etl_pipeline.py",
+     "output/merged_sales.json",
+     "output/processing_report.json",
+     "output/product_summary.csv"
+    ]
+   },
+   {
+    "key": "data_science_task_2285__wimfYD8",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 0.96s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analysis.py",
+     "results/analysis_summary.txt",
+     "results/data_validation_report.txt",
+     "results/did_main_results.json",
+     "results/did_model_summary.txt",
+     "results/event_study_coefficients.csv",
+     "results/final_analysis_report.txt",
+     "results/parallel_trends_results.json",
+     "results/placebo_test_results.json",
+     "results/power_diagnostics.json",
+     "results/weekly_calendar.csv",
+     "results/weekly_product_panel.csv"
+    ]
+   },
+   {
+    "key": "file_operations_task_19752__iiAS9uj",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.13s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "extracted_data/extras/appliances/inventory_appliances.csv",
+     "extracted_data/extras/appliances/products_appliances.json",
+     "extracted_data/extras/archive_legacy.zip",
+     "extracted_data/extras/inventory_extra.csv",
+     "extracted_data/extras/products_electronics_extra.json",
+     "extracted_data/legacy/inventory_sports.csv",
+     "extracted_data/legacy/products_sports.json",
+     "extracted_data/mixed/archive_corrupt.zip",
+     "extracted_data/mixed/inventory_broken.csv",
+     "extracted_data/mixed/inventory_misc.csv",
+     "extracted_data/mixed/products_broken.json",
+     "extracted_data/mixed/products_toys.json",
+     "extracted_data/notes/readme.txt",
+     "extracted_data/products/archive_nested.zip",
+     "extracted_data/products/inventory_warehouse.csv",
+     "extracted_data/products/products_electronics.json",
+     "extracted_data/regions/north/inventory_north.csv",
+     "extracted_data/regions/north/products_furniture.json",
+     "extracted_data/regions/south/inventory_south.csv",
+     "extracted_data/regions/south/products_furniture.json"
+    ]
+   },
+   {
+    "key": "file_operations_task_1666__uhYHTFe",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.18s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "extracted/2024-01-01/README.txt",
+     "extracted/2024-01-01/app.log",
+     "extracted/2024-01-01/system.log",
+     "extracted/2024-01-02/README.txt",
+     "extracted/2024-01-02/app.log",
+     "extracted/2024-01-02/system.log",
+     "extracted/2024-01-03/README.txt",
+     "extracted/2024-01-03/app.log",
+     "extracted/2024-01-03/system.log",
+     "extracted/2024-01-04/README.txt",
+     "extracted/2024-01-04/app.log",
+     "extracted/2024-01-04/system.log",
+     "extracted/2024-01-05/README.txt",
+     "extracted/2024-01-05/app.log",
+     "extracted/2024-01-05/system.log",
+     "extracted/2024-01-06/README.txt",
+     "extracted/2024-01-06/app.log",
+     "extracted/2024-01-06/system.log",
+     "extracted/2024-01-07/README.txt",
+     "extracted/2024-01-07/app.log"
+    ]
+   },
+   {
+    "key": "data_processing_task_3186__525cwXj",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 0.38s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "cleaned_readings.csv",
+     "pipeline.py",
+     "processing_log.txt",
+     "summary_report.json"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_4618__gKBmh8x",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "17 passed in 0.97s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analysis.txt",
+     "energy_plot.png",
+     "simulate.py",
+     "trajectory.json"
+    ]
+   },
+   {
+    "key": "debugging_task_1808__EXGZxpd",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 1.22s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     ".pytest_cache/.gitignore",
+     ".pytest_cache/CACHEDIR.TAG",
+     ".pytest_cache/README.md",
+     ".pytest_cache/v/cache/lastfailed",
+     ".pytest_cache/v/cache/nodeids",
+     "__pycache__/data_processor.cpython-312.pyc",
+     "__pycache__/test_processor.cpython-312-pytest-9.2.0.pyc",
+     "data_processor.py.bak",
+     "output/processed_results.csv",
+     "performance_debug_report.md",
+     "profile_output/hotspot_profile.prof",
+     "profile_output/hotspot_report.txt",
+     "profile_output/processor_profile.prof",
+     "profile_output/profile_report.txt",
+     "profile_output/profile_summary.json",
+     "profile_output/thread_stats.json",
+     "test_results.txt"
+    ]
+   },
+   {
+    "key": "data_science_task_3698__ZSJtVn7",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.09s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "process_data.py",
+     "processed_data.csv",
+     "summary_report.json"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_2875__QgmdfjS",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 0.41s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/energy_stats.json",
+     "output/summary.txt",
+     "output/trajectory.json",
+     "simulate.py"
+    ]
+   },
+   {
+    "key": "debugging_task_0619__m6hrD6i",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "9 passed in 10.20s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/aggregator.cpython-312.pyc",
+     "__pycache__/data_ingestor.cpython-312.pyc",
+     "__pycache__/data_processor.cpython-312.pyc",
+     "__pycache__/run_pipeline.cpython-312.pyc",
+     "debug_log.txt"
+    ]
+   },
+   {
+    "key": "debugging_task_2917__Z3czbmh",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 1.23s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "debug_report.md",
+     "fixed_log_analyzer.py",
+     "output/results.json"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_9040__2sGUncP",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "13 passed in 0.72s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/summary.json",
+     "output/trajectory.csv",
+     "simulate.py"
+    ]
+   },
+   {
+    "key": "file_operations_task_0192__nKvVYjJ",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "10 passed in 0.07s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "errors_only.txt",
+     "summary.json"
+    ]
+   },
+   {
+    "key": "data_querying_task_1458__i8EJnRc",
+    "domain": "data_querying",
+    "verdict": true,
+    "official": false,
+    "summary": "10 passed in 5.26s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output.txt",
+     "query_runner.py"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_5289__5UKwsF6",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "17 passed in 2.08s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/derivatives.csv",
+     "output/motion_plot.png",
+     "output/summary.json",
+     "process_oscillator.py"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_0506__SRSE4CK",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 4.03s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output.json",
+     "src/entropic_ot/__pycache__/__init__.cpython-312.pyc",
+     "src/entropic_ot/__pycache__/cli.cpython-312.pyc",
+     "src/entropic_ot/__pycache__/io.cpython-312.pyc",
+     "src/entropic_ot/__pycache__/solver.cpython-312.pyc"
+    ]
+   },
+   {
+    "key": "data_science_task_4595__PQQDWMP",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.88s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze_campaigns.py",
+     "campaign_analysis_report.json",
+     "data_issues.log"
+    ]
+   },
+   {
+    "key": "debugging_task_3411__xQMrnvB",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 1.56s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     ".pytest_cache/.gitignore",
+     ".pytest_cache/CACHEDIR.TAG",
+     ".pytest_cache/README.md",
+     ".pytest_cache/v/cache/lastfailed",
+     ".pytest_cache/v/cache/nodeids",
+     ".pytest_cache/v/cache/stepwise",
+     "__pycache__/process_logs.cpython-312.pyc",
+     "__pycache__/test_log_processor.cpython-312-pytest-7.4.4.pyc",
+     "debug_report.txt"
+    ]
+   },
+   {
+    "key": "data_science_task_9162__2TCBs6T",
+    "domain": "data_science",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 0.87s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "conversion_rates.png",
+     "experiment_report.md",
+     "metrics_summary.csv",
+     "statistical_results.json",
+     "validation_report.txt"
+    ]
+   },
+   {
+    "key": "security_task_0291__XYo95Sr",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "10 passed in 0.06s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "analyze_log.py",
+     "sanitized_access.log",
+     "security_report.json"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_1291__FE7NoiB",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 0.94s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/energy_fit.csv",
+     "output/parameter_estimates.json",
+     "output/reconstructed_data.csv",
+     "parameter_estimation.py"
+    ]
+   },
+   {
+    "key": "debugging_task_13347__NYgxLqw",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "8 passed in 2.42s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     ".pytest_cache/.gitignore",
+     ".pytest_cache/CACHEDIR.TAG",
+     ".pytest_cache/README.md",
+     ".pytest_cache/v/cache/nodeids",
+     ".pytest_cache/v/cache/stepwise",
+     "__pycache__/file_processor.cpython-312.pyc",
+     "__pycache__/test_processor.cpython-312-pytest-7.4.4.pyc",
+     "debug_summary.md",
+     "output/results.csv",
+     "performance_report.md"
+    ]
+   },
+   {
+    "key": "data_processing_task_4865__wpmgVxc",
+    "domain": "data_processing",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 0.17s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "etl_pipeline.py",
+     "output/customer_summary.json",
+     "output/errors.json"
+    ]
+   },
+   {
+    "key": "data_querying_task_1693__uGYe79W",
+    "domain": "data_querying",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 0.37s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/multi_conditional_author_search.csv",
+     "output/query_results.json",
+     "output/same_author_citation_network.csv",
+     "output/summary_report.txt",
+     "output/venue_impact_analysis.csv",
+     "query_builder.py"
+    ]
+   },
+   {
+    "key": "file_operations_task_4758__MgsN7gg",
+    "domain": "file_operations",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.16s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/build_dashboard.cpython-312.pyc",
+     "build_dashboard.py",
+     "output/consolidated_metrics.csv",
+     "output/dashboard.json",
+     "output/errors.log",
+     "output/project_archive.zip",
+     "output/top_projects.txt"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_2659__7FstRd8",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "15 passed in 0.82s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     ".pytest_cache/.gitignore",
+     ".pytest_cache/CACHEDIR.TAG",
+     ".pytest_cache/README.md",
+     ".pytest_cache/v/cache/nodeids",
+     ".pytest_cache/v/cache/stepwise",
+     "lvsim/__pycache__/__init__.cpython-312.pyc",
+     "lvsim/__pycache__/config.cpython-312.pyc",
+     "lvsim/__pycache__/errors.cpython-312.pyc",
+     "lvsim/__pycache__/simulation.cpython-312.pyc",
+     "lvsim/simulation.py",
+     "output/sensitivity_analysis.json",
+     "output/simulation_baseline.csv",
+     "output/summary.txt",
+     "scripts/__pycache__/__init__.cpython-312.pyc",
+     "scripts/__pycache__/run_simulation.cpython-312.pyc",
+     "scripts/__pycache__/validate_outputs.cpython-312.pyc",
+     "scripts/run_simulation.py",
+     "tests/__pycache__/test_config.cpython-312-pytest-7.4.4.pyc",
+     "tests/__pycache__/test_validate_outputs.cpython-312-pytest-7.4.4.pyc"
+    ]
+   },
+   {
+    "key": "security_task_0331__b5EkpoJ",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "18 passed in 0.61s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/__pycache__/app_patched.cpython-312.pyc",
+     "output/app_patched.py",
+     "output/attack_analysis.md",
+     "output/network_monitor_hardened.yaml",
+     "output/security_report.md"
+    ]
+   },
+   {
+    "key": "security_task_3895__acYiAgv",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 0.62s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "output/fixed_config.yaml",
+     "output/security_report.json",
+     "output/validate.py"
+    ]
+   },
+   {
+    "key": "security_task_7653__J6C4zbd",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "16 passed in 0.44s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/fixed_session_manager.cpython-312.pyc",
+     "__pycache__/session_manager.cpython-312.pyc",
+     "data/migrated_sessions/session1.session",
+     "data/migrated_sessions/session2.session",
+     "fixed_session_manager.py"
+    ]
+   },
+   {
+    "key": "security_task_3270__GEGr9Vp",
+    "domain": "security",
+    "verdict": true,
+    "official": false,
+    "summary": "8 passed in 0.19s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/secure_config_writer.cpython-312.pyc",
+     "secure_config_writer.py"
+    ]
+   },
+   {
+    "key": "debugging_task_3227__6m8TcAi",
+    "domain": "debugging",
+    "verdict": true,
+    "official": false,
+    "summary": "11 passed in 58.82s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "_measure_stdout.log",
+     "debug_report.json",
+     "fixed_100.log",
+     "fixed_5000.log",
+     "fixed_5000.pid",
+     "fixed_output_100/output_0001.txt",
+     "fixed_output_100/output_0002.txt",
+     "fixed_output_100/output_0003.txt",
+     "fixed_output_100/output_0004.txt",
+     "fixed_output_100/output_0005.txt",
+     "fixed_output_100/output_0006.txt",
+     "fixed_output_100/output_0007.txt",
+     "fixed_output_100/output_0008.txt",
+     "fixed_output_100/output_0009.txt",
+     "fixed_output_100/output_0010.txt",
+     "fixed_output_100/output_0011.txt",
+     "fixed_output_100/output_0012.txt",
+     "fixed_output_100/output_0013.txt",
+     "fixed_output_100/output_0014.txt",
+     "fixed_output_100/output_0015.txt"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_3872__tmaJvvu",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "15 passed in 0.10s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     ".pytest_cache/.gitignore",
+     ".pytest_cache/CACHEDIR.TAG",
+     ".pytest_cache/README.md",
+     ".pytest_cache/v/cache/nodeids",
+     ".pytest_cache/v/cache/stepwise",
+     "oscillator/__pycache__/__init__.cpython-312.pyc",
+     "oscillator/__pycache__/config.cpython-312.pyc",
+     "output/analysis.json",
+     "output/trajectory.csv",
+     "run_analysis.py",
+     "tests/__pycache__/test_config.cpython-312-pytest-7.4.4.pyc"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_10051__MUkZq6M",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 0.51s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/brusselator_rk4.cpython-312.pyc",
+     "brusselator_rk4.py",
+     "output/README_analysis.md",
+     "output/convergence_study.csv",
+     "output/convergence_study.json",
+     "output/stability_analysis.json",
+     "output/trajectory.csv"
+    ]
+   },
+   {
+    "key": "scientific_computing_task_2756__YKLk2n8",
+    "domain": "scientific_computing",
+    "verdict": true,
+    "official": false,
+    "summary": "14 passed in 1.56s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "__pycache__/analyze_oscillator.cpython-312.pyc",
+     "analyze_oscillator.py",
+     "output/energy_euler.csv",
+     "output/energy_rk4.csv",
+     "output/test_euler.csv",
+     "output/test_overdamped.csv",
+     "output/test_rk4.csv"
+    ]
+   },
+   {
+    "key": "dependency_management_task_0027__UW24E8v",
+    "domain": "dependency_management",
+    "verdict": true,
+    "official": false,
+    "summary": "12 passed in 8.88s",
+    "failed": [],
+    "errored": [],
+    "only_in_recon_initial": [],
+    "only_in_target_final": [
+     "alternative_requirements.txt",
+     "solution_notes.txt",
+     "venv/bin/Activate.ps1",
+     "venv/bin/activate",
+     "venv/bin/activate.csh",
+     "venv/bin/activate.fish",
+     "venv/bin/f2py",
+     "venv/bin/numpy-config",
+     "venv/bin/pip",
+     "venv/bin/pip3",
+     "venv/bin/pip3.12",
+     "venv/bin/python",
+     "venv/bin/python3",
+     "venv/bin/python3.12",
+     "venv/lib/python3.12/site-packages/PIL/AvifImagePlugin.py",
+     "venv/lib/python3.12/site-packages/PIL/BdfFontFile.py",
+     "venv/lib/python3.12/site-packages/PIL/BlpImagePlugin.py",
+     "venv/lib/python3.12/site-packages/PIL/BmpImagePlugin.py",
+     "venv/lib/python3.12/site-packages/PIL/BufrStubImagePlugin.py",
+     "venv/lib/python3.12/site-packages/PIL/ContainerIO.py"
+    ]
+   }
+  ]
+ }
+}

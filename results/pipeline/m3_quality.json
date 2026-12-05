@@ -1,0 +1,70 @@
+{
+ "verified": 456,
+ "static_v2": {
+  "flagged": 1,
+  "keys": [
+   "file_operations_task_1262__ZMZ8miK"
+  ],
+  "answer_cov_mean": 0.1863,
+  "own_fixtures_share": 0.95,
+  "flag_0.5": 19
+ },
+ "stub_probe": {
+  "probed": 456,
+  "errors": 0,
+  "suite_fails_under_stub": 456,
+  "mean_pass_share_under_stub": 0.185,
+  "median_pass_share_under_stub": 0.118,
+  "share_ge_0.5_under_stub": 0.094,
+  "exact_image": 88,
+  "with_failed_install_lines": 13,
+  "note": "stub run only (no untouched run in this probe), so no stub-gain"
+ },
+ "r1plus_reward_by_stub_share": {
+  "[0,0.2)": {
+   "n": 322,
+   "teacher_pass": 220,
+   "rate": 0.683
+  },
+  "[0.2,0.5)": {
+   "n": 91,
+   "teacher_pass": 76,
+   "rate": 0.835
+  },
+  "[0.5,1)": {
+   "n": 43,
+   "teacher_pass": 38,
+   "rate": 0.884
+  }
+ },
+ "in_train": {
+  "verified": 453,
+  "teacher_pass": 331
+ },
+ "suites": {
+  "n_tests_median": 16.0,
+  "n_tests_p10_p90": [
+   12,
+   18
+  ],
+  "initial_pass_share_median_self_reported": 0.071,
+  "initial_pass_share_mean_self_reported": 0.169
+ },
+ "stub_gain": {
+  "n": 456,
+  "untouched_pass_share_mean": 0.169,
+  "untouched_pass_share_median": 0.071,
+  "mean": 0.0166,
+  "median": 0.0003,
+  "flag_ge_0.25": 3,
+  "flag_keys": [
+   "data_processing_task_0745__Nccyw5v",
+   "file_operations_task_1262__ZMZ8miK",
+   "software_engineering_task_1898__VxetKRK"
+  ],
+  "positive": 290,
+  "negative": 118,
+  "teacher_pass_flagged": 3,
+  "note": "baseline = verifier contract's untouched run, stub = cc-ab probe; different containers"
+ }
+}
